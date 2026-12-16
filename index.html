@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Per Lila</title>
+
+  <!-- Meta tag PWA per iOS e Android -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Per Lila" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FAF6F1" />
+
+  <!-- Icona SVG inline per Home Screen -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23FAF6F1'/%3E%3Crect x='30' y='56' width='68' height='48' rx='10' fill='%23C86D51'/%3E%3Crect x='58' y='56' width='12' height='48' fill='%23FFFDF9'/%3E%3Crect x='24' y='44' width='80' height='14' rx='6' fill='%23B15A3F'/%3E%3Crect x='58' y='44' width='12' height='14' fill='%23FFFDF9'/%3E%3Cpath d='M64 44 C48 28, 34 36, 48 44 Z' fill='%23D4A373'/%3E%3Cpath d='M64 44 C80 28, 94 36, 80 44 Z' fill='%23D4A373'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23FAF6F1'/%3E%3Crect x='42' y='78' width='96' height='68' rx='14' fill='%23C86D51'/%3E%3Crect x='82' y='78' width='16' height='68' fill='%23FFFDF9'/%3E%3Crect x='34' y='62' width='112' height='20' rx='8' fill='%23B15A3F'/%3E%3Crect x='82' y='62' width='16' height='20' fill='%23FFFDF9'/%3E%3Cpath d='M90 62 C68 40, 48 52, 68 62 Z' fill='%23D4A373'/%3E%3Cpath d='M90 62 C112 40, 132 52, 112 62 Z' fill='%23D4A373'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // Configurazione estetica editoriale calda e palette colori dedicata
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            cream: '#FAF6F1',
+            ivory: '#FFFDF9',
+            espresso: '#2C221E',
+            muted: '#6E5D56',
+            terracotta: '#C86D51',
+            terracottaDark: '#B15A3F',
+            blush: '#E8C5B8',
+            blushSoft: '#F6E8E2',
+            gold: '#D4A373',
+            goldSoft: '#F5EBDD',
+            pine: '#2D5A43',
+            pineSoft: '#E6F0EB',
+            bloodOrange: '#D1492A',
+          },
+          boxShadow: {
+            card: '0 20px 50px -15px rgba(44, 34, 30, 0.10)',
+            soft: '0 8px 24px -6px rgba(44, 34, 30, 0.08)',
+            glow: '0 14px 34px -8px rgba(200, 109, 81, 0.32)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Sfondo caldo editoriale con sfumature organiche */
+    body {
+      background-color: #FAF6F1;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(232, 197, 184, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(212, 163, 115, 0.30) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(255, 253, 249, 0.8) 0%, transparent 70%);
+      color: #2C221E;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Animazione di ingresso fluida per ogni nuova schermata */
+    @keyframes screenEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .screen-enter {
+      animation: screenEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Ingresso scaglionato delle opzioni */
+    @keyframes optionPop {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .option-stagger {
+      opacity: 0;
+      animation: optionPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Feedback tattile per card e bottoni */
+    .tactile-btn {
+      transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .tactile-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Pulsazione leggera per i badge */
+    @keyframes softPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    .soft-pulse {
+      animation: softPulse 2.6s ease-in-out infinite;
+    }
+
+    /* Fluttuazione morbida per le icone delle schermate di suspense */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(3deg);
+      }
+    }
+
+    .gentle-float {
+      animation: gentleFloat 3.2s ease-in-out infinite;
+    }
+
+    /* Battito dolce per icone emotive */
+    @keyframes gentleBeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      30% {
+        transform: scale(1.13);
+      }
+      60% {
+        transform: scale(0.97);
+      }
+    }
+
+    .gentle-beat {
+      animation: gentleBeat 2.2s ease-in-out infinite;
+    }
+
+    /* Onda luminosa per i puntini di attesa nelle schermate di suspense */
+    @keyframes dotBounce {
+      0%, 80%, 100% {
+        transform: scale(0.75);
+        opacity: 0.4;
+      }
+      40% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    .dot-1 {
+      animation: dotBounce 1.4s ease-in-out infinite;
+    }
+    .dot-2 {
+      animation: dotBounce 1.4s ease-in-out 0.2s infinite;
+    }
+    .dot-3 {
+      animation: dotBounce 1.4s ease-in-out 0.4s infinite;
+    }
+
+    /* Vapore che sale dalla tazza natalizia nella schermata finale */
+    @keyframes steamRise {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scaleX(0.95);
+      }
+      40% {
+        opacity: 0.75;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-26px) scaleX(1.08);
+      }
+    }
+
+    .steam-1 {
+      animation: steamRise 2.9s ease-in-out infinite;
+    }
+    .steam-2 {
+      animation: steamRise 3.4s ease-in-out 0.8s infinite;
+    }
+    .steam-3 {
+      animation: steamRise 3.1s ease-in-out 1.5s infinite;
+    }
+
+    /* Bagliore caldo attorno alla tazza */
+    @keyframes mugGlow {
+      0%, 100% {
+        box-shadow: 0 0 25px rgba(209, 73, 42, 0.16), 0 0 50px rgba(45, 90, 67, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 38px rgba(209, 73, 42, 0.28), 0 0 65px rgba(45, 90, 67, 0.20);
+      }
+    }
+
+    .mug-aura {
+      animation: mugGlow 3.6s ease-in-out infinite;
+    }
+
+    /* Animazioni dedicate alle schermate intermedie tra le domande */
+    @keyframes giftWobble {
+      0%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      20% {
+        transform: rotate(-4deg) scale(1.03);
+      }
+      40% {
+        transform: rotate(4deg) scale(1.03);
+      }
+      60% {
+        transform: rotate(-2deg) scale(1.01);
+      }
+      80% {
+        transform: rotate(2deg) scale(1.01);
+      }
+    }
+
+    .gift-wobble {
+      transform-origin: center bottom;
+      animation: giftWobble 2.8s ease-in-out infinite;
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.8) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.18) rotate(18deg);
+      }
+    }
+
+    .sparkle-1 {
+      animation: sparkleTwinkle 2.1s ease-in-out infinite;
+    }
+    .sparkle-2 {
+      animation: sparkleTwinkle 2.5s ease-in-out 0.6s infinite;
+    }
+    .sparkle-3 {
+      animation: sparkleTwinkle 2.3s ease-in-out 1.2s infinite;
+    }
+
+    @keyframes kittyPeek {
+      0%, 100% {
+        transform: translateY(10px);
+      }
+      45%, 65% {
+        transform: translateY(0px);
+      }
+    }
+
+    .kitty-peek {
+      animation: kittyPeek 3.2s ease-in-out infinite;
+    }
+
+    @keyframes toastLeft {
+      0%, 100% {
+        transform: rotate(0deg) translateX(0px);
+      }
+      45%, 55% {
+        transform: rotate(11deg) translateX(5px);
+      }
+    }
+
+    @keyframes toastRight {
+      0%, 100% {
+        transform: rotate(0deg) translateX(0px);
+      }
+      45%, 55% {
+        transform: rotate(-11deg) translateX(-5px);
+      }
+    }
+
+    .toast-left {
+      transform-origin: 48px 105px;
+      animation: toastLeft 2.8s ease-in-out infinite;
+    }
+
+    .toast-right {
+      transform-origin: 92px 105px;
+      animation: toastRight 2.8s ease-in-out infinite;
+    }
+
+    /* Effetto Polaroid per la foto di Winnie */
+    .polaroid-card {
+      background: #FFFDF9;
+      padding: 14px 14px 28px 14px;
+      border-radius: 16px;
+      box-shadow: 0 18px 36px -12px rgba(44, 34, 30, 0.22);
+      border: 1px solid rgba(232, 197, 184, 0.9);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    /* Busta sigillata in ceralacca (Rivelazione) */
+    @keyframes waxPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 26px rgba(177, 90, 63, 0.38);
+      }
+      50% {
+        transform: scale(1.07);
+        box-shadow: 0 14px 34px rgba(212, 163, 115, 0.55);
+      }
+    }
+
+    .wax-seal-btn {
+      animation: waxPulse 2.3s ease-in-out infinite;
+    }
+
+    @keyframes waxBreak {
+      0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      40% {
+        transform: scale(1.22) rotate(-10deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(0.35) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .wax-breaking {
+      animation: waxBreak 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+
+    /* Canvas coriandoli sopra la schermata di rivelazione */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased flex flex-col items-center justify-between px-4 py-5 sm:py-8">
+
+  <!-- Canvas dedicato ai coriandoli celebrativi -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Barra superiore: tasto Indietro e barra di avanzamento (nascosta nella schermata 0) -->
+  <header
+    id="top-nav"
+    class="w-full max-w-2xl mx-auto mb-4 hidden items-center justify-between gap-4 px-1"
+  >
+    <button
+      id="back-btn"
+      type="button"
+      class="tactile-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ivory/90 border border-blush text-sm font-semibold text-espresso shadow-soft hover:bg-blushSoft focus:outline-none focus:ring-2 focus:ring-terracotta/40"
+      aria-label="Torna alla schermata precedente"
+    >
+      <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+      <span>Indietro</span>
+    </button>
+
+    <div class="flex items-center gap-3 flex-1 max-w-[210px] sm:max-w-[260px]">
+      <div class="w-full h-2 rounded-full bg-blush/50 overflow-hidden">
+        <div
+          id="progress-fill"
+          class="h-full rounded-full bg-gradient-to-r from-gold to-terracotta transition-all duration-500 ease-out"
+          style="width: 0%"
+        ></div>
+      </div>
+      <span id="step-label" class="text-xs font-semibold text-muted whitespace-nowrap"></span>
+    </div>
+  </header>
+
+  <!-- Contenitore principale dell'applicazione -->
+  <main id="app-root" class="w-full max-w-2xl mx-auto my-auto"></main>
+
+  <!-- Footer discreto -->
+  <footer class="w-full max-w-2xl mx-auto mt-6 text-center text-xs text-muted/75">
+    Creato con cura per Lila
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       GENERAZIONE MANIFEST PWA DINAMICO AUTO-CONTENUTO
+       ========================================================================== */
+    (function setupDynamicManifest() {
+      try {
+        const iconSvg =
+          "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23FAF6F1'/%3E%3Crect x='120' y='224' width='272' height='192' rx='40' fill='%23C86D51'/%3E%3Crect x='232' y='224' width='48' height='192' fill='%23FFFDF9'/%3E%3Crect x='96' y='176' width='320' height='56' rx='24' fill='%23B15A3F'/%3E%3Crect x='232' y='176' width='48' height='56' fill='%23FFFDF9'/%3E%3Cpath d='M256 176 C192 112, 136 144, 192 176 Z' fill='%23D4A373'/%3E%3Cpath d='M256 176 C320 112, 376 144, 320 176 Z' fill='%23D4A373'/%3E%3C/svg%3E";
+
+        const manifestObj = {
+          name: 'Per Lila',
+          short_name: 'Per Lila',
+          description: 'Una piccola sorpresa creata apposta per Lila',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FAF6F1',
+          theme_color: '#FAF6F1',
+          orientation: 'portrait',
+          icons: [
+            {
+              src: iconSvg,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable',
+            },
+          ],
+        };
+
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      } catch (e) {
+        // Fallback silenzioso se l'ambiente sandbox limita Blob URL
+      }
+    })();
+
+    /* ==========================================================================
+       CONFIGURAZIONE IMMAGINI (LINK DIRETTI RAW GITHUB DEFINITIVI)
+       ========================================================================== */
+    const FOTO_URL = {
+      // Prima foto di coppia (mostrata nel collage finale)
+      coppia1: 'https://raw.githubusercontent.com/nico0099/lila-gift/main/foto-insieme-1.jpeg',
+      // Seconda foto di coppia (mostrata nel collage finale)
+      coppia2: 'https://raw.githubusercontent.com/nico0099/lila-gift/main/foto-insieme-2.jpg',
+      // Foto della baguette (mostrata nella schermata "Buon Natale baguette lila")
+      baguette: 'https://raw.githubusercontent.com/nico0099/lila-gift/main/baguette-lila.jpeg',
+
+      // Foto delle 5 mete
+      parigi: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80',
+      budapest: 'https://images.unsplash.com/photo-1551867633-194f125bddfa?auto=format&fit=crop&w=1000&q=80',
+      praga: 'https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1000&q=80',
+      siviglia: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1000&q=80',
+      venezia: 'https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=1000&q=80',
+    };
+
+    /* ==========================================================================
+       DATI DELLE 5 METE (19 - 22 MARZO, ZERO LINK BOOKING.COM)
+       ========================================================================== */
+    const DESTINATIONS = [
+      {
+        id: 'parigi',
+        code: 'PAR',
+        city: 'Parigi',
+        country: 'Francia',
+        dates: '19 - 22 marzo',
+        outbound: '09:40 - 12:10 (Ryanair)',
+        inbound: '13:15 - 15:30 (Ryanair)',
+        hotel: 'B&B HOTEL Paris Porte des Lilas',
+        imageKey: 'parigi',
+        vibe: 'Passeggiate lungo la Senna, bistrot luminosi e quartieri pieni di fascino.',
+        thingsToDo: [
+          'Passeggiata lungo la Senna e Tour Eiffel al tramonto',
+          'Quartiere di Montmartre e Sacro Cuore',
+          'Colazione con croissant caldi in boulangerie',
+          'Giro tra le librerie e i bistrot del Marais',
+        ],
+      },
+      {
+        id: 'budapest',
+        code: 'BUD',
+        city: 'Budapest',
+        country: 'Ungheria',
+        dates: '19 - 22 marzo',
+        outbound: '11:55 - 13:35 (Wizz Air)',
+        inbound: '14:55 - 16:35 (Wizz Air)',
+        hotel: 'Adagio Downtown Rooms',
+        imageKey: 'budapest',
+        vibe: "Terme calde all'aperto, ponti illuminati sul Danubio e vista panoramica dalla collina di Buda.",
+        thingsToDo: [
+          'Bagno rilassante alle terme Széchenyi o Gellért',
+          'Passeggiata sul Ponte delle Catene illuminato',
+          'Salita al Bastione dei Pescatori con vista sul Parlamento',
+          'Cena tipica e ruin pub nel quartiere ebraico',
+        ],
+      },
+      {
+        id: 'praga',
+        code: 'PRG',
+        city: 'Praga',
+        country: 'Repubblica Ceca',
+        dates: '19 - 22 marzo',
+        outbound: '10:05 - 12:05 (Ryanair)',
+        inbound: '20:40 - 22:35 (easyJet)',
+        hotel: 'Grandior Hotel Prague',
+        imageKey: 'praga',
+        vibe: 'Vicoli storici raccolti, piazzette suggestive e rientro comodo la domenica sera.',
+        thingsToDo: [
+          "Attraversare il Ponte Carlo all'alba o al tramonto",
+          'Piazza della Città Vecchia e Orologio Astronomico',
+          "Salita al Castello di Praga e vicolo d'Oro",
+          'Trdelník caldo e birreria tradizionale',
+        ],
+      },
+      {
+        id: 'siviglia',
+        code: 'SVQ',
+        city: 'Siviglia',
+        country: 'Spagna',
+        dates: '19 - 22 marzo',
+        outbound: '12:45 - 15:40 (Ryanair)',
+        inbound: '19:50 - 22:35',
+        hotel: 'Hostal Hom Museo',
+        imageKey: 'siviglia',
+        vibe: "Clima mite primaverile, profumo di zagara, tapas all'aperto e piazze piene di luce.",
+        thingsToDo: [
+          'Assistere a uno spettacolo dal vivo di flamenco tradizionale',
+          'Passeggiata in Plaza de España e Parco di María Luisa',
+          'Visita al Real Alcázar tra cortili e giardini profumati',
+          'Giro di tapas nel quartiere di Triana o Santa Cruz',
+        ],
+      },
+      {
+        id: 'venezia',
+        code: 'VCE',
+        city: 'Venezia',
+        country: 'Italia',
+        dates: '19 - 22 marzo',
+        outbound: '11:45 - 13:00',
+        inbound: '21:00 - 22:15',
+        hotel: 'Cà Del Dose',
+        imageKey: 'venezia',
+        vibe: 'Calli silenziose, tramonti sui canali e tre giorni pieni dal mattino alla sera.',
+        thingsToDo: [
+          'Giro tra Piazza San Marco e Ponte di Rialto',
+          'Perdersi tra le calli di Dorsoduro e Cannaregio al tramonto',
+          'Aperitivo con cicchetti tipici lungo i canali',
+          'Gita in vaporetto fino a Burano tra le case colorate',
+        ],
+      },
+    ];
+
+    /* ==========================================================================
+       DEFINIZIONE DEL FLUSSO COMPLETO DELLE SCHERMATE E RAMIFICAZIONI
+       ========================================================================== */
+    const SCREENS = {
+      // 1. Introduzione esatta con PS su Deloitte e senza badge "24 Dicembre"
+      intro: {
+        type: 'intro',
+        progress: 0,
+        title: 'Per te, Lila',
+        body: "Ciao Lila, e ancora buon Natale. Il regalo di Natale vero e proprio ce l'hai già qui con te, ma lo sai che sono uno sviluppatore web, e prima o poi una sorpresa così da me te la dovevi aspettare. Avevo voglia di mettermi lì a creare qualcosa di mio, qualcosa che non si compra in un negozio ma che nasce solo per te e per il momento in cui siamo qui insieme. Non ti svelo ancora niente e non ti do nessun indizio: rispondi con calma a queste poche domande, lasciati guidare passo dopo passo e scopri alla fine dove ti portano.",
+        ps: 'PS: il rilascio questa volta non l’ho fatto per Deloitte ma per te',
+        cta: 'Iniziamo',
+        next: 'interlude_intro',
+      },
+
+      // 2. Schermata animata intermedia 1 (Pacco regalo con fiocco e scintille)
+      interlude_intro: {
+        type: 'interlude',
+        variant: 'gift',
+        progress: 1,
+        badge: 'Si parte',
+        title: 'Un piccolo percorso pensato solo per te',
+        message: 'Mettiti comoda, rispondi con sincerità e lasciati guidare una schermata alla volta.',
+        cta: 'Apri la prima domanda',
+        next: 'q1',
+      },
+
+      // 3. Domanda 1 (obbligatoria prima)
+      q1: {
+        type: 'single',
+        progress: 2,
+        question: 'Ti è piaciuto il regalo di Natale?',
+        options: [
+          { label: 'Siiiiiii!!! Tanto!!!', next: 'q2' },
+          { label: 'Sisi', next: 'q2' },
+          { label: 'Non tanto…', next: 'q1_branch_3' },
+          { label: 'Ja, sono da zo**ola, ma che mi hai preso', next: 'q1_branch_4' },
+          { label: 'Già li tengo (un classico mio 🎻🧑‍🩰)', next: 'q1_branch_5' },
+        ],
+      },
+
+      // Ramificazione Q1 opzione 3
+      q1_branch_3: {
+        type: 'single',
+        progress: 2,
+        question: '😭😭😭😭😭😭 cosa non ti è piaciuto??',
+        options: [
+          { label: 'Ne volevo altri', next: 'q2' },
+          { label: 'il tacco è alto', next: 'q2' },
+          { label: 'li volevo senza tacco', next: 'q2' },
+          { label: 'volevo un altro colore', next: 'q2' },
+          { label: 'altro', next: 'q2' },
+        ],
+      },
+
+      // Ramificazione Q1 opzione 4
+      q1_branch_4: {
+        type: 'reaction',
+        progress: 2,
+        message: '😩😩😩 ma tu non li indossi da zo**ola, sono da zo**la per chi è zo**ola!',
+        cta: 'Avanti',
+        next: 'q2',
+      },
+
+      // Ramificazione Q1 opzione 5
+      q1_branch_5: {
+        type: 'single',
+        progress: 2,
+        question: '😳😳😳😳😳 ma veramente? Ancora? Ma in che senso?',
+        options: [
+          { label: 'Eh si', next: 'q2' },
+          { label: 'si, non mi guardi bene, l’hai fatto di nuovo!', next: 'q2' },
+          { label: 'sì ma non fa nulla, basta il gesto ❤️', next: 'q2' },
+          { label: 'si, facciamo il reso', next: 'q2' },
+        ],
+      },
+
+      // 4. Domanda 2 (obbligatoria seconda)
+      q2: {
+        type: 'single',
+        progress: 3,
+        question: "A proposito del regalo, c’è una cosa MOLTO IMPORTANTE da considerare: l’anno scorso lo scatolo della pesca è diventata anche una cuccia per winnie. Quest'anno lo è?",
+        options: [
+          { label: 'Noooo impossibile', next: 'interlude_winnie' },
+          { label: 'siii sicuramente', next: 'interlude_winnie' },
+          { label: 'forse! Proviamo a infilarcelo subito!', next: 'q2_branch_winnie' },
+          { label: 'forse! Quando torno a casa provo a infilarcelo!', next: 'interlude_winnie' },
+        ],
+      },
+
+      // Ramificazione Q2 penultima opzione
+      q2_branch_winnie: {
+        type: 'single',
+        progress: 3,
+        question: 'allora ci è antrato??',
+        options: [
+          { label: 'Siii!!', next: 'interlude_winnie' },
+          { label: 'Purtroppo no è scappato via!', next: 'interlude_winnie' },
+          { label: 'Sì e scatto anche una bella foto ricordo di winnie 😽', next: 'winnie_photo' },
+        ],
+      },
+
+      // Schermata interattiva Polaroid di Winnie
+      winnie_photo: {
+        type: 'winnie_photo',
+        progress: 3,
+        next: 'interlude_winnie',
+      },
+
+      // 5. Schermata animata intermedia 2 (Winnie che sbuca dalla scatola)
+      interlude_winnie: {
+        type: 'interlude',
+        variant: 'winnie',
+        progress: 4,
+        badge: 'Controllo qualità Winnie',
+        title: 'Scatolo ufficialmente ispezionato!',
+        message: 'Ora che abbiamo risolto la questione più importante di casa, passiamo alle cose golose.',
+        cta: 'Continua',
+        next: 'q3',
+      },
+
+      // 6. Domanda 3 (pizza preferita)
+      q3: {
+        type: 'single',
+        progress: 5,
+        question: 'Quale pizza che hai mangiato con me ti è piaciuta di più?',
+        options: [
+          { label: 'ortolana Vincenzo capuano', next: 'q4' },
+          { label: 'ortolana a la ruota a Perdifumo', next: 'q4' },
+          { label: 'Margherita da Pepe in grani', next: 'q4' },
+          { label: 'sei tu la mia pizza preferita! Adoro mangiare te', next: 'q3_branch_love' },
+        ],
+      },
+
+      // Ramificazione Q3 ultima opzione
+      q3_branch_love: {
+        type: 'reaction',
+        progress: 5,
+        message: 'lo sapevo che ti piacevo più dell’ortolana! Ma non sono geloso dell’ortolana',
+        cta: 'Avanti',
+        next: 'q4',
+      },
+
+      // 7. Domanda 4 (Scelta multipla 1)
+      q4: {
+        type: 'multi',
+        progress: 6,
+        badge: 'Scelta multipla',
+        question: 'Quando facciamo una giornata o un weekend fuori insieme, cosa non può mai mancare?',
+        options: [
+          'Un posto buono dove mangiare bene',
+          "Camminare tanto senza guardare troppo l'orologio",
+          'Qualche foto ricordo fatta al volo',
+          'Un momento di relax totale senza fretta',
+        ],
+        cta: 'Conferma e continua',
+        next: 'q5',
+      },
+
+      // 8. Domanda 5 (cagnolino in macchina)
+      q5: {
+        type: 'single',
+        progress: 7,
+        question: 'E se ti dicessi che in macchina ho un cagnolino per te come reagiresti?',
+        options: [
+          { label: 'Oddio lo voglio subito!', next: 'q5_branch_all' },
+          { label: 'Che bello, però non sono pronta, non me l’aspettavo', next: 'q5_branch_all' },
+          { label: 'mi dispiace che hai preso il fastidio ma purtroppo non posso tenerlo! 😔', next: 'q5_branch_all' },
+        ],
+      },
+
+      // Ramificazione Q5 (per ogni risposta)
+      q5_branch_all: {
+        type: 'reaction',
+        progress: 7,
+        message: 'tranquilla purtroppo non c’è nessun cagnolino, però arriverà il momento giusto per averlo! Non temere! Ogni cosa arriva al momento giusto!',
+        cta: 'Avanti',
+        next: 'interlude_moments',
+      },
+
+      // 9. Schermata animata intermedia 3 (Calici che brindano con stelline)
+      interlude_moments: {
+        type: 'interlude',
+        variant: 'moments',
+        progress: 8,
+        badge: 'Noi due',
+        title: 'Un brindisi a tutti i nostri momenti',
+        message: 'Dalle cene improvvisate alle risate senza motivo, ogni istante insieme ha già il suo sapore speciale.',
+        cta: 'Avanti',
+        next: 'q6',
+      },
+
+      // 10. Domanda 6 (paella a Barcellona vs Santorini)
+      q6: {
+        type: 'single',
+        progress: 9,
+        question: 'Parliamo di top cibo insieme: Ti è piaciuta più la cena di paella a Barcellona da el glop o il pranzo a Santorini alla taverna con i polipi?',
+        options: [
+          { label: 'Barcelona, espana, mi vida', next: 'q7' },
+          { label: 'paella un po di più', next: 'q7' },
+          { label: 'quel pranzo era buonissimo, devo sceglierlo!', next: 'q7' },
+          { label: 'Tutti e due allo stesso modo! Nessun apprezzamento particolare.', next: 'q7' },
+        ],
+      },
+
+      // 11. Domanda 7 (Scelta multipla 2 neutra, zero accenni a viaggi)
+      q7: {
+        type: 'multi',
+        progress: 10,
+        badge: 'Scelta multipla',
+        question: 'Se avessimo una giornata intera completamente libera senza impegni, come la passeresti?',
+        options: [
+          "Dormire un po' di più e fare colazione con calma",
+          'Provare un localino nuovo per pranzo o cena',
+          'Giro per negozi o passeggiate senza meta',
+          'Divano, film e zero pensieri',
+        ],
+        cta: 'Conferma e continua',
+        next: 'q8',
+      },
+
+      // 12. Domanda 8 (ultimo giorno della tua vita)
+      q8: {
+        type: 'single',
+        progress: 11,
+        question: 'Se ti dicessi che l’ultimo giorno della tua vita puoi fare solo due cose: mangiare McDonald o sushi. Quali dei due sceglieresti?',
+        options: [
+          { label: 'Mc donald ovvio!', next: 'suspense_1' },
+          { label: 'Sushi da tatami!', next: 'suspense_1' },
+          { label: 'Mhhhhh non saprei', next: 'suspense_1' },
+          { label: 'nessuno dei due! Morirei senza mangiare né sushi né McDonald', next: 'suspense_1' },
+        ],
+      },
+
+      // 13. 5 Schermate di suspense SENZA ALCUN SPOILER
+      suspense_1: {
+        type: 'suspense',
+        progress: 12,
+        icon: '✨',
+        animClass: 'gentle-float',
+        badge: 'Fermo un attimo',
+        title: 'Hai appena superato tutte le domande',
+        message: 'Ma non pensare che sia finita qui... adesso inizia la parte più bella.',
+        cta: 'Continua',
+        next: 'suspense_2',
+      },
+
+      suspense_2: {
+        type: 'suspense',
+        progress: 13,
+        icon: '🤫',
+        animClass: 'gentle-beat',
+        badge: 'Acqua in bocca',
+        title: 'Non provare a indovinare',
+        message: 'Anche se mi guardi negli occhi adesso, non ti dirò una sola parola prima del momento giusto.',
+        cta: 'Avanti',
+        next: 'suspense_3',
+      },
+
+      suspense_3: {
+        type: 'suspense',
+        progress: 14,
+        icon: '⏳',
+        animClass: 'gentle-float',
+        badge: 'Quasi ci siamo',
+        title: 'Respira un secondo',
+        message: 'Ogni clic ti avvicina sempre di più a quello che ho tenuto nascosto fino a stasera.',
+        cta: 'Prosegui',
+        next: 'suspense_4',
+      },
+
+      suspense_4: {
+        type: 'suspense',
+        progress: 15,
+        icon: '🎁',
+        animClass: 'gentle-beat',
+        badge: 'Ci siamo davvero',
+        title: 'Ultimo passaggio prima di scoprire tutto',
+        message: 'Metti da parte ogni pensiero, sorridi e preparati per la prossima schermata.',
+        cta: 'Sono pronta',
+        next: 'suspense_5',
+      },
+
+      suspense_5: {
+        type: 'suspense',
+        progress: 16,
+        icon: '💫',
+        animClass: 'gentle-float',
+        badge: '3... 2... 1...',
+        title: 'Pronta ad aprire la busta sigillata?',
+        message: 'Premi qui sotto, tocca il sigillo in ceralacca e scopri la sorpresa.',
+        cta: 'Vai alla busta',
+        next: 'reveal',
+      },
+
+      // 14. Rivelazione con Busta sigillata in ceralacca
+      reveal: {
+        type: 'reveal',
+        progress: 17,
+        badge: 'Regalo di Compleanno',
+        title: 'Partiamo insieme dal 19 al 22 marzo!',
+        body1: 'Tutte queste domande servivano a portarti qui: il vero extra di oggi è il regalo per il tuo compleanno, un viaggio di quattro giorni insieme dal 19 al 22 marzo.',
+        body2: 'Mi sono già occupato di guardare voli e alloggi per cinque destinazioni diverse. Sono tutte opzioni cancellabili e senza vincoli: guardale con calma e scegli quella che ti ispira di più.',
+        cta: 'Vedi le 5 mete',
+        next: 'destinations',
+      },
+
+      // 15. Scelta tra le 5 mete
+      destinations: {
+        type: 'destinations',
+        progress: 18,
+      },
+
+      // Schermata dedicata dopo la scelta della meta (Boarding Pass personalizzato)
+      boarding_pass: {
+        type: 'boarding_pass',
+        progress: 19,
+        cta: 'Continua',
+        next: 'finale_collage',
+      },
+
+      // Schermata dedicata dopo aver cliccato "Nessuna scelta"
+      no_choice: {
+        type: 'no_choice',
+        progress: 19,
+        title: 'Nessun problema, davvero',
+        body: "So che quei giorni possono essere complicati o che incastrare un viaggio non è sempre semplice, e ci tengo che tu ti senta sempre libera di dirmelo senza alcun pensiero. Va benissimo così: alla fine l'unica cosa che conta davvero è stare insieme e goderci il tempo che abbiamo.",
+        cta: 'Continua',
+        next: 'finale_collage',
+      },
+
+      // 16a. Finale 1: Collage grande delle 2 foto insieme
+      finale_collage: {
+        type: 'finale_collage',
+        progress: 20,
+        caption: 'Qualunque meta sceglieremo per il tuo compleanno, la parte migliore resta sempre stare insieme.',
+        cta: 'Avanti',
+        next: 'finale_baguette',
+      },
+
+      // 16b. Finale 2: Foto baguette + sola scritta "Buon Natale baguette lila"
+      finale_baguette: {
+        type: 'finale_baguette',
+        progress: 21,
+        text: 'Buon Natale baguette lila',
+        cta: 'Avanti',
+        next: 'finale_selfie',
+      },
+
+      // 16c. Finale 3: Cartolina interattiva "Noi due oggi (24 Dicembre)" scaricabile
+      finale_selfie: {
+        type: 'finale_selfie',
+        progress: 22,
+        next: 'finale_gift_prompt',
+      },
+
+      // 16d. Finale 4: Invito ad aprire l'ultimo pensierino fisico
+      finale_gift_prompt: {
+        type: 'finale_gift_prompt',
+        progress: 23,
+        text: "Aspetta, prima di chiudere davvero c'è un'ultimissima cosa piccola piccola. Ora puoi aprire l'ultimo pensierino che ti ho preparato... quando l'hai scartato, premi qui sotto.",
+        cta: 'Continua',
+        next: 'finale_tea',
+      },
+
+      // 16e. Finale 5: Tazza natalizia e tisana all'arancia rossa
+      finale_tea: {
+        type: 'finale_tea',
+        progress: 24,
+        text: "Goditi questa tisana all'arancia rossa al caldo... e ancora Buon Natale, Lila.",
+        cta: 'Rivedi tutto',
+      },
+    };
+
+    const TOTAL_STEPS = 24;
+
+    /* ==========================================================================
+       STATO DELL'APPLICAZIONE E NAVIGAZIONE
+       ========================================================================== */
+    const state = {
+      historyStack: ['intro'],
+      answers: {},
+      selectedCity: null,
+      winnieDataUrl: null,
+      envelopeOpened: false,
+      selfieCardDataUrl: null,
+    };
+
+    const appRoot = document.getElementById('app-root');
+    const topNav = document.getElementById('top-nav');
+    const backBtn = document.getElementById('back-btn');
+    const progressFill = document.getElementById('progress-fill');
+    const stepLabel = document.getElementById('step-label');
+
+    function getCurrentScreenId() {
+      return state.historyStack[state.historyStack.length - 1];
+    }
+
+    function navigateTo(screenId) {
+      if (!SCREENS[screenId]) return;
+      state.historyStack.push(screenId);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBack() {
+      if (state.historyStack.length <= 1) return;
+      state.historyStack.pop();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartApp() {
+      state.historyStack = ['intro'];
+      state.answers = {};
+      state.selectedCity = null;
+      state.envelopeOpened = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    backBtn.addEventListener('click', goBack);
+
+    /* ==========================================================================
+       HELPER IMMAGINI CON FALLBACK SICURO E SALVATAGGIO SMART SU SMARTPHONE
+       ========================================================================== */
+    function resolveImage(key, fallbackLabel) {
+      const url = (FOTO_URL[key] || '').trim();
+      if (url.length > 0) return url;
+      const encoded = encodeURIComponent(fallbackLabel);
+      return `https://placehold.co/800x600/F6E8E2/2C221E?text=${encoded}`;
+    }
+
+    // Salva o condivide l'immagine tramite Web Share API (perfetto su iPhone/Android) con fallback download
+    async function saveOrShareDataUrl(dataUrl, fileName, shareTitle) {
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          await navigator.share({
+            files: [file],
+            title: shareTitle,
+          });
+          return;
+        }
+      } catch (err) {
+        // Prosegue con il download classico
+      }
+
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* ==========================================================================
+       EFFETTO CORIANDOLI PER LA SCHERMATA DI RIVELAZIONE
+       ========================================================================== */
+    let confettiAnimId = null;
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#C86D51', '#D4A373', '#E8C5B8', '#2D5A43', '#D1492A'];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: 2.0 + Math.random() * 2.6,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.12,
+        opacity: 0.95,
+      }));
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let active = 0;
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (frame > 130) p.opacity -= 0.015;
+
+          if (p.opacity > 0 && p.y < canvas.height + 30) {
+            active++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+
+        if (active > 0) {
+          confettiAnimId = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      tick();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    /* ==========================================================================
+       ESCAPE HTML PER SICUREZZA DEI TESTI
+       ========================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ==========================================================================
+       RENDERIZZAZIONE SCHERMATE
+       ========================================================================== */
+    function render() {
+      const screenId = getCurrentScreenId();
+      const screen = SCREENS[screenId];
+      if (!screen) return;
+
+      // Gestione visibilità barra superiore e tasto Indietro
+      if (screenId === 'intro' || state.historyStack.length <= 1) {
+        topNav.classList.add('hidden');
+        topNav.classList.remove('flex');
+      } else {
+        topNav.classList.remove('hidden');
+        topNav.classList.add('flex');
+        const pct = Math.min(100, Math.round((screen.progress / TOTAL_STEPS) * 100));
+        progressFill.style.width = `${pct}%`;
+        stepLabel.textContent = `${screen.progress} / ${TOTAL_STEPS}`;
+      }
+
+      appRoot.innerHTML = '';
+
+      if (screen.type === 'intro') {
+        renderIntro(screen);
+      } else if (screen.type === 'interlude') {
+        renderInterlude(screen);
+      } else if (screen.type === 'single') {
+        renderSingleQuestion(screenId, screen);
+      } else if (screen.type === 'multi') {
+        renderMultiQuestion(screenId, screen);
+      } else if (screen.type === 'reaction') {
+        renderReaction(screen);
+      } else if (screen.type === 'winnie_photo') {
+        renderWinniePhoto(screen);
+      } else if (screen.type === 'suspense') {
+        renderSuspense(screen);
+      } else if (screen.type === 'reveal') {
+        renderReveal(screen);
+      } else if (screen.type === 'destinations') {
+        renderDestinations();
+      } else if (screen.type === 'boarding_pass') {
+        renderBoardingPass(screen);
+      } else if (screen.type === 'no_choice') {
+        renderNoChoiceScreen(screen);
+      } else if (screen.type === 'finale_collage') {
+        renderFinaleCollage(screen);
+      } else if (screen.type === 'finale_baguette') {
+        renderFinaleBaguette(screen);
+      } else if (screen.type === 'finale_selfie') {
+        renderFinaleSelfie(screen);
+      } else if (screen.type === 'finale_gift_prompt') {
+        renderFinaleGiftPrompt(screen);
+      } else if (screen.type === 'finale_tea') {
+        renderFinaleTea(screen);
+      }
+    }
+
+    function renderIntro(screen) {
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      const pwaTipHtml = isStandalone
+        ? ''
+        : `
+          <div class="mt-6 pt-5 border-t border-blush/70 text-center">
+            <p class="text-xs text-muted leading-relaxed">
+              📲 Vuoi tenerla sempre sul telefono? Apri il menu del browser (<strong>Condividi</strong> su iPhone o <strong>⋮</strong> su Android) e tocca <strong>Aggiungi alla schermata Home</strong>.
+            </p>
+          </div>
+        `;
+
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-7 sm:p-11 shadow-card border border-blush/70">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight mb-5">
+            ${escapeHtml(screen.title)}
+          </h1>
+
+          <p class="text-base sm:text-[17px] leading-relaxed text-espresso/90 mb-5">
+            ${escapeHtml(screen.body)}
+          </p>
+
+          <p class="p-4 rounded-2xl bg-cream/90 border border-blush/80 text-sm sm:text-[15px] italic font-medium text-espresso/90 mb-8">
+            ${escapeHtml(screen.ps)}
+          </p>
+
+          <button
+            id="start-btn"
+            type="button"
+            class="tactile-btn w-full py-4 px-6 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base sm:text-lg shadow-glow flex items-center justify-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-terracotta/50"
+          >
+            <span>${escapeHtml(screen.cta)}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          ${pwaTipHtml}
+        </section>
+      `;
+
+      document.getElementById('start-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    function renderInterlude(screen) {
+      let illustrationSvg = '';
+
+      if (screen.variant === 'gift') {
+        illustrationSvg = `
+          <svg class="w-32 h-32 overflow-visible" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="sparkle-1" d="M26 36 L29 43 L36 46 L29 49 L26 56 L23 49 L16 46 L23 43 Z" fill="#D4A373" />
+            <path class="sparkle-2" d="M112 28 L115 35 L122 38 L115 41 L112 48 L109 41 L102 38 L109 35 Z" fill="#C86D51" />
+            <circle class="sparkle-3" cx="44" cy="22" r="3.5" fill="#2D5A43" />
+            <circle class="sparkle-1" cx="98" cy="56" r="3" fill="#D4A373" />
+
+            <g class="gift-wobble">
+              <rect x="34" y="64" width="72" height="54" rx="10" fill="#C86D51" />
+              <rect x="64" y="64" width="12" height="54" fill="#FAF6F1" />
+              <rect x="28" y="50" width="84" height="16" rx="6" fill="#B15A3F" />
+              <rect x="64" y="50" width="12" height="16" fill="#FAF6F1" />
+              <path d="M70 50 C55 34, 40 42, 54 50 Z" fill="#D4A373" />
+              <path d="M70 50 C85 34, 100 42, 86 50 Z" fill="#D4A373" />
+              <circle cx="70" cy="50" r="5" fill="#FFFDF9" />
+            </g>
+          </svg>
+        `;
+      } else if (screen.variant === 'winnie') {
+        illustrationSvg = `
+          <svg class="w-32 h-32 overflow-visible" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="sparkle-1" d="M32 34 C32 30, 26 28, 26 33 C26 37, 32 41, 32 41 C32 41, 38 37, 38 33 C38 28, 32 30, 32 34 Z" fill="#C86D51" />
+            <path class="sparkle-2" d="M108 28 C108 24, 102 22, 102 27 C102 31, 108 35, 108 35 C108 35, 114 31, 114 27 C114 22, 108 24, 108 28 Z" fill="#D4A373" />
+
+            <g class="kitty-peek">
+              <path d="M47 68 L44 43 L62 56 Z" fill="#2C221E" />
+              <path d="M49 64 L47 48 L59 57 Z" fill="#E8C5B8" />
+              <path d="M93 68 L96 43 L78 56 Z" fill="#2C221E" />
+              <path d="M91 64 L93 48 L81 57 Z" fill="#E8C5B8" />
+              <ellipse cx="70" cy="68" rx="25" ry="20" fill="#2C221E" />
+              <circle cx="61" cy="65" r="3.4" fill="#FFFDF9" />
+              <circle cx="79" cy="65" r="3.4" fill="#FFFDF9" />
+              <circle cx="61.5" cy="65" r="1.6" fill="#2C221E" />
+              <circle cx="79.5" cy="65" r="1.6" fill="#2C221E" />
+              <path d="M67 71 L73 71 L70 74 Z" fill="#E8C5B8" />
+            </g>
+
+            <rect x="30" y="72" width="80" height="48" rx="9" fill="#D4A373" />
+            <rect x="65" y="72" width="10" height="48" fill="#C86D51" />
+            <path d="M30 72 L20 62 L65 62 L70 72 Z" fill="#E6C29F" />
+            <path d="M110 72 L120 62 L75 62 L70 72 Z" fill="#E6C29F" />
+          </svg>
+        `;
+      } else {
+        illustrationSvg = `
+          <svg class="w-32 h-32 overflow-visible" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="sparkle-1" d="M70 20 L73 28 L81 31 L73 34 L70 42 L67 34 L59 31 L67 28 Z" fill="#D4A373" />
+            <circle class="sparkle-2" cx="48" cy="28" r="3" fill="#C86D51" />
+            <circle class="sparkle-3" cx="92" cy="28" r="3" fill="#2D5A43" />
+
+            <g class="toast-left">
+              <path d="M34 46 H58 L55 70 C54 78, 38 78, 37 70 Z" fill="#F6E8E2" stroke="#C86D51" stroke-width="2.5" />
+              <path d="M36 58 H56 L55 69 C54 75, 38 75, 37 69 Z" fill="#C86D51" opacity="0.75" />
+              <line x1="46" y1="76" x2="46" y2="104" stroke="#C86D51" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="36" y1="104" x2="56" y2="104" stroke="#C86D51" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <g class="toast-right">
+              <path d="M82 46 H106 L103 70 C102 78, 86 78, 85 70 Z" fill="#F5EBDD" stroke="#D4A373" stroke-width="2.5" />
+              <path d="M84 58 H104 L103 69 C102 75, 86 75, 85 69 Z" fill="#D4A373" opacity="0.85" />
+              <line x1="94" y1="76" x2="94" y2="104" stroke="#D4A373" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="84" y1="104" x2="104" y2="104" stroke="#D4A373" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </svg>
+        `;
+      }
+
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-7 sm:p-11 shadow-card border border-blush/70 text-center">
+          <div class="w-40 h-40 mx-auto mb-5 rounded-full bg-gradient-to-b from-cream to-blushSoft/65 border border-blush flex items-center justify-center shadow-soft">
+            ${illustrationSvg}
+          </div>
+
+          <div class="soft-pulse inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldSoft border border-gold/45 text-espresso text-xs font-bold uppercase tracking-wider mb-4">
+            <span>✨</span>
+            <span>${escapeHtml(screen.badge)}</span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug mb-4">
+            ${escapeHtml(screen.title)}
+          </h2>
+
+          <p class="text-base sm:text-[17px] text-espresso/85 leading-relaxed max-w-md mx-auto mb-8">
+            ${escapeHtml(screen.message)}
+          </p>
+
+          <button
+            id="interlude-next-btn"
+            type="button"
+            class="tactile-btn w-full sm:w-auto sm:min-w-[250px] py-4 px-8 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base shadow-glow inline-flex items-center justify-center gap-2"
+          >
+            <span>${escapeHtml(screen.cta)}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </section>
+      `;
+
+      document.getElementById('interlude-next-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    function renderSingleQuestion(screenId, screen) {
+      const savedIndex = state.answers[screenId];
+
+      const optionsHtml = screen.options
+        .map((opt, idx) => {
+          const isSelected = savedIndex === idx;
+          const delay = idx * 65;
+          return `
+            <button
+              type="button"
+              data-option-idx="${idx}"
+              style="animation-delay: ${delay}ms"
+              class="option-stagger tactile-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${
+                isSelected
+                  ? 'bg-blushSoft border-terracotta text-espresso shadow-soft'
+                  : 'bg-cream/65 hover:bg-blushSoft/75 border-blush/80 hover:border-terracotta/70 text-espresso'
+              }"
+            >
+              <span class="text-[15px] sm:text-base font-medium leading-snug">${escapeHtml(opt.label)}</span>
+              <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
+                isSelected ? 'bg-terracotta text-white' : 'bg-ivory border border-blush text-terracotta'
+              }">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-6 sm:p-10 shadow-card border border-blush/70">
+          <h2 class="font-serif text-2xl sm:text-[28px] font-bold text-espresso leading-snug mb-6">
+            ${escapeHtml(screen.question)}
+          </h2>
+
+          <div class="space-y-3">
+            ${optionsHtml}
+          </div>
+        </section>
+      `;
+
+      appRoot.querySelectorAll('[data-option-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-option-idx'));
+          const chosen = screen.options[idx];
+          state.answers[screenId] = idx;
+          navigateTo(chosen.next);
+        });
+      });
+    }
+
+    function renderMultiQuestion(screenId, screen) {
+      if (!Array.isArray(state.answers[screenId])) {
+        state.answers[screenId] = [];
+      }
+      const selectedSet = new Set(state.answers[screenId]);
+
+      const optionsHtml = screen.options
+        .map((label, idx) => {
+          const checked = selectedSet.has(idx);
+          const delay = idx * 65;
+          return `
+            <button
+              type="button"
+              data-multi-idx="${idx}"
+              style="animation-delay: ${delay}ms"
+              aria-pressed="${checked}"
+              class="option-stagger tactile-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 ${
+                checked
+                  ? 'bg-blushSoft border-terracotta text-espresso shadow-soft'
+                  : 'bg-cream/65 hover:bg-blushSoft/65 border-blush/80 hover:border-terracotta/60 text-espresso'
+              }"
+            >
+              <span
+                data-check-box
+                class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border-2 transition-colors ${
+                  checked
+                    ? 'bg-terracotta border-terracotta text-white'
+                    : 'bg-ivory border-terracotta/50 text-transparent'
+                }"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="text-[15px] sm:text-base font-medium leading-snug">${escapeHtml(label)}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const canProceed = selectedSet.size > 0;
+
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-6 sm:p-10 shadow-card border border-blush/70">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldSoft text-espresso text-xs font-bold uppercase tracking-wide mb-4">
+            <span>✓</span>
+            <span>${escapeHtml(screen.badge)}</span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-[28px] font-bold text-espresso leading-snug mb-2">
+            ${escapeHtml(screen.question)}
+          </h2>
+          <p class="text-xs sm:text-sm text-muted mb-6">
+            Puoi selezionare una o più risposte prima di continuare.
+          </p>
+
+          <div class="space-y-3 mb-7">
+            ${optionsHtml}
+          </div>
+
+          <button
+            id="multi-confirm-btn"
+            type="button"
+            ${canProceed ? '' : 'disabled'}
+            class="tactile-btn w-full py-4 px-6 rounded-2xl font-bold text-base flex items-center justify-center gap-2 ${
+              canProceed
+                ? 'bg-terracotta hover:bg-terracottaDark text-white shadow-glow cursor-pointer'
+                : 'bg-blush/50 text-muted/70 cursor-not-allowed'
+            }"
+          >
+            <span>${escapeHtml(screen.cta)}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </section>
+      `;
+
+      const confirmBtn = document.getElementById('multi-confirm-btn');
+
+      // Aggiornamento mirato nel DOM senza ricaricare la card (zero refresh/sfarfallio)
+      function syncMultiChoiceUI() {
+        appRoot.querySelectorAll('[data-multi-idx]').forEach((btn) => {
+          const idx = Number(btn.getAttribute('data-multi-idx'));
+          const checked = selectedSet.has(idx);
+          const box = btn.querySelector('[data-check-box]');
+
+          btn.setAttribute('aria-pressed', String(checked));
+          if (checked) {
+            btn.classList.remove('bg-cream/65', 'hover:bg-blushSoft/65', 'border-blush/80', 'hover:border-terracotta/60');
+            btn.classList.add('bg-blushSoft', 'border-terracotta', 'shadow-soft');
+            box.classList.remove('bg-ivory', 'border-terracotta/50', 'text-transparent');
+            box.classList.add('bg-terracotta', 'border-terracotta', 'text-white');
+          } else {
+            btn.classList.remove('bg-blushSoft', 'border-terracotta', 'shadow-soft');
+            btn.classList.add('bg-cream/65', 'hover:bg-blushSoft/65', 'border-blush/80', 'hover:border-terracotta/60');
+            box.classList.remove('bg-terracotta', 'border-terracotta', 'text-white');
+            box.classList.add('bg-ivory', 'border-terracotta/50', 'text-transparent');
+          }
+        });
+
+        const enabled = selectedSet.size > 0;
+        confirmBtn.disabled = !enabled;
+        if (enabled) {
+          confirmBtn.classList.remove('bg-blush/50', 'text-muted/70', 'cursor-not-allowed');
+          confirmBtn.classList.add('bg-terracotta', 'hover:bg-terracottaDark', 'text-white', 'shadow-glow', 'cursor-pointer');
+        } else {
+          confirmBtn.classList.remove('bg-terracotta', 'hover:bg-terracottaDark', 'text-white', 'shadow-glow', 'cursor-pointer');
+          confirmBtn.classList.add('bg-blush/50', 'text-muted/70', 'cursor-not-allowed');
+        }
+      }
+
+      appRoot.querySelectorAll('[data-multi-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-multi-idx'));
+          if (selectedSet.has(idx)) {
+            selectedSet.delete(idx);
+          } else {
+            selectedSet.add(idx);
+          }
+          state.answers[screenId] = Array.from(selectedSet);
+          syncMultiChoiceUI();
+        });
+      });
+
+      confirmBtn.addEventListener('click', () => {
+        if (selectedSet.size > 0) {
+          navigateTo(screen.next);
+        }
+      });
+    }
+
+    function renderReaction(screen) {
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-7 sm:p-11 shadow-card border border-blush/70 text-center">
+          <div class="bg-cream/80 border border-blush rounded-2xl p-6 sm:p-8 mb-8">
+            <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso leading-relaxed">
+              ${escapeHtml(screen.message)}
+            </p>
+          </div>
+
+          <button
+            id="reaction-next-btn"
+            type="button"
+            class="tactile-btn w-full sm:w-auto sm:min-w-[240px] py-4 px-8 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base shadow-glow inline-flex items-center justify-center gap-2"
+          >
+            <span>${escapeHtml(screen.cta)}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </section>
+      `;
+
+      document.getElementById('reaction-next-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    /* ==========================================================================
+       INTERATTIVO 1: FOTO POLAROID DI WINNIE NELLO SCATOLO
+       ========================================================================== */
+    function renderWinniePhoto(screen) {
+      const hasPhoto = Boolean(state.winnieDataUrl);
+
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-6 sm:p-10 shadow-card border border-blush/70 text-center">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-goldSoft text-espresso text-xs font-bold uppercase tracking-wide mb-4">
+            <span>😽</span>
+            <span>Scatto ricordo</span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug mb-2">
+            La cuccia ufficiale di Winnie
+          </h2>
+          <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-6">
+            Scatta o carica una foto di Winnie nello scatolo per metterla subito nella sua cornice Polaroid.
+          </p>
+
+          <input
+            id="winnie-file-input"
+            type="file"
+            accept="image/*"
+            class="hidden"
+          />
+
+          <div id="winnie-polaroid-container" class="max-w-xs mx-auto mb-6 ${hasPhoto ? '' : 'hidden'}">
+            <div class="polaroid-card">
+              <div class="aspect-square w-full overflow-hidden rounded-xl bg-blushSoft mb-3">
+                <img
+                  id="winnie-preview-img"
+                  src="${hasPhoto ? state.winnieDataUrl : ''}"
+                  alt="Winnie nello scatolo"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="font-serif italic text-base text-espresso">
+                Winnie approved • Buon Natale
+              </p>
+            </div>
+
+            <button
+              id="download-winnie-btn"
+              type="button"
+              class="tactile-btn mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream border border-blush text-xs font-bold text-espresso hover:bg-blushSoft"
+            >
+              <span>⬇️</span>
+              <span>Salva o condividi Polaroid</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <label
+              for="winnie-file-input"
+              class="tactile-btn cursor-pointer w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-goldSoft hover:bg-gold/30 border border-gold/50 text-espresso font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2"
+            >
+              <span>📸</span>
+              <span>${hasPhoto ? 'Cambia foto di Winnie' : 'Carica o scatta foto di Winnie'}</span>
+            </label>
+
+            <button
+              id="winnie-next-btn"
+              type="button"
+              class="tactile-btn w-full sm:w-auto sm:min-w-[180px] py-3.5 px-7 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm sm:text-base shadow-glow inline-flex items-center justify-center gap-2"
+            >
+              <span>Avanti</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </section>
+      `;
+
+      const fileInput = document.getElementById('winnie-file-input');
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.winnieDataUrl = reader.result;
+          render();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const downloadBtn = document.getElementById('download-winnie-btn');
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', () => {
+          if (!state.winnieDataUrl) return;
+          generatePolaroidDownload(state.winnieDataUrl, 'Winnie approved • Buon Natale', 'winnie-polaroid.png');
+        });
+      }
+
+      document.getElementById('winnie-next-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    function generatePolaroidDownload(imgSrc, captionText, fileName) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const size = 900;
+        const pad = 54;
+        const bottomPad = 150;
+        canvas.width = size + pad * 2;
+        canvas.height = size + pad + bottomPad;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, pad, pad, size, size);
+
+        ctx.fillStyle = '#2C221E';
+        ctx.font = 'italic 600 36px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(captionText, canvas.width / 2, size + pad + 92);
+
+        const finalDataUrl = canvas.toDataURL('image/png');
+        saveOrShareDataUrl(finalDataUrl, fileName, captionText);
+      };
+      img.src = imgSrc;
+    }
+
+    function renderSuspense(screen) {
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-7 sm:p-11 shadow-card border border-blush/70 text-center">
+          <div class="${escapeHtml(screen.animClass)} w-16 h-16 mx-auto mb-4 rounded-2xl bg-goldSoft border border-gold/40 flex items-center justify-center text-3xl shadow-soft">
+            ${escapeHtml(screen.icon)}
+          </div>
+
+          <div class="soft-pulse inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blushSoft border border-blush text-terracotta text-xs font-bold uppercase tracking-wider mb-5">
+            <span>${escapeHtml(screen.badge)}</span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug mb-4">
+            ${escapeHtml(screen.title)}
+          </h2>
+
+          <div class="bg-cream/85 border border-blush/80 rounded-2xl p-5 sm:p-7 mb-7 max-w-lg mx-auto">
+            <p class="text-base sm:text-lg text-espresso/90 leading-relaxed">
+              ${escapeHtml(screen.message)}
+            </p>
+            <div class="flex items-center justify-center gap-2 mt-4" aria-hidden="true">
+              <span class="dot-1 w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+              <span class="dot-2 w-2.5 h-2.5 rounded-full bg-gold"></span>
+              <span class="dot-3 w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+            </div>
+          </div>
+
+          <button
+            id="suspense-next-btn"
+            type="button"
+            class="tactile-btn w-full sm:w-auto sm:min-w-[250px] py-4 px-8 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base shadow-glow inline-flex items-center justify-center gap-2"
+          >
+            <span>${escapeHtml(screen.cta)}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </section>
+      `;
+
+      document.getElementById('suspense-next-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    /* ==========================================================================
+       INTERATTIVO 2: RIVELAZIONE CON BUSTA SIGILLATA IN CERALACCA
+       ========================================================================== */
+    function renderReveal(screen) {
+      const isOpened = state.envelopeOpened;
+
+      if (!isOpened) {
+        appRoot.innerHTML = `
+          <section class="screen-enter bg-ivory rounded-3xl p-6 sm:p-10 shadow-card border-2 border-gold/60 text-center">
+            <div class="soft-pulse inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldSoft border border-gold/50 text-espresso text-xs font-bold uppercase tracking-wider mb-4">
+              <span>✉️</span>
+              <span>Per Lila</span>
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug mb-2">
+              C'è una busta sigillata per te
+            </h2>
+            <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-7">
+              Tocca il sigillo in ceralacca al centro per romperlo e aprire il biglietto.
+            </p>
+
+            <!-- Busta illustrata interattiva -->
+            <div class="relative max-w-md mx-auto h-64 sm:h-72 rounded-3xl bg-gradient-to-b from-cream to-blushSoft border-2 border-gold/60 shadow-card overflow-hidden flex items-center justify-center mb-4">
+              <!-- Lembi geometrici della busta -->
+              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Lembo sinistro -->
+                <polygon points="0,0 200,150 0,280" fill="#F5EBDD" stroke="#E8C5B8" stroke-width="1.5" />
+                <!-- Lembo destro -->
+                <polygon points="400,0 200,150 400,280" fill="#F5EBDD" stroke="#E8C5B8" stroke-width="1.5" />
+                <!-- Lembo inferiore -->
+                <polygon points="0,280 200,135 400,280" fill="#FAF6F1" stroke="#D4A373" stroke-width="2" />
+                <!-- Lembo superiore chiuso -->
+                <polygon points="0,0 200,165 400,0" fill="#E8C5B8" stroke="#D4A373" stroke-width="2" />
+              </svg>
+
+              <!-- Sigillo in ceralacca cliccabile -->
+              <button
+                id="wax-seal-btn"
+                type="button"
+                aria-label="Rompi il sigillo e apri la busta"
+                class="wax-seal-btn relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-terracotta via-terracottaDark to-bloodOrange border-4 border-gold text-ivory flex flex-col items-center justify-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-gold/50"
+              >
+                <span class="font-serif italic text-2xl font-bold leading-none">L</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest mt-1 text-goldSoft">Apri</span>
+              </button>
+            </div>
+          </section>
+        `;
+
+        const sealBtn = document.getElementById('wax-seal-btn');
+        sealBtn.addEventListener('click', () => {
+          if (state.envelopeOpened) return;
+          sealBtn.classList.add('wax-breaking');
+          setTimeout(() => {
+            state.envelopeOpened = true;
+            render();
+            launchConfetti();
+          }, 480);
+        });
+        return;
+      }
+
+      // Stato aperto: biglietto estratto con coriandoli
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-7 sm:p-11 shadow-card border-2 border-gold/60 text-center">
+          <div class="soft-pulse inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldSoft border border-gold/50 text-espresso text-xs font-bold uppercase tracking-wider mb-5">
+            <span>🎂</span>
+            <span>${escapeHtml(screen.badge)}</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight mb-5">
+            ${escapeHtml(screen.title)}
+          </h1>
+
+          <div class="space-y-4 text-base sm:text-[17px] leading-relaxed text-espresso/90 max-w-xl mx-auto mb-8">
+            <p>${escapeHtml(screen.body1)}</p>
+            <p class="p-4 rounded-2xl bg-cream/90 border border-blush/80 font-medium text-espresso">
+              ${escapeHtml(screen.body2)}
+            </p>
+          </div>
+
+          <button
+            id="reveal-cta-btn"
+            type="button"
+            class="tactile-btn w-full py-4 px-6 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base sm:text-lg shadow-glow inline-flex items-center justify-center gap-2.5"
+          >
+            <span>✈️</span>
+            <span>${escapeHtml(screen.cta)}</span>
+          </button>
+        </section>
+      `;
+
+      document.getElementById('reveal-cta-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    /* ==========================================================================
+       SCHERMATA DELLE 5 METE (19 - 22 MARZO, ZERO LINK BOOKING.COM)
+       ========================================================================== */
+    function renderDestinations() {
+      const cardsHtml = DESTINATIONS.map((dest, idx) => {
+        const isChosen = state.selectedCity === dest.id;
+        const imgSrc = resolveImage(dest.imageKey, dest.city);
+        const delay = idx * 75;
+
+        return `
+          <article
+            style="animation-delay: ${delay}ms"
+            class="option-stagger rounded-3xl overflow-hidden bg-ivory border-2 transition-all shadow-card ${
+              isChosen ? 'border-terracotta ring-4 ring-terracotta/15' : 'border-blush/80'
+            }"
+          >
+            <div class="relative h-52 sm:h-60 w-full overflow-hidden bg-blushSoft">
+              <img
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(dest.city)}, ${escapeHtml(dest.country)}"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/F6E8E2/2C221E?text=${encodeURIComponent(dest.city)}';"
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/25 to-transparent"></div>
+
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-ivory/95 text-espresso text-xs font-bold shadow-soft">
+                ${escapeHtml(dest.dates)}
+              </div>
+
+              ${
+                isChosen
+                  ? `<div class="absolute top-3.5 right-3.5 px-3.5 py-1 rounded-full bg-terracotta text-white text-xs font-bold shadow-soft">
+                      ✓ Meta scelta
+                    </div>`
+                  : ''
+              }
+
+              <div class="absolute bottom-3.5 left-4 right-4 text-white">
+                <p class="text-xs uppercase tracking-wider text-blush font-semibold">${escapeHtml(dest.country)}</p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">${escapeHtml(dest.city)}</h3>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+              <p class="text-sm text-muted leading-relaxed">
+                ${escapeHtml(dest.vibe)}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-2xl bg-cream border border-blush/70">
+                  <span class="block text-[11px] font-bold uppercase tracking-wide text-terracotta mb-0.5">✈️ Andata (19 marzo)</span>
+                  <span class="font-semibold text-espresso">${escapeHtml(dest.outbound)}</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-cream border border-blush/70">
+                  <span class="block text-[11px] font-bold uppercase tracking-wide text-terracotta mb-0.5">✈️ Ritorno (22 marzo)</span>
+                  <span class="font-semibold text-espresso">${escapeHtml(dest.inbound)}</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-goldSoft/70 border border-gold/40 text-xs sm:text-sm">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-espresso/75 mb-0.5">🏨 Alloggio</span>
+                <span class="font-bold text-espresso">${escapeHtml(dest.hotel)}</span>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-cream border border-blush/70 text-xs sm:text-sm space-y-2">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-terracotta">✨ Cose da fare</span>
+                <ul class="space-y-1.5 text-espresso/90">
+                  ${dest.thingsToDo
+                    .map(
+                      (item) => `
+                    <li class="flex items-start gap-2 leading-snug">
+                      <span class="text-terracotta font-bold mt-0.5">•</span>
+                      <span>${escapeHtml(item)}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-choose-city="${escapeHtml(dest.id)}"
+                class="tactile-btn w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 ${
+                  isChosen
+                    ? 'bg-pine text-white shadow-soft'
+                    : 'bg-terracotta hover:bg-terracottaDark text-white shadow-glow'
+                }"
+              >
+                <span>${isChosen ? `Hai scelto ${escapeHtml(dest.city)} ✓` : `Scelgo ${escapeHtml(dest.city)}`}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      appRoot.innerHTML = `
+        <div class="screen-enter space-y-6">
+          <div class="bg-ivory rounded-3xl p-6 sm:p-8 shadow-card border border-blush/70 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blushSoft text-terracotta text-xs font-bold uppercase tracking-wide mb-3">
+              <span>📅</span>
+              <span>Dal 19 al 22 marzo</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2">
+              Scegli la tua meta per il compleanno
+            </h2>
+            <p class="text-sm sm:text-base text-muted max-w-lg mx-auto">
+              Sono già tutte organizzate e cancellabili: seleziona quella che preferisci oppure prenditi ancora un po' di tempo.
+            </p>
+          </div>
+
+          <div class="space-y-5">
+            ${cardsHtml}
+          </div>
+
+          <div class="bg-ivory/90 rounded-3xl p-5 border border-blush/70 text-center">
+            <button
+              id="no-choice-btn"
+              type="button"
+              class="tactile-btn text-sm font-semibold text-muted hover:text-espresso underline underline-offset-4 px-4 py-2 rounded-xl"
+            >
+              Nessuna scelta (ci penso con calma)
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Al clic su una meta apre la nuova schermata dedicata con Boarding Pass
+      appRoot.querySelectorAll('[data-choose-city]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedCity = btn.getAttribute('data-choose-city');
+          navigateTo('boarding_pass');
+        });
+      });
+
+      // Al clic su "Nessuna scelta" apre la nuova schermata dedicata rassicurante
+      document.getElementById('no-choice-btn').addEventListener('click', () => {
+        state.selectedCity = 'none';
+        navigateTo('no_choice');
+      });
+    }
+
+    /* ==========================================================================
+       INTERATTIVO 3: BOARDING PASS PERSONALIZZATO DOPO LA SCELTA DELLA META
+       ========================================================================== */
+    function renderBoardingPass(screen) {
+      const chosenDest = DESTINATIONS.find((d) => d.id === state.selectedCity) || DESTINATIONS[0];
+      const imgSrc = resolveImage(chosenDest.imageKey, chosenDest.city);
+
+      appRoot.innerHTML = `
+        <section class="screen-enter space-y-5">
+          <div class="bg-ivory rounded-3xl overflow-hidden shadow-card border-2 border-gold/60">
+            <div class="bg-gradient-to-r from-espresso to-terracottaDark text-white px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">✈️</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-blush">Boarding Pass • Compleanno</span>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/15">
+                19 - 22 MARZO
+              </span>
+            </div>
+
+            <div class="relative h-44 sm:h-52 w-full overflow-hidden bg-blushSoft">
+              <img
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(chosenDest.city)}"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x450/F6E8E2/2C221E?text=${encodeURIComponent(chosenDest.city)}';"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/30 to-transparent"></div>
+              <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between text-white">
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-blush font-semibold">Destinazione confermata</p>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold">${escapeHtml(chosenDest.city)}</h2>
+                </div>
+                <div class="text-right">
+                  <span class="font-serif text-2xl sm:text-3xl font-bold text-gold">${escapeHtml(chosenDest.code)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-dashed border-blush pb-4">
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-muted font-bold">Passeggera</span>
+                  <span class="font-serif text-xl font-bold text-espresso">LILA</span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[11px] uppercase tracking-wider text-muted font-bold">Stato</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-bold text-pine bg-pineSoft px-3 py-1 rounded-full">
+                    ✓ Opzione cancellabile
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-2xl bg-cream border border-blush/70">
+                  <span class="block text-[11px] font-bold uppercase tracking-wide text-terracotta mb-0.5">Andata • 19 marzo</span>
+                  <span class="font-semibold text-espresso">${escapeHtml(chosenDest.outbound)}</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-cream border border-blush/70">
+                  <span class="block text-[11px] font-bold uppercase tracking-wide text-terracotta mb-0.5">Ritorno • 22 marzo</span>
+                  <span class="font-semibold text-espresso">${escapeHtml(chosenDest.inbound)}</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-goldSoft/75 border border-gold/40 text-xs sm:text-sm">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-espresso/75 mb-0.5">Alloggio riservato</span>
+                <span class="font-bold text-espresso">${escapeHtml(chosenDest.hotel)}</span>
+              </div>
+
+              <button
+                id="chosen-continue-btn"
+                type="button"
+                class="tactile-btn w-full py-4 px-6 rounded-2xl bg-pine hover:opacity-95 text-white font-bold text-base sm:text-lg shadow-soft inline-flex items-center justify-center gap-2 mt-2"
+              >
+                <span>${escapeHtml(screen.cta)}</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('chosen-continue-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    function renderNoChoiceScreen(screen) {
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-7 sm:p-11 shadow-card border border-blush/70 text-center">
+          <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-blushSoft border border-blush flex items-center justify-center text-2xl shadow-soft">
+            ✨
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-tight mb-5">
+            ${escapeHtml(screen.title)}
+          </h2>
+
+          <div class="bg-cream/85 border border-blush/80 rounded-2xl p-6 sm:p-8 mb-8 max-w-xl mx-auto">
+            <p class="text-base sm:text-[17px] text-espresso/90 leading-relaxed">
+              ${escapeHtml(screen.body)}
+            </p>
+          </div>
+
+          <button
+            id="no-choice-continue-btn"
+            type="button"
+            class="tactile-btn w-full sm:w-auto sm:min-w-[250px] py-4 px-8 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base shadow-glow inline-flex items-center justify-center gap-2"
+          >
+            <span>${escapeHtml(screen.cta)}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </section>
+      `;
+
+      document.getElementById('no-choice-continue-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    function renderFinaleCollage(screen) {
+      const img1 = resolveImage('coppia1', 'Foto insieme 1');
+      const img2 = resolveImage('coppia2', 'Foto insieme 2');
+
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-3 sm:p-6 shadow-card border border-blush/70 text-center">
+          <!-- Collage unito con foto grandi e protagoniste, senza scritte sovrapposte sulle singole immagini -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 p-1.5 rounded-3xl bg-cream border border-blush shadow-soft overflow-hidden mb-6">
+            <div class="h-80 sm:h-[440px] w-full overflow-hidden rounded-t-2xl sm:rounded-tr-none sm:rounded-l-2xl bg-blushSoft">
+              <img
+                src="${escapeHtml(img1)}"
+                alt="Noi due"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/F6E8E2/2C221E?text=Foto+1';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="h-80 sm:h-[440px] w-full overflow-hidden rounded-b-2xl sm:rounded-bl-none sm:rounded-r-2xl bg-blushSoft">
+              <img
+                src="${escapeHtml(img2)}"
+                alt="Noi due"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/F6E8E2/2C221E?text=Foto+2';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso leading-relaxed mb-7 px-3">
+            ${escapeHtml(screen.caption)}
+          </p>
+
+          <div class="px-3 pb-3 sm:px-0 sm:pb-0">
+            <button
+              id="collage-next-btn"
+              type="button"
+              class="tactile-btn w-full sm:w-auto sm:min-w-[250px] py-4 px-8 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base shadow-glow inline-flex items-center justify-center gap-2"
+            >
+              <span>${escapeHtml(screen.cta)}</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('collage-next-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    function renderFinaleBaguette(screen) {
+      const baguetteImg = resolveImage('baguette', 'Baguette lila');
+
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-6 sm:p-9 shadow-card border border-blush/70 text-center">
+          <div class="max-w-sm mx-auto rounded-3xl overflow-hidden border-2 border-blush shadow-soft bg-blushSoft mb-6">
+            <img
+              src="${escapeHtml(baguetteImg)}"
+              alt="Buon Natale baguette lila"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x850/F6E8E2/2C221E?text=Baguette+lila';"
+              class="w-full h-auto max-h-[430px] object-cover"
+            />
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-7">
+            ${escapeHtml(screen.text)}
+          </h2>
+
+          <button
+            id="baguette-next-btn"
+            type="button"
+            class="tactile-btn w-full sm:w-auto sm:min-w-[240px] py-4 px-8 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base shadow-glow inline-flex items-center justify-center gap-2"
+          >
+            <span>${escapeHtml(screen.cta)}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </section>
+      `;
+
+      document.getElementById('baguette-next-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    /* ==========================================================================
+       INTERATTIVO 4: CARTOLINA FINALE "NOI DUE OGGI (24 DICEMBRE)" SCARICABILE
+       ========================================================================== */
+    function renderFinaleSelfie(screen) {
+      const hasCard = Boolean(state.selfieCardDataUrl);
+
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-6 sm:p-10 shadow-card border border-blush/70 text-center">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pineSoft text-pine text-xs font-bold uppercase tracking-wide mb-4">
+            <span>🎄</span>
+            <span>Buon Natale</span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug mb-2">
+            Noi due oggi
+          </h2>
+          <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-6">
+            Se ti va, scatta un selfie insieme adesso o scegli una foto dalla galleria: creiamo subito la nostra cartolina natalizia da salvare sul telefono.
+          </p>
+
+          <input
+            id="selfie-file-input"
+            type="file"
+            accept="image/*"
+            class="hidden"
+          />
+
+          <div class="max-w-sm mx-auto mb-6 ${hasCard ? '' : 'hidden'}">
+            <div class="rounded-3xl overflow-hidden border-2 border-gold/60 shadow-card bg-cream p-2">
+              <img
+                src="${hasCard ? state.selfieCardDataUrl : ''}"
+                alt="Cartolina Noi due oggi"
+                class="w-full h-auto rounded-2xl"
+              />
+            </div>
+
+            <button
+              id="download-selfie-btn"
+              type="button"
+              class="tactile-btn mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-pine text-white text-xs sm:text-sm font-bold shadow-soft hover:opacity-95"
+            >
+              <span>⬇️</span>
+              <span>Salva o condividi foto ricordo</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <label
+              for="selfie-file-input"
+              class="tactile-btn cursor-pointer w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-goldSoft hover:bg-gold/30 border border-gold/50 text-espresso font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2"
+            >
+              <span>🤳</span>
+              <span>${hasCard ? 'Cambia foto' : 'Scatta o carica una foto insieme'}</span>
+            </label>
+
+            <button
+              id="selfie-next-btn"
+              type="button"
+              class="tactile-btn w-full sm:w-auto sm:min-w-[180px] py-3.5 px-7 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm sm:text-base shadow-glow inline-flex items-center justify-center gap-2"
+            >
+              <span>Avanti</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </section>
+      `;
+
+      const fileInput = document.getElementById('selfie-file-input');
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          buildChristmasPostcard(reader.result, (postcardDataUrl) => {
+            state.selfieCardDataUrl = postcardDataUrl;
+            render();
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const downloadBtn = document.getElementById('download-selfie-btn');
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', () => {
+          if (!state.selfieCardDataUrl) return;
+          saveOrShareDataUrl(state.selfieCardDataUrl, 'noi-due-oggi.png', 'Noi due oggi, Lila');
+        });
+      }
+
+      document.getElementById('selfie-next-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    function buildChristmasPostcard(imageDataUrl, callback) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const w = 1000;
+        const h = 1220;
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FAF6F1';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#D4A373';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(30, 30, w - 60, h - 60);
+
+        const boxX = 64;
+        const boxY = 64;
+        const boxW = w - 128;
+        const boxH = 880;
+        const imgRatio = img.width / img.height;
+        const boxRatio = boxW / boxH;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (imgRatio > boxRatio) {
+          sw = img.height * boxRatio;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / boxRatio;
+          sy = (img.height - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, boxX, boxY, boxW, boxH);
+
+        ctx.fillStyle = '#2D5A43';
+        ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('BUON NATALE • INSIEME', w / 2, 1020);
+
+        ctx.fillStyle = '#2C221E';
+        ctx.font = 'italic 700 44px "Playfair Display", Georgia, serif';
+        ctx.fillText('Noi due oggi, Lila', w / 2, 1085);
+
+        ctx.fillStyle = '#C86D51';
+        ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Il regalo più bello resta stare insieme', w / 2, 1138);
+
+        callback(canvas.toDataURL('image/png'));
+      };
+      img.src = imageDataUrl;
+    }
+
+    function renderFinaleGiftPrompt(screen) {
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-7 sm:p-11 shadow-card border border-blush/70 text-center">
+          <div class="gentle-float w-16 h-16 mx-auto mb-5 rounded-2xl bg-pineSoft border border-pine/20 flex items-center justify-center text-3xl shadow-soft">
+            🎁
+          </div>
+
+          <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso leading-relaxed max-w-lg mx-auto mb-8">
+            ${escapeHtml(screen.text)}
+          </p>
+
+          <button
+            id="gift-continue-btn"
+            type="button"
+            class="tactile-btn w-full sm:w-auto sm:min-w-[250px] py-4 px-8 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-base shadow-glow inline-flex items-center justify-center gap-2"
+          >
+            <span>${escapeHtml(screen.cta)}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </section>
+      `;
+
+      document.getElementById('gift-continue-btn').addEventListener('click', () => {
+        navigateTo(screen.next);
+      });
+    }
+
+    function renderFinaleTea(screen) {
+      appRoot.innerHTML = `
+        <section class="screen-enter bg-ivory rounded-3xl p-7 sm:p-11 shadow-card border border-blush/70 text-center">
+          <div class="mug-aura w-44 h-44 mx-auto mb-6 rounded-full bg-gradient-to-b from-cream to-blushSoft/70 border border-blush flex items-center justify-center">
+            <svg class="w-32 h-32 overflow-visible" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="steam-1" d="M52 36 C48 26, 56 20, 52 10" stroke="#D1492A" stroke-width="2.6" stroke-linecap="round" />
+              <path class="steam-2" d="M70 32 C66 22, 74 16, 70 6" stroke="#D4A373" stroke-width="2.6" stroke-linecap="round" />
+              <path class="steam-3" d="M88 36 C84 26, 92 20, 88 10" stroke="#D1492A" stroke-width="2.6" stroke-linecap="round" />
+
+              <path d="M97 72 C115 72, 117 102, 95 104" stroke="#2D5A43" stroke-width="7" stroke-linecap="round" />
+
+              <path d="M70 42 L95 70 L83 70 L103 93 L89 93 L107 116 L33 116 L51 93 L37 93 L57 70 L45 70 Z" fill="#2D5A43" />
+              <path d="M70 42 L57 70 L66 70 L51 93 L62 93 L47 116 L70 116 Z" fill="#3B7256" opacity="0.55" />
+
+              <circle cx="70" cy="39" r="5" fill="#D4A373" />
+
+              <circle cx="63" cy="64" r="3.2" fill="#D1492A" />
+              <circle cx="78" cy="80" r="3.4" fill="#FAF6F1" />
+              <circle cx="57" cy="87" r="3.2" fill="#D4A373" />
+              <circle cx="75" cy="103" r="3.6" fill="#D1492A" />
+              <circle cx="54" cy="105" r="3" fill="#D4A373" />
+
+              <rect x="28" y="118" width="84" height="6" rx="3" fill="#D4A373" />
+            </svg>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blushSoft text-bloodOrange text-xs font-bold uppercase tracking-wide mb-4">
+            <span>🍊</span>
+            <span>Tisana all'arancia rossa</span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-relaxed max-w-md mx-auto mb-8">
+            ${escapeHtml(screen.text)}
+          </h2>
+
+          <button
+            id="restart-btn"
+            type="button"
+            class="tactile-btn w-full sm:w-auto sm:min-w-[220px] py-3.5 px-7 rounded-2xl bg-cream hover:bg-blushSoft border-2 border-blush text-espresso font-bold text-sm sm:text-base shadow-soft"
+          >
+            ${escapeHtml(screen.cta)}
+          </button>
+        </section>
+      `;
+
+      document.getElementById('restart-btn').addEventListener('click', restartApp);
+    }
+
+    // Avvio iniziale dell'applicazione
+    render();
+  </script>
+</body>
+</html>
