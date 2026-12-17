@@ -662,12 +662,12 @@
                 <span>Aggiungi giorno</span>
               </button>
               <button
-                id="itin-export-txt-btn"
+                id="itin-export-word-btn"
                 type="button"
                 class="tactile-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream border border-blush text-xs font-bold text-espresso hover:bg-blushSoft"
               >
-                <span>📄</span>
-                <span>Esporta testo</span>
+                <span>📝</span>
+                <span>Esporta Word</span>
               </button>
             </div>
           </div>
@@ -3539,29 +3539,83 @@
       renderItinerary();
     });
 
-    document.getElementById('itin-export-txt-btn').addEventListener('click', () => {
-      const lines = ['ITINERARIO VIAGGIO — MyLila', ''];
-      state.itinerary.forEach((day) => {
-        lines.push(`=== ${day.title}${day.dateLabel ? ` (${day.dateLabel})` : ''} ===`);
+    document.getElementById('itin-export-word-btn').addEventListener('click', () => {
+      const cityId = localStorage.getItem(STORAGE_KEYS.giftCity) || state.selectedCity;
+      const destObj = typeof findPortalDestinationById === 'function' ? findPortalDestinationById(cityId) : null;
+      const destTitle = destObj && destObj.name ? ` — ${escapeHtml(destObj.name)}` : '';
+      const exportDate = new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' });
+
+      let daysHtml = '';
+      (state.itinerary || []).forEach((day) => {
+        const dayTitle = escapeHtml(day.title || 'Giorno');
+        const dayDate = day.dateLabel ? ` <span style="color:#7A6A5E;font-weight:normal;font-size:11pt;">(${escapeHtml(day.dateLabel)})</span>` : '';
         const items = [...(day.items || [])].sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+
+        daysHtml += `<h2 style="font-family:Georgia,serif;color:#3D2E28;font-size:14pt;margin:18pt 0 6pt 0;border-bottom:1.5pt solid #E5CFC2;padding-bottom:3pt;">${dayTitle}${dayDate}</h2>`;
+
         if (items.length === 0) {
-          lines.push('  (Nessuna tappa inserita)');
+          daysHtml += `<p style="font-family:Arial,sans-serif;font-size:10pt;color:#7A6A5E;font-style:italic;margin:4pt 0 12pt 0;">Nessuna tappa inserita per questo giorno.</p>`;
         } else {
-          items.forEach((it) => {
-            const status = it.done ? '[x]' : '[ ]';
-            const time = it.time ? `${it.time} ` : '';
-            const place = it.place ? ` @ ${it.place}` : '';
-            lines.push(`  ${status} ${time}${it.title}${place} [${it.category}]`);
-            if (it.note) lines.push(`      Note: ${it.note}`);
+          daysHtml += `<table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:9.5pt;margin-bottom:14pt;">
+            <thead>
+              <tr style="background-color:#3D2E28;color:#FFFFFF;">
+                <th style="width:6%;padding:6pt 5pt;text-align:center;border:1pt solid #3D2E28;">Stato</th>
+                <th style="width:11%;padding:6pt 5pt;text-align:left;border:1pt solid #3D2E28;">Orario</th>
+                <th style="width:36%;padding:6pt 6pt;text-align:left;border:1pt solid #3D2E28;">Attività e Luogo</th>
+                <th style="width:15%;padding:6pt 5pt;text-align:left;border:1pt solid #3D2E28;">Categoria</th>
+                <th style="width:32%;padding:6pt 6pt;text-align:left;border:1pt solid #3D2E28;">Note</th>
+              </tr>
+            </thead>
+            <tbody>`;
+
+          items.forEach((it, idx) => {
+            const bg = idx % 2 === 0 ? '#FFFBF7' : '#F8EFE8';
+            const status = it.done ? '&#10003;' : '&#9675;';
+            const statusColor = it.done ? '#4E7A5B' : '#9B8A7E';
+            const time = it.time ? escapeHtml(it.time) : '—';
+            const title = `<strong>${escapeHtml(it.title || '')}</strong>`;
+            const place = it.place ? `<br><span style="color:#7A6A5E;font-size:8.5pt;">&#128205; ${escapeHtml(it.place)}</span>` : '';
+            const cat = escapeHtml(it.category || 'Altro');
+            const note = it.note ? escapeHtml(it.note) : '<span style="color:#B0A298;">—</span>';
+
+            daysHtml += `<tr style="background-color:${bg};">
+              <td style="padding:6pt 4pt;text-align:center;border:0.5pt solid #E5CFC2;color:${statusColor};font-weight:bold;">${status}</td>
+              <td style="padding:6pt 5pt;border:0.5pt solid #E5CFC2;color:#3D2E28;font-weight:bold;">${time}</td>
+              <td style="padding:6pt 6pt;border:0.5pt solid #E5CFC2;color:#3D2E28;">${title}${place}</td>
+              <td style="padding:6pt 5pt;border:0.5pt solid #E5CFC2;color:#B85D43;font-weight:bold;">${cat}</td>
+              <td style="padding:6pt 6pt;border:0.5pt solid #E5CFC2;color:#5C4B42;">${note}</td>
+            </tr>`;
           });
+
+          daysHtml += `</tbody></table>`;
         }
-        lines.push('');
       });
-      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+
+      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+        xmlns:w="urn:schemas-microsoft-com:office:word"
+        xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8">
+          <title>Itinerario Viaggio — MyLila</title>
+          <style>
+            @page { size: A4; margin: 1.8cm; }
+            body { font-family: Arial, sans-serif; color: #3D2E28; line-height: 1.4; }
+          </style>
+        </head>
+        <body>
+          <div style="border-bottom:2pt solid #B85D43;padding-bottom:8pt;margin-bottom:14pt;">
+            <h1 style="font-family:Georgia,serif;color:#B85D43;font-size:20pt;margin:0 0 4pt 0;">Itinerario di Viaggio${destTitle}</h1>
+            <p style="font-family:Arial,sans-serif;font-size:9.5pt;color:#7A6A5E;margin:0;">Esportato da MyLila &bull; ${exportDate}</p>
+          </div>
+          ${daysHtml}
+        </body>
+      </html>`;
+
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'itinerario-mylila.txt';
+      a.download = 'itinerario-mylila.doc';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
