@@ -188,6 +188,18 @@
     .animate-shake { animation: gentleShake 0.42s ease-in-out; }
 
     .bottom-nav-safe { padding-bottom: max(0.6rem, env(safe-area-inset-bottom)); }
+
+    .portal-nav-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .portal-nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
   </style>
 </head>
 <body class="font-sans antialiased flex flex-col items-center justify-between px-4 py-5 sm:py-8">
@@ -908,37 +920,39 @@
       </div>
     </main>
 
-    <!-- Barra di navigazione inferiore fissa (7 tab compatti su mobile) -->
-    <nav class="shrink-0 bg-ivory/95 backdrop-blur-md border-t border-blush/70 bottom-nav-safe pt-2 z-30">
-      <div class="max-w-lg mx-auto px-0.5 grid grid-cols-7 gap-0">
-        <button type="button" data-tab="home" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-terracotta transition min-w-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path></svg>
-          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Home</span>
-        </button>
-        <button type="button" data-tab="valigia" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Valigia</span>
-        </button>
-        <button type="button" data-tab="noi" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Noi</span>
-        </button>
-        <button type="button" data-tab="obiettivi" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Mete</span>
-        </button>
-        <button type="button" data-tab="musica" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Musica</span>
-        </button>
-        <button type="button" data-tab="foto" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Foto</span>
-        </button>
-        <button type="button" data-tab="profilo" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Profilo</span>
-        </button>
+    <!-- Barra di navigazione inferiore fissa (7 tab scorrevoli orizzontalmente su mobile) -->
+    <nav aria-label="Navigazione sezioni MyLila" class="shrink-0 bg-ivory/95 backdrop-blur-md border-t border-blush/70 bottom-nav-safe pt-2 z-30">
+      <div class="max-w-lg mx-auto px-2">
+        <div id="portal-nav-track" class="portal-nav-scroll flex flex-nowrap items-stretch justify-between gap-1.5 sm:gap-2">
+          <button type="button" data-tab="home" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-terracotta bg-blushSoft/65 transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path></svg>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Home</span>
+          </button>
+          <button type="button" data-tab="valigia" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Valigia</span>
+          </button>
+          <button type="button" data-tab="noi" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Noi</span>
+          </button>
+          <button type="button" data-tab="obiettivi" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Mete</span>
+          </button>
+          <button type="button" data-tab="musica" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Musica</span>
+          </button>
+          <button type="button" data-tab="foto" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Foto</span>
+          </button>
+          <button type="button" data-tab="profilo" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Profilo</span>
+          </button>
+        </div>
       </div>
     </nav>
   </div>
@@ -946,18 +960,26 @@
   <!-- =========================================================================
        MODALI
        ========================================================================= -->
-  <!-- MODALE: Reimposta solo credenziali -->
+  <!-- MODALE: Reimposta password -->
   <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-5 bg-espresso/45 backdrop-blur-sm">
-    <div class="w-full max-w-xs bg-ivory rounded-3xl p-6 text-center shadow-card border border-blush screen-enter">
-      <div class="mx-auto mb-3 w-12 h-12 rounded-2xl bg-blushSoft text-terracotta flex items-center justify-center text-xl">🔑</div>
-      <h3 class="font-serif text-lg font-bold text-espresso">Reimposta credenziali</h3>
-      <p class="mt-2 text-xs text-muted leading-relaxed">
-        Potrai scegliere un nuovo username e una nuova password. <strong class="text-espresso">Tutti i tuoi dati salvati resteranno intatti.</strong>
-      </p>
-      <div class="mt-5 grid grid-cols-2 gap-2.5">
-        <button id="cancel-reset-btn" type="button" class="py-2.5 rounded-2xl bg-cream border border-blush text-espresso text-xs font-bold">Annulla</button>
-        <button id="confirm-reset-btn" type="button" class="py-2.5 rounded-2xl bg-terracotta text-white text-xs font-bold">Reimposta</button>
-      </div>
+    <div class="w-full max-w-sm bg-ivory rounded-3xl p-6 shadow-card border border-blush screen-enter">
+      <h3 class="font-serif text-xl font-bold text-espresso text-center">Reimposta password</h3>
+      <p class="text-xs text-muted text-center mt-1">Imposta una nuova password per il tuo account MyLila.</p>
+      <form id="reset-form" class="mt-4 space-y-3" novalidate>
+        <div>
+          <label for="reset-new-password" class="block text-[11px] font-bold uppercase tracking-wide text-muted mb-1 ml-1">Nuova password (min. 4 caratteri)</label>
+          <input id="reset-new-password" type="password" placeholder="Minimo 4 caratteri" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+        </div>
+        <div>
+          <label for="reset-confirm-password" class="block text-[11px] font-bold uppercase tracking-wide text-muted mb-1 ml-1">Conferma nuova password</label>
+          <input id="reset-confirm-password" type="password" placeholder="Ripeti password" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+        </div>
+        <p id="reset-error" class="hidden text-xs font-semibold text-bloodOrange text-center bg-blushSoft py-2 px-3 rounded-xl"></p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="cancel-reset-btn" type="button" class="py-2.5 rounded-2xl bg-cream border border-blush text-xs font-bold text-muted">Annulla</button>
+          <button type="submit" class="py-2.5 rounded-2xl bg-terracotta text-white text-xs font-bold">Salva</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -976,22 +998,117 @@
     </div>
   </div>
 
-  <!-- MODALE: Selettore delle 5 mete dentro il portale -->
+  <!-- MODALE: Selettore delle mete + Aggiungi meta dentro il portale -->
   <div id="dest-picker-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 py-6 bg-espresso/45 backdrop-blur-sm">
-    <div class="w-full max-w-md max-h-[85vh] flex flex-col bg-ivory rounded-3xl overflow-hidden shadow-card border border-gold/50 screen-enter">
-      <div class="px-5 py-4 bg-gradient-to-r from-goldSoft/70 to-blushSoft/50 border-b border-blush flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">✈️</span>
-          <h3 class="font-serif text-lg font-bold text-espresso">Scegli la meta</h3>
+    <div class="w-full max-w-md max-h-[86vh] flex flex-col bg-ivory rounded-3xl overflow-hidden shadow-card border border-gold/50 screen-enter">
+      <div class="px-5 py-4 bg-gradient-to-r from-goldSoft/70 to-blushSoft/50 border-b border-blush flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl shrink-0">✈️</span>
+          <h3 class="font-serif text-lg font-bold text-espresso truncate">Cambia o aggiungi meta</h3>
         </div>
-        <button id="close-dest-picker-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-xl bg-ivory border border-blush text-espresso flex items-center justify-center">
+        <button id="close-dest-picker-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-xl bg-ivory border border-blush text-espresso flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
-      <div id="dest-picker-list" class="p-4 space-y-2.5 overflow-y-auto flex-1"></div>
+
+      <div class="p-4 space-y-4 overflow-y-auto flex-1">
+        <!-- Elenco mete predefinite + mete aggiunte da Lila -->
+        <div id="dest-picker-list" class="space-y-2.5"></div>
+
+        <!-- Sezione "Aggiungi meta" per destinazioni personalizzate -->
+        <div class="pt-3 border-t border-blush/80">
+          <button
+            id="toggle-custom-dest-btn"
+            type="button"
+            aria-expanded="true"
+            class="tactile-btn w-full py-3 px-4 rounded-2xl bg-goldSoft/75 hover:bg-goldSoft border border-gold/50 text-espresso text-xs sm:text-sm font-bold flex items-center justify-between gap-2"
+          >
+            <span class="inline-flex items-center gap-2">
+              <span>✨</span>
+              <span>Aggiungi meta</span>
+            </span>
+            <span id="toggle-custom-dest-icon" class="text-terracotta font-bold">−</span>
+          </button>
+
+          <form id="custom-dest-form" class="mt-3 p-4 rounded-2xl bg-cream border border-blush space-y-3">
+            <p class="text-[11px] text-muted leading-relaxed">
+              Inserisci i dettagli della tua meta personalizzata (periodo, orari o momenti ideali, descrizione e tappe/note): verrà salvata e impostata subito come meta attiva.
+            </p>
+
+            <div>
+              <label for="custom-dest-name" class="block text-[11px] font-bold uppercase tracking-wide text-muted mb-1 ml-1">
+                Nome della meta *
+              </label>
+              <input
+                id="custom-dest-name"
+                type="text"
+                placeholder="Es. Costiera Amalfitana, Lisbona, Roma..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              />
+            </div>
+
+            <div>
+              <label for="custom-dest-subtitle" class="block text-[11px] font-bold uppercase tracking-wide text-muted mb-1 ml-1">
+                Sottotitolo / frase d'effetto
+              </label>
+              <input
+                id="custom-dest-subtitle"
+                type="text"
+                placeholder="Es. Tramonti sul mare e passeggiate senza fretta"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              />
+            </div>
+
+            <div>
+              <label for="custom-dest-period" class="block text-[11px] font-bold uppercase tracking-wide text-muted mb-1 ml-1">
+                Periodo, orari o momento migliore
+              </label>
+              <input
+                id="custom-dest-period"
+                type="text"
+                placeholder="Es. 19 - 22 marzo • Partenza mattina, tramonto sul lungomare"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              />
+            </div>
+
+            <div>
+              <label for="custom-dest-desc" class="block text-[11px] font-bold uppercase tracking-wide text-muted mb-1 ml-1">
+                Descrizione / perché ci piace
+              </label>
+              <textarea
+                id="custom-dest-desc"
+                rows="2"
+                placeholder="Racconta com'è questa meta e cosa immaginiamo di fare..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35 resize-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="custom-dest-highlights" class="block text-[11px] font-bold uppercase tracking-wide text-muted mb-1 ml-1">
+                Cose da fare / note extra (una per riga o separate da virgola)
+              </label>
+              <textarea
+                id="custom-dest-highlights"
+                rows="2"
+                placeholder="Es. Colazione vista mare, gelateria artigianale, giro in barca"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35 resize-none"
+              ></textarea>
+            </div>
+
+            <p id="custom-dest-error" class="hidden text-xs font-semibold text-bloodOrange text-center bg-blushSoft py-2 px-3 rounded-xl border border-blush"></p>
+
+            <button
+              type="submit"
+              class="tactile-btn w-full py-3 px-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-bold shadow-glow"
+            >
+              Salva e scegli questa meta
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1054,6 +1171,7 @@
     const STORAGE_KEYS = {
       giftAnswers: 'mylila_gift_answers',
       giftCity: 'mylila_gift_city',
+      customDestinations: 'mylila_custom_destinations_v1',
       tripDates: 'mylila_trip_dates',
       auth: 'mylila_auth',
       profile: 'mylila_profile',
@@ -1240,7 +1358,7 @@
       intro: {
         type: 'intro', progress: 0, title: 'Per te, Lila',
         body: "Ciao Lila, e ancora buon Natale. Il regalo di Natale vero e proprio ce l'hai già qui con te, ma lo sai che sono uno sviluppatore web, e prima o poi una sorpresa così da me te la dovevi aspettare. Avevo voglia di mettermi lì a creare qualcosa di mio, qualcosa che non si compra in un negozio ma che nasce solo per te e per il momento in cui siamo qui insieme. Non ti svelo ancora niente e non ti do nessun indizio: rispondi con calma a queste poche domande, lasciati guidare passo dopo passo e scopri alla fine dove ti portano.",
-        ps: 'PS: il rilascio questa volta non l’ho fatto per Deloitte ma per te',
+        ps: 'PS: il rilascio questa volta non l’ho fatto per lavoro ma per te',
         cta: 'Iniziamo', next: 'interlude_intro',
       },
       interlude_intro: {
@@ -1497,6 +1615,7 @@
       historyStack: ['intro'],
       answers: loadJson(STORAGE_KEYS.giftAnswers, {}),
       selectedCity: localStorage.getItem(STORAGE_KEYS.giftCity) || null,
+      customDestinations: loadJson(STORAGE_KEYS.customDestinations, []),
       tripDates: loadJson(STORAGE_KEYS.tripDates, getDefaultTripDates()),
       profile: { ...DEFAULT_PROFILE, ...loadJson(STORAGE_KEYS.profile, {}) },
       winnieDataUrl: null,
@@ -1950,7 +2069,7 @@
             <span>😽</span><span>Scatto ricordo</span>
           </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug mb-2">La cuccia ufficiale di Winnie</h2>
-          <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-6">Scatta o carica una foto di Winnie nello scatolo per metterla subito nella sua cornice Polaroid.</p>
+          <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-6">Scatta o carica una foto di Winnie nello scatolo per metterla subito nella sua cornice Polaroid e ritrovarla anche nel catalogo del portale.</p>
           <input id="winnie-file-input" type="file" accept="image/*" class="hidden" />
           <div class="max-w-xs mx-auto mb-6 ${hasPhoto ? '' : 'hidden'}">
             <div class="polaroid-card">
@@ -1975,12 +2094,39 @@
         </section>
       `;
 
-      document.getElementById('winnie-file-input').addEventListener('change', (e) => {
+      document.getElementById('winnie-file-input').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => { state.winnieDataUrl = reader.result; render(); };
-        reader.readAsDataURL(file);
+        try {
+          const compressed = await compressPhotoFile(file, 900, 0.78);
+          state.winnieDataUrl = compressed;
+          await syncGiftPhotoToDb({
+            id: 'gift_winny',
+            src: compressed,
+            caption: 'Winnie approved • Buon Natale',
+            date: 'Regalo di Natale',
+            createdAt: 1735000000001,
+            fromGift: true,
+            isPreset: false,
+          });
+          render();
+        } catch (err) {
+          const reader = new FileReader();
+          reader.onload = async () => {
+            state.winnieDataUrl = reader.result;
+            await syncGiftPhotoToDb({
+              id: 'gift_winny',
+              src: reader.result,
+              caption: 'Winnie approved • Buon Natale',
+              date: 'Regalo di Natale',
+              createdAt: 1735000000001,
+              fromGift: true,
+              isPreset: false,
+            });
+            render();
+          };
+          reader.readAsDataURL(file);
+        }
       });
 
       const downloadBtn = document.getElementById('download-winnie-btn');
@@ -2265,7 +2411,7 @@
             <span>🎄</span><span>Buon Natale</span>
           </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-snug mb-2">Noi due oggi</h2>
-          <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-6">Se ti va, scatta un selfie insieme adesso o scegli una foto dalla galleria: creiamo subito la nostra cartolina natalizia da salvare sul telefono.</p>
+          <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-6">Se ti va, scatta un selfie insieme adesso o scegli una foto dalla galleria: creiamo subito la nostra cartolina natalizia da salvare sul telefono e ritrovare nell'album del portale.</p>
           <input id="selfie-file-input" type="file" accept="image/*" class="hidden" />
           <div class="max-w-sm mx-auto mb-6 ${hasCard ? '' : 'hidden'}">
             <div class="rounded-3xl overflow-hidden border-2 border-gold/60 shadow-card bg-cream p-2">
@@ -2293,7 +2439,7 @@
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
-          img.onload = () => {
+          img.onload = async () => {
             const canvas = document.createElement('canvas');
             const w = 1000, h = 1220;
             canvas.width = w;
@@ -2317,7 +2463,17 @@
             ctx.fillText('Noi due oggi, Lila', w / 2, 1085);
             ctx.fillStyle = '#C86D51'; ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
             ctx.fillText('Il regalo più bello resta stare insieme', w / 2, 1138);
-            state.selfieCardDataUrl = canvas.toDataURL('image/png');
+            const cardDataUrl = canvas.toDataURL('image/jpeg', 0.84);
+            state.selfieCardDataUrl = cardDataUrl;
+            await syncGiftPhotoToDb({
+              id: 'gift_noi',
+              src: cardDataUrl,
+              caption: 'Noi due oggi, Lila • Buon Natale',
+              date: 'Regalo di Natale',
+              createdAt: 1735000000002,
+              fromGift: true,
+              isPreset: false,
+            });
             render();
           };
           img.src = reader.result;
@@ -2399,12 +2555,21 @@
     const regPassword = document.getElementById('reg-password');
     const regConfirm = document.getElementById('reg-confirm');
     const regError = document.getElementById('reg-error');
+
     const loginForm = document.getElementById('login-form');
-    const loginUser = document.getElementById('login-username');
-    const loginPass = document.getElementById('login-password');
+    const loginUsername = document.getElementById('login-username');
+    const loginPassword = document.getElementById('login-password');
     const loginError = document.getElementById('login-error');
 
-    function shakeElement(el) {
+    const resetModal = document.getElementById('reset-modal');
+    const resetForm = document.getElementById('reset-form');
+    const resetNewPassword = document.getElementById('reset-new-password');
+    const resetConfirmPassword = document.getElementById('reset-confirm-password');
+    const resetError = document.getElementById('reset-error');
+
+    const fullResetModal = document.getElementById('full-reset-modal');
+
+    function triggerShake(el) {
       el.classList.remove('animate-shake');
       void el.offsetWidth;
       el.classList.add('animate-shake');
@@ -2416,61 +2581,62 @@
       regError.classList.add('hidden');
       loginError.classList.add('hidden');
 
-      const savedAuth = loadJson(STORAGE_KEYS.auth, null);
-      const effectiveMode = mode || (savedAuth ? 'login' : 'register');
-
-      if (effectiveMode === 'register') {
-        authTitle.textContent = 'Crea il tuo spazio MyLila';
-        authSubtitle.textContent = 'Scegli username e password personali';
+      if (mode === 'register') {
+        authTitle.textContent = 'Crea il tuo account MyLila';
+        authSubtitle.textContent = 'Scegli username e password per accedere al tuo spazio personale';
         registerForm.classList.remove('hidden');
         loginForm.classList.add('hidden');
-        regUsername.value = '';
-        regPassword.value = '';
-        regConfirm.value = '';
+        regUsername.focus();
       } else {
-        authTitle.textContent = 'Bentornata in MyLila';
+        authTitle.textContent = 'Accedi a MyLila';
         authSubtitle.textContent = 'Inserisci le tue credenziali per entrare';
         registerForm.classList.add('hidden');
         loginForm.classList.remove('hidden');
-        loginUser.value = savedAuth ? savedAuth.username : '';
-        loginPass.value = '';
+        const savedAuth = loadJson(STORAGE_KEYS.auth, null);
+        if (savedAuth && savedAuth.username && !loginUsername.value) {
+          loginUsername.value = savedAuth.username;
+        }
+        loginPassword.value = '';
+        loginPassword.focus();
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openPortal() {
-      hideAllMainViews();
-      portalScreen.classList.remove('hidden');
-      renderPortalAll();
-    }
-
-    document.getElementById('transition-to-register-btn').addEventListener('click', () => showAuthScreen('register'));
+    document.getElementById('transition-to-register-btn').addEventListener('click', () => {
+      localStorage.setItem(STORAGE_KEYS.onboardingDone, 'true');
+      const existingAuth = loadJson(STORAGE_KEYS.auth, null);
+      showAuthScreen(existingAuth ? 'login' : 'register');
+    });
 
     registerForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const username = regUsername.value.trim();
-      const password = regPassword.value;
-      const confirm = regConfirm.value;
-      if (!username || !password || !confirm) {
-        regError.textContent = 'Compila tutti i campi per continuare.';
+      const u = regUsername.value.trim();
+      const p = regPassword.value;
+      const c = regConfirm.value;
+
+      if (!u) {
+        regError.textContent = 'Inserisci un username per continuare.';
         regError.classList.remove('hidden');
-        shakeElement(authCard);
+        triggerShake(authCard);
         return;
       }
-      if (password.length < 4) {
+      if (p.length < 4) {
         regError.textContent = 'La password deve avere almeno 4 caratteri.';
         regError.classList.remove('hidden');
-        shakeElement(authCard);
+        triggerShake(authCard);
         return;
       }
-      if (password !== confirm) {
+      if (p !== c) {
         regError.textContent = 'Le due password non coincidono.';
         regError.classList.remove('hidden');
-        shakeElement(authCard);
+        triggerShake(authCard);
         return;
       }
-      saveJson(STORAGE_KEYS.auth, { username, password });
-      if (!state.profile.nickname || state.profile.nickname === 'Lila') {
-        state.profile.nickname = username;
+
+      regError.classList.add('hidden');
+      saveJson(STORAGE_KEYS.auth, { username: u, password: p });
+      if (!state.profile.nickname || state.profile.nickname === DEFAULT_PROFILE.nickname) {
+        state.profile.nickname = u;
         saveJson(STORAGE_KEYS.profile, state.profile);
       }
       localStorage.setItem(STORAGE_KEYS.onboardingDone, 'true');
@@ -2481,58 +2647,110 @@
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const savedAuth = loadJson(STORAGE_KEYS.auth, null);
-      if (savedAuth && loginUser.value.trim().toLowerCase() === savedAuth.username.toLowerCase() && loginPass.value === savedAuth.password) {
-        loginError.classList.add('hidden');
-        localStorage.setItem(STORAGE_KEYS.unlocked, 'true');
-        openPortal();
-      } else {
+      const u = loginUsername.value.trim();
+      const p = loginPassword.value;
+
+      if (!savedAuth || u !== savedAuth.username || p !== savedAuth.password) {
         loginError.classList.remove('hidden');
-        shakeElement(authCard);
+        triggerShake(authCard);
+        return;
       }
+
+      loginError.classList.add('hidden');
+      localStorage.setItem(STORAGE_KEYS.unlocked, 'true');
+      openPortal();
     });
 
-    document.getElementById('portal-logout-btn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEYS.unlocked);
-      showAuthScreen('login');
+    document.getElementById('open-reset-modal-btn').addEventListener('click', () => {
+      resetNewPassword.value = '';
+      resetConfirmPassword.value = '';
+      resetError.classList.add('hidden');
+      resetModal.classList.remove('hidden');
+      resetNewPassword.focus();
     });
 
-    const resetModal = document.getElementById('reset-modal');
-    document.getElementById('open-reset-modal-btn').addEventListener('click', () => resetModal.classList.remove('hidden'));
-    document.getElementById('cancel-reset-btn').addEventListener('click', () => resetModal.classList.add('hidden'));
-    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEYS.auth);
-      localStorage.removeItem(STORAGE_KEYS.unlocked);
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
       resetModal.classList.add('hidden');
-      showAuthScreen('register');
     });
 
-    const fullResetModal = document.getElementById('full-reset-modal');
-    document.getElementById('open-full-reset-modal-btn').addEventListener('click', () => fullResetModal.classList.remove('hidden'));
-    document.getElementById('cancel-full-reset-btn').addEventListener('click', () => fullResetModal.classList.add('hidden'));
+    resetForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const np = resetNewPassword.value;
+      const cp = resetConfirmPassword.value;
+      if (np.length < 4) {
+        resetError.textContent = 'La nuova password deve avere almeno 4 caratteri.';
+        resetError.classList.remove('hidden');
+        return;
+      }
+      if (np !== cp) {
+        resetError.textContent = 'Le due password non coincidono.';
+        resetError.classList.remove('hidden');
+        return;
+      }
+      const savedAuth = loadJson(STORAGE_KEYS.auth, { username: 'lila', password: '' });
+      saveJson(STORAGE_KEYS.auth, { username: savedAuth.username, password: np });
+      resetModal.classList.add('hidden');
+      loginError.classList.add('hidden');
+      loginPassword.value = '';
+      loginPassword.focus();
+    });
+
+    document.getElementById('open-full-reset-modal-btn').addEventListener('click', () => {
+      fullResetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-full-reset-btn').addEventListener('click', () => {
+      fullResetModal.classList.add('hidden');
+    });
     document.getElementById('confirm-full-reset-btn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEYS.auth);
-      localStorage.removeItem(STORAGE_KEYS.onboardingDone);
       localStorage.removeItem(STORAGE_KEYS.unlocked);
+      localStorage.removeItem(STORAGE_KEYS.onboardingDone);
+      fullResetModal.classList.add('hidden');
       state.historyStack = ['intro'];
       state.envelopeOpened = false;
-      fullResetModal.classList.add('hidden');
       hideAllMainViews();
       giftFlowWrapper.classList.remove('hidden');
       render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    document.getElementById('portal-logout-btn').addEventListener('click', () => {
+      localStorage.setItem(STORAGE_KEYS.unlocked, 'false');
+      showAuthScreen('login');
+    });
+
+    function openPortal() {
+      hideAllMainViews();
+      portalScreen.classList.remove('hidden');
+      switchPortalTab('home');
+      renderPortalAll();
+    }
+
     /* ==========================================================================
-       10. HOME: COUNTDOWN CONDIZIONALE, CAMBIA DATE, CAMBIA/RIMUOVI META
+       10. COUNTDOWN, DATE E GESTIONE META (+ AGGIUNGI META)
        ========================================================================== */
     function getTripStartDateObj() {
-      const iso = (state.tripDates && state.tripDates.start) || getDefaultTripDates().start;
-      const parts = iso.split('-').map(Number);
-      return new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0);
+      const s = state.tripDates && state.tripDates.start;
+      if (s && /^\d{4}-\d{2}-\d{2}$/.test(s)) {
+        const parts = s.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0);
+      }
+      const def = getDefaultTripDates().start.split('-').map(Number);
+      return new Date(def[0], def[1] - 1, def[2], 0, 0, 0);
+    }
+
+    function getAllPortalDestinations() {
+      const customs = Array.isArray(state.customDestinations) ? state.customDestinations : [];
+      return [...DESTINATIONS, ...customs];
+    }
+
+    function findPortalDestinationById(cityId) {
+      if (!cityId || cityId === 'none') return null;
+      return getAllPortalDestinations().find((d) => d.id === cityId) || null;
     }
 
     function updateCountdown() {
       const cityId = localStorage.getItem(STORAGE_KEYS.giftCity) || state.selectedCity;
-      const destObj = DESTINATIONS.find((d) => d.id === cityId);
+      const destObj = findPortalDestinationById(cityId);
       const headerCd = document.getElementById('portal-header-countdown');
 
       if (!destObj) {
@@ -2546,7 +2764,7 @@
       if (badgeEl) {
         const sLabel = formatShortDate(state.tripDates.start);
         const eLabel = formatShortDate(state.tripDates.end);
-        badgeEl.textContent = eLabel ? `${sLabel} - ${eLabel}` : sLabel;
+        badgeEl.textContent = eLabel ? `${sLabel} - ${eLabel}` : (destObj.dates || sLabel);
       }
 
       const grid = document.getElementById('cd-grid');
@@ -2576,7 +2794,7 @@
 
     function updateDestinationUI() {
       const cityId = localStorage.getItem(STORAGE_KEYS.giftCity) || state.selectedCity;
-      const destObj = DESTINATIONS.find((d) => d.id === cityId);
+      const destObj = findPortalDestinationById(cityId);
       const cdCard = document.getElementById('home-countdown-card');
       const noDestCard = document.getElementById('home-no-dest-card');
       const cdCityLabel = document.getElementById('cd-city-label');
@@ -2584,7 +2802,10 @@
       if (destObj) {
         cdCard.classList.remove('hidden');
         noDestCard.classList.add('hidden');
-        if (cdCityLabel) cdCityLabel.textContent = `${destObj.city}, ${destObj.country}`;
+        if (cdCityLabel) {
+          const extra = destObj.country || destObj.subtitle || '';
+          cdCityLabel.textContent = extra ? `${destObj.city} • ${extra}` : destObj.city;
+        }
       } else {
         cdCard.classList.add('hidden');
         noDestCard.classList.remove('hidden');
@@ -2620,29 +2841,71 @@
 
     const destPickerModal = document.getElementById('dest-picker-modal');
     const destPickerList = document.getElementById('dest-picker-list');
+    const toggleCustomDestBtn = document.getElementById('toggle-custom-dest-btn');
+    const toggleCustomDestIcon = document.getElementById('toggle-custom-dest-icon');
+    const customDestForm = document.getElementById('custom-dest-form');
+    const customDestError = document.getElementById('custom-dest-error');
 
-    function openDestPickerModal() {
+    function renderDestPickerList() {
       const currentCityId = localStorage.getItem(STORAGE_KEYS.giftCity) || state.selectedCity;
-      destPickerList.innerHTML = DESTINATIONS.map((dest) => {
+      const allDests = getAllPortalDestinations();
+
+      destPickerList.innerHTML = allDests.map((dest) => {
         const isCurrent = dest.id === currentCityId;
+        const metaLine = dest.isCustom
+          ? [dest.subtitle, dest.periodLabel, dest.vibe].filter(Boolean).join(' • ') || 'Meta personalizzata'
+          : `${dest.country} • ${dest.hotel}`;
+
         return `
-          <button type="button" data-pick-portal-city="${escapeHtml(dest.id)}" class="tactile-btn w-full text-left p-3.5 rounded-2xl border-2 flex items-center justify-between gap-3 ${isCurrent ? 'bg-blushSoft border-terracotta text-espresso' : 'bg-cream border-blush/80 hover:border-terracotta/60 text-espresso'}">
-            <div class="min-w-0">
-              <p class="font-serif text-base font-bold text-espresso truncate">${escapeHtml(dest.city)}</p>
-              <p class="text-[11px] text-muted truncate">${escapeHtml(dest.country)} • ${escapeHtml(dest.hotel)}</p>
+          <div class="rounded-2xl border-2 p-3.5 transition ${isCurrent ? 'bg-blushSoft border-terracotta text-espresso' : 'bg-cream border-blush/80 text-espresso'}">
+            <div class="flex items-start justify-between gap-2.5">
+              <button type="button" data-pick-portal-city="${escapeHtml(dest.id)}" class="flex-1 text-left min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <p class="font-serif text-base font-bold text-espresso truncate">${escapeHtml(dest.city)}</p>
+                  ${dest.isCustom ? '<span class="px-2 py-0.5 rounded-full bg-goldSoft border border-gold/40 text-[10px] font-bold text-espresso">Tua meta</span>' : ''}
+                </div>
+                <p class="text-[11px] text-muted mt-0.5 line-clamp-2">${escapeHtml(metaLine)}</p>
+              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-pick-portal-city="${escapeHtml(dest.id)}"
+                  class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isCurrent ? 'bg-terracotta text-white' : 'bg-ivory border border-blush text-terracotta hover:bg-blushSoft'}"
+                >
+                  ${isCurrent ? 'Attuale ✓' : 'Scegli'}
+                </button>
+                ${
+                  dest.isCustom
+                    ? `<button
+                        type="button"
+                        data-del-custom-dest="${escapeHtml(dest.id)}"
+                        aria-label="Elimina meta personalizzata"
+                        class="w-7 h-7 rounded-full bg-ivory border border-blush text-muted hover:text-bloodOrange text-xs font-bold flex items-center justify-center"
+                      >✕</button>`
+                    : ''
+                }
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${isCurrent ? 'bg-terracotta text-white' : 'bg-ivory border border-blush text-terracotta'}">
-              ${isCurrent ? 'Attuale ✓' : 'Scegli'}
-            </span>
-          </button>
+          </div>
         `;
       }).join('');
+    }
+
+    function openDestPickerModal() {
+      customDestError.classList.add('hidden');
+      renderDestPickerList();
       destPickerModal.classList.remove('hidden');
     }
 
     document.getElementById('close-dest-picker-btn').addEventListener('click', () => destPickerModal.classList.add('hidden'));
     document.getElementById('open-dest-picker-btn').addEventListener('click', openDestPickerModal);
     document.getElementById('change-dest-btn').addEventListener('click', openDestPickerModal);
+
+    toggleCustomDestBtn.addEventListener('click', () => {
+      const isHidden = customDestForm.classList.toggle('hidden');
+      toggleCustomDestBtn.setAttribute('aria-expanded', String(!isHidden));
+      toggleCustomDestIcon.textContent = isHidden ? '+' : '−';
+    });
 
     document.getElementById('remove-dest-btn').addEventListener('click', () => {
       state.selectedCity = 'none';
@@ -2652,11 +2915,79 @@
     });
 
     destPickerList.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-pick-portal-city]');
-      if (!btn) return;
-      const chosenId = btn.dataset.pickPortalCity;
+      const delBtn = e.target.closest('[data-del-custom-dest]');
+      if (delBtn) {
+        const delId = delBtn.dataset.delCustomDest;
+        state.customDestinations = state.customDestinations.filter((d) => d.id !== delId);
+        saveJson(STORAGE_KEYS.customDestinations, state.customDestinations);
+        const currentCityId = localStorage.getItem(STORAGE_KEYS.giftCity) || state.selectedCity;
+        if (currentCityId === delId) {
+          state.selectedCity = 'none';
+          localStorage.setItem(STORAGE_KEYS.giftCity, 'none');
+          updateDestinationUI();
+        }
+        renderDestPickerList();
+        return;
+      }
+
+      const pickBtn = e.target.closest('[data-pick-portal-city]');
+      if (!pickBtn) return;
+      const chosenId = pickBtn.dataset.pickPortalCity;
       state.selectedCity = chosenId;
       localStorage.setItem(STORAGE_KEYS.giftCity, chosenId);
+      destPickerModal.classList.add('hidden');
+      updateDestinationUI();
+    });
+
+    customDestForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('custom-dest-name');
+      const subtitleInput = document.getElementById('custom-dest-subtitle');
+      const periodInput = document.getElementById('custom-dest-period');
+      const descInput = document.getElementById('custom-dest-desc');
+      const highlightsInput = document.getElementById('custom-dest-highlights');
+
+      const city = nameInput.value.trim();
+      if (!city) {
+        customDestError.textContent = 'Inserisci almeno il nome della meta.';
+        customDestError.classList.remove('hidden');
+        nameInput.focus();
+        return;
+      }
+
+      customDestError.classList.add('hidden');
+      const subtitle = subtitleInput.value.trim();
+      const periodLabel = periodInput.value.trim();
+      const vibe = descInput.value.trim();
+      const highlights = highlightsInput.value
+        .split(/\n|,/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const newDest = {
+        id: 'custom_' + Date.now(),
+        city,
+        subtitle,
+        country: subtitle || 'Meta aggiunta da te',
+        periodLabel,
+        dates: periodLabel || 'Da definire',
+        vibe: vibe || 'Aggiunta direttamente da te nel portale MyLila.',
+        highlights,
+        isCustom: true,
+      };
+
+      state.customDestinations.unshift(newDest);
+      saveJson(STORAGE_KEYS.customDestinations, state.customDestinations);
+
+      state.selectedCity = newDest.id;
+      localStorage.setItem(STORAGE_KEYS.giftCity, newDest.id);
+
+      nameInput.value = '';
+      subtitleInput.value = '';
+      periodInput.value = '';
+      descInput.value = '';
+      highlightsInput.value = '';
+
       destPickerModal.classList.add('hidden');
       updateDestinationUI();
     });
@@ -2672,14 +3003,24 @@
     function openGiftReviewModal() {
       const savedAnswers = loadJson(STORAGE_KEYS.giftAnswers, {});
       const savedCityId = localStorage.getItem(STORAGE_KEYS.giftCity) || state.selectedCity;
-      const destObj = DESTINATIONS.find((d) => d.id === savedCityId);
+      const destObj = findPortalDestinationById(savedCityId);
       const items = [
         `
           <div class="rounded-2xl bg-goldSoft/60 border border-gold/40 p-4">
             <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Destinazione scelta</span>
             <p class="font-serif text-lg font-bold text-espresso mt-0.5">
-              ${destObj ? `${escapeHtml(destObj.city)} (${escapeHtml(destObj.dates)})` : 'Nessuna meta selezionata al momento'}
+              ${destObj ? `${escapeHtml(destObj.city)}${destObj.isCustom ? ' (meta aggiunta da te)' : ` (${escapeHtml(destObj.dates)})`}` : 'Nessuna meta selezionata al momento'}
             </p>
+            ${
+              destObj && destObj.isCustom
+                ? `<div class="mt-2 space-y-1 text-xs text-espresso/85">
+                    ${destObj.subtitle ? `<p><strong>Sottotitolo:</strong> ${escapeHtml(destObj.subtitle)}</p>` : ''}
+                    ${destObj.periodLabel ? `<p><strong>Periodo / orari:</strong> ${escapeHtml(destObj.periodLabel)}</p>` : ''}
+                    ${destObj.vibe ? `<p><strong>Descrizione:</strong> ${escapeHtml(destObj.vibe)}</p>` : ''}
+                    ${destObj.highlights && destObj.highlights.length ? `<p><strong>Note / tappe:</strong> ${escapeHtml(destObj.highlights.join(' • '))}</p>` : ''}
+                  </div>`
+                : ''
+            }
           </div>
         `,
       ];
@@ -2730,7 +3071,11 @@
       document.querySelectorAll('.portal-nav-btn').forEach((btn) => {
         const active = btn.dataset.tab === tabName;
         btn.classList.toggle('text-terracotta', active);
+        btn.classList.toggle('bg-blushSoft/65', active);
         btn.classList.toggle('text-muted', !active);
+        if (active && typeof btn.scrollIntoView === 'function') {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
       });
       document.getElementById('portal-main').scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3049,7 +3394,7 @@
       renderSongs();
     });
 
-    // FOTO RICORDO (POLAROID + INDEXEDDB)
+    // FOTO RICORDO (POLAROID + INDEXEDDB + SINCRONIZZAZIONE REGALO)
     function openPhotoDb() {
       return new Promise((resolve, reject) => {
         if (!('indexedDB' in window)) {
@@ -3068,20 +3413,57 @@
       });
     }
 
-    async function loadCustomPhotosFromDb() {
+    function upsertLocalPhotoState(photo) {
+      const idx = state.customPhotos.findIndex((p) => p.id === photo.id);
+      if (idx >= 0) {
+        state.customPhotos[idx] = { ...state.customPhotos[idx], ...photo };
+      } else {
+        state.customPhotos.unshift(photo);
+      }
+      state.customPhotos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    async function syncGiftPhotoToDb(photo) {
+      upsertLocalPhotoState(photo);
       try {
         const db = await openPhotoDb();
-        const items = await new Promise((resolve, reject) => {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readwrite');
+          tx.objectStore(PHOTO_STORE_NAME).put(photo);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Errore salvataggio foto regalo'));
+        });
+      } catch (e) {
+        saveJson(STORAGE_KEYS.photosFallback, state.customPhotos);
+      }
+    }
+
+    async function loadCustomPhotosFromDb() {
+      let dbItems = [];
+      try {
+        const db = await openPhotoDb();
+        dbItems = await new Promise((resolve, reject) => {
           const tx = db.transaction(PHOTO_STORE_NAME, 'readonly');
           const store = tx.objectStore(PHOTO_STORE_NAME);
           const req = store.getAll();
           req.onsuccess = () => resolve(req.result || []);
           req.onerror = () => reject(req.error || new Error('Errore lettura foto'));
         });
-        state.customPhotos = items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       } catch (e) {
-        state.customPhotos = loadJson(STORAGE_KEYS.photosFallback, []);
+        dbItems = loadJson(STORAGE_KEYS.photosFallback, []);
       }
+
+      const mergedById = new Map();
+      for (const item of state.customPhotos) {
+        if (item && item.id) mergedById.set(item.id, item);
+      }
+      for (const item of dbItems) {
+        if (item && item.id) mergedById.set(item.id, item);
+      }
+
+      state.customPhotos = Array.from(mergedById.values()).sort(
+        (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+      );
       renderPhotos();
     }
 
@@ -3369,23 +3751,17 @@
       try {
         const compressedAvatar = await compressPhotoFile(file, 420, 0.78);
         state.profile.photoDataUrl = compressedAvatar;
-        const ok = saveJson(STORAGE_KEYS.profile, state.profile);
-        if (!ok) {
-          errEl.textContent = 'Spazio locale pieno: prova con una foto più leggera.';
-          errEl.classList.remove('hidden');
-          return;
-        }
+        saveJson(STORAGE_KEYS.profile, state.profile);
         renderProfile();
       } catch (err) {
-        errEl.textContent = 'Impossibile caricare questa immagine. Riprova.';
+        errEl.textContent = 'Non sono riuscito a caricare questa immagine. Riprova.';
         errEl.classList.remove('hidden');
-      } finally {
-        e.target.value = '';
       }
     });
 
     document.getElementById('profile-remove-photo-btn').addEventListener('click', () => {
       document.getElementById('profile-photo-error').classList.add('hidden');
+      document.getElementById('profile-photo-input').value = '';
       state.profile.photoDataUrl = '';
       saveJson(STORAGE_KEYS.profile, state.profile);
       renderProfile();
@@ -3393,70 +3769,72 @@
 
     document.getElementById('profile-fun-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const savedAuth = loadJson(STORAGE_KEYS.auth, null);
-      const fallbackNick = (savedAuth && savedAuth.username) || 'Lila';
-
-      const nickname = document.getElementById('profile-nickname-input').value.trim() || fallbackNick;
-      const mood = document.getElementById('profile-mood-input').value.trim() || DEFAULT_PROFILE.mood;
-      const comfortFood = document.getElementById('profile-comfort-input').value.trim() || DEFAULT_PROFILE.comfortFood;
-      const superpower = document.getElementById('profile-superpower-input').value.trim() || DEFAULT_PROFILE.superpower;
-      const patience = document.getElementById('profile-patience-select').value || DEFAULT_PROFILE.patience;
+      const nickVal = document.getElementById('profile-nickname-input').value.trim();
+      const moodVal = document.getElementById('profile-mood-input').value.trim();
+      const comfortVal = document.getElementById('profile-comfort-input').value.trim();
+      const superVal = document.getElementById('profile-superpower-input').value.trim();
+      const patienceVal = document.getElementById('profile-patience-select').value;
 
       state.profile = {
         ...state.profile,
-        nickname,
-        mood,
-        comfortFood,
-        superpower,
-        patience,
+        nickname: nickVal || 'Lila',
+        mood: moodVal || DEFAULT_PROFILE.mood,
+        comfortFood: comfortVal || DEFAULT_PROFILE.comfortFood,
+        superpower: superVal || DEFAULT_PROFILE.superpower,
+        patience: patienceVal || DEFAULT_PROFILE.patience,
       };
       saveJson(STORAGE_KEYS.profile, state.profile);
       renderProfile();
 
       const fb = document.getElementById('profile-fun-feedback');
-      fb.textContent = 'Profilo salvato! Tutti i dettagli simpatici sono aggiornati.';
+      fb.textContent = 'Dettagli simpatici salvati con successo! ✨';
       fb.classList.remove('hidden');
       setTimeout(() => fb.classList.add('hidden'), 3000);
     });
 
     document.getElementById('profile-auth-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      const uInput = document.getElementById('profile-username-input');
+      const pInput = document.getElementById('profile-password-input');
+      const cInput = document.getElementById('profile-confirm-input');
       const fb = document.getElementById('profile-auth-feedback');
-      const newUser = document.getElementById('profile-username-input').value.trim();
-      const newPass = document.getElementById('profile-password-input').value;
-      const newConfirm = document.getElementById('profile-confirm-input').value;
+
+      const newU = uInput.value.trim();
+      const newP = pInput.value;
+      const newC = cInput.value;
       const currentAuth = loadJson(STORAGE_KEYS.auth, { username: 'lila', password: '' });
 
-      if (!newUser) {
-        fb.textContent = 'Inserisci un username valido.';
+      if (!newU) {
+        fb.textContent = 'L’username non può essere vuoto.';
         fb.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl border text-bloodOrange bg-blushSoft border-blush';
         fb.classList.remove('hidden');
         return;
       }
 
-      let finalPassword = currentAuth.password;
-      if (newPass || newConfirm) {
-        if (newPass.length < 4) {
+      if (newP.length > 0 || newC.length > 0) {
+        if (newP.length < 4) {
           fb.textContent = 'La nuova password deve avere almeno 4 caratteri.';
           fb.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl border text-bloodOrange bg-blushSoft border-blush';
           fb.classList.remove('hidden');
           return;
         }
-        if (newPass !== newConfirm) {
+        if (newP !== newC) {
           fb.textContent = 'Le due password non coincidono.';
           fb.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl border text-bloodOrange bg-blushSoft border-blush';
           fb.classList.remove('hidden');
           return;
         }
-        finalPassword = newPass;
       }
 
-      saveJson(STORAGE_KEYS.auth, { username: newUser, password: finalPassword });
+      const updatedPassword = newP.length >= 4 ? newP : currentAuth.password;
+      saveJson(STORAGE_KEYS.auth, { username: newU, password: updatedPassword });
+      pInput.value = '';
+      cInput.value = '';
       renderProfile();
 
-      fb.textContent = newPass
-        ? 'Username e password aggiornati con successo!'
-        : 'Username aggiornato con successo!';
+      fb.textContent = newP.length >= 4
+        ? 'Username e password aggiornati!'
+        : 'Username aggiornato!';
       fb.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl border text-pine bg-pineSoft border-pine/25';
       fb.classList.remove('hidden');
       setTimeout(() => fb.classList.add('hidden'), 3000);
@@ -3468,28 +3846,31 @@
       renderNotes();
       renderGoals();
       renderSongs();
-      loadCustomPhotosFromDb();
+      renderPhotos();
       renderProfile();
     }
 
     /* ==========================================================================
-       13. AVVIO INIZIALE
+       13. BOOT INIZIALE
        ========================================================================== */
-    function boot() {
-      const savedAuth = loadJson(STORAGE_KEYS.auth, null);
+    (function boot() {
+      loadCustomPhotosFromDb();
+      const onboardingDone = localStorage.getItem(STORAGE_KEYS.onboardingDone) === 'true';
       const isUnlocked = localStorage.getItem(STORAGE_KEYS.unlocked) === 'true';
-      hideAllMainViews();
+      const savedAuth = loadJson(STORAGE_KEYS.auth, null);
 
-      if (savedAuth) {
-        if (isUnlocked) openPortal();
-        else showAuthScreen('login');
+      if (onboardingDone && isUnlocked && savedAuth) {
+        openPortal();
+      } else if (onboardingDone && savedAuth) {
+        showAuthScreen('login');
+      } else if (onboardingDone && !savedAuth) {
+        showAuthScreen('register');
       } else {
+        hideAllMainViews();
         giftFlowWrapper.classList.remove('hidden');
         render();
       }
-    }
-
-    boot();
+    })();
   </script>
 </body>
 </html>
