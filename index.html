@@ -3539,87 +3539,228 @@
       renderItinerary();
     });
 
-    document.getElementById('itin-export-word-btn').addEventListener('click', () => {
+    // ========================================================================
+    // ESPORTAZIONE VERO FILE WORD (.DOCX) — 100% NATIVO OFFLINE (NO LIBRERIE)
+    // ========================================================================
+    function xmlEsc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function crc32Bytes(u8) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < u8.length; i++) {
+        crc ^= u8[i];
+        for (let j = 0; j < 8; j++) {
+          crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+        }
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipBlob(files) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const file of files) {
+        const nameBytes = enc.encode(file.name);
+        const dataBytes = enc.encode(file.content);
+        const crc = crc32Bytes(dataBytes);
+        const size = dataBytes.length;
+
+        const lh = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true); // STORE (no compressione)
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        new Uint8Array(lh, 30).set(nameBytes);
+        localParts.push(new Uint8Array(lh), dataBytes);
+
+        const ch = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(ch, 46).set(nameBytes);
+        centralParts.push(new Uint8Array(ch));
+
+        offset += lh.byteLength + dataBytes.byteLength;
+      }
+
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      });
+    }
+
+    function wRun(text, opts = {}) {
+      const color = opts.color ? `<w:color w:val="${opts.color}"/>` : '';
+      const bold = opts.bold ? '<w:b/>' : '';
+      const italic = opts.italic ? '<w:i/>' : '';
+      const size = opts.size ? `<w:sz w:val="${opts.size}"/><w:szCs w:val="${opts.size}"/>` : '<w:sz w:val="19"/><w:szCs w:val="19"/>';
+      const font = opts.font || 'Calibri';
+      return `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${bold}${italic}${color}${size}</w:rPr><w:t xml:space="preserve">${xmlEsc(text)}</w:t></w:r>`;
+    }
+
+    function wCell(runsXml, widthTwips, opts = {}) {
+      const fill = opts.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${opts.fill}"/>` : '';
+      const align = opts.align ? `<w:jc w:val="${opts.align}"/>` : '<w:jc w:val="left"/>';
+      const vAlign = `<w:vAlign w:val="${opts.vAlign || 'center'}"/>`;
+      const bColor = opts.borderColor || 'E5CFC2';
+      const bSize = opts.borderSize || 4;
+      const borders = `<w:tcBorders>
+        <w:top w:val="single" w:sz="${bSize}" w:space="0" w:color="${bColor}"/>
+        <w:left w:val="single" w:sz="${bSize}" w:space="0" w:color="${bColor}"/>
+        <w:bottom w:val="single" w:sz="${bSize}" w:space="0" w:color="${bColor}"/>
+        <w:right w:val="single" w:sz="${bSize}" w:space="0" w:color="${bColor}"/>
+      </w:tcBorders>`;
+      const margins = `<w:tcMar>
+        <w:top w:w="90" w:type="dxa"/>
+        <w:left w:w="100" w:type="dxa"/>
+        <w:bottom w:w="90" w:type="dxa"/>
+        <w:right w:w="100" w:type="dxa"/>
+      </w:tcMar>`;
+      return `<w:tc><w:tcPr><w:tcW w:w="${widthTwips}" w:type="dxa"/>${borders}${fill}${margins}${vAlign}</w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="250" w:lineRule="auto"/>${align}</w:pPr>${runsXml}</w:p></w:tc>`;
+    }
+
+    function buildDocxXml() {
       const cityId = localStorage.getItem(STORAGE_KEYS.giftCity) || state.selectedCity;
       const destObj = typeof findPortalDestinationById === 'function' ? findPortalDestinationById(cityId) : null;
-      const destTitle = destObj && destObj.name ? ` — ${escapeHtml(destObj.name)}` : '';
+      const destName = destObj && destObj.city ? destObj.city : (destObj && destObj.name ? destObj.name : '');
+      const destTitle = destName ? ` — ${destName}` : '';
       const exportDate = new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' });
 
-      let daysHtml = '';
+      // Totale larghezza pagina A4 con margini 1.5cm = ~9800 twips
+      const colWidths = [700, 950, 3100, 1750, 3300];
+      const totalWidth = colWidths.reduce((a, b) => a + b, 0);
+
+      let body = '';
+
+      // Titolo principale
+      body += `<w:p><w:pPr><w:spacing w:before="0" w:after="80"/><w:pBdr><w:bottom w:val="single" w:sz="16" w:space="6" w:color="C86D51"/></w:pBdr></w:pPr>${wRun(`Itinerario di Viaggio${destTitle}`, { font: 'Georgia', bold: true, color: 'C86D51', size: 40 })}</w:p>`;
+      body += `<w:p><w:pPr><w:spacing w:before="80" w:after="240"/></w:pPr>${wRun(`Esportato da MyLila • ${exportDate}`, { color: '6E5D56', size: 19, italic: true })}</w:p>`;
+
       (state.itinerary || []).forEach((day) => {
-        const dayTitle = escapeHtml(day.title || 'Giorno');
-        const dayDate = day.dateLabel ? ` <span style="color:#7A6A5E;font-weight:normal;font-size:11pt;">(${escapeHtml(day.dateLabel)})</span>` : '';
+        const dayTitle = day.title || 'Giorno';
+        const dayDate = day.dateLabel ? ` (${day.dateLabel})` : '';
+        body += `<w:p><w:pPr><w:spacing w:before="220" w:after="100"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="E5CFC2"/></w:pBdr></w:pPr>${wRun(dayTitle, { font: 'Georgia', bold: true, color: '3D2E28', size: 28 })}${dayDate ? wRun(dayDate, { color: '6E5D56', size: 22 }) : ''}</w:p>`;
+
         const items = [...(day.items || [])].sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
-
-        daysHtml += `<h2 style="font-family:Georgia,serif;color:#3D2E28;font-size:14pt;margin:18pt 0 6pt 0;border-bottom:1.5pt solid #E5CFC2;padding-bottom:3pt;">${dayTitle}${dayDate}</h2>`;
-
         if (items.length === 0) {
-          daysHtml += `<p style="font-family:Arial,sans-serif;font-size:10pt;color:#7A6A5E;font-style:italic;margin:4pt 0 12pt 0;">Nessuna tappa inserita per questo giorno.</p>`;
-        } else {
-          daysHtml += `<table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:9.5pt;margin-bottom:14pt;">
-            <thead>
-              <tr style="background-color:#3D2E28;color:#FFFFFF;">
-                <th style="width:6%;padding:6pt 5pt;text-align:center;border:1pt solid #3D2E28;">Stato</th>
-                <th style="width:11%;padding:6pt 5pt;text-align:left;border:1pt solid #3D2E28;">Orario</th>
-                <th style="width:36%;padding:6pt 6pt;text-align:left;border:1pt solid #3D2E28;">Attività e Luogo</th>
-                <th style="width:15%;padding:6pt 5pt;text-align:left;border:1pt solid #3D2E28;">Categoria</th>
-                <th style="width:32%;padding:6pt 6pt;text-align:left;border:1pt solid #3D2E28;">Note</th>
-              </tr>
-            </thead>
-            <tbody>`;
-
-          items.forEach((it, idx) => {
-            const bg = idx % 2 === 0 ? '#FFFBF7' : '#F8EFE8';
-            const status = it.done ? '&#10003;' : '&#9675;';
-            const statusColor = it.done ? '#4E7A5B' : '#9B8A7E';
-            const time = it.time ? escapeHtml(it.time) : '—';
-            const title = `<strong>${escapeHtml(it.title || '')}</strong>`;
-            const place = it.place ? `<br><span style="color:#7A6A5E;font-size:8.5pt;">&#128205; ${escapeHtml(it.place)}</span>` : '';
-            const cat = escapeHtml(it.category || 'Altro');
-            const note = it.note ? escapeHtml(it.note) : '<span style="color:#B0A298;">—</span>';
-
-            daysHtml += `<tr style="background-color:${bg};">
-              <td style="padding:6pt 4pt;text-align:center;border:0.5pt solid #E5CFC2;color:${statusColor};font-weight:bold;">${status}</td>
-              <td style="padding:6pt 5pt;border:0.5pt solid #E5CFC2;color:#3D2E28;font-weight:bold;">${time}</td>
-              <td style="padding:6pt 6pt;border:0.5pt solid #E5CFC2;color:#3D2E28;">${title}${place}</td>
-              <td style="padding:6pt 5pt;border:0.5pt solid #E5CFC2;color:#B85D43;font-weight:bold;">${cat}</td>
-              <td style="padding:6pt 6pt;border:0.5pt solid #E5CFC2;color:#5C4B42;">${note}</td>
-            </tr>`;
-          });
-
-          daysHtml += `</tbody></table>`;
+          body += `<w:p><w:pPr><w:spacing w:before="40" w:after="120"/></w:pPr>${wRun('Nessuna tappa inserita per questo giorno.', { color: '7A6A5E', italic: true, size: 19 })}</w:p>`;
+          return;
         }
+
+        const tblGrid = colWidths.map((w) => `<w:gridCol w:w="${w}"/>`).join('');
+        const headerRow = `<w:tr><w:trPr><w:tblHeader/></w:trPr>` +
+          wCell(wRun('Stato', { bold: true, color: 'FFFFFF', size: 18 }), colWidths[0], { fill: '3D2E28', borderColor: '3D2E28', align: 'center' }) +
+          wCell(wRun('Orario', { bold: true, color: 'FFFFFF', size: 18 }), colWidths[1], { fill: '3D2E28', borderColor: '3D2E28', align: 'center' }) +
+          wCell(wRun('Attività e Luogo', { bold: true, color: 'FFFFFF', size: 18 }), colWidths[2], { fill: '3D2E28', borderColor: '3D2E28' }) +
+          wCell(wRun('Categoria', { bold: true, color: 'FFFFFF', size: 18 }), colWidths[3], { fill: '3D2E28', borderColor: '3D2E28' }) +
+          wCell(wRun('Note', { bold: true, color: 'FFFFFF', size: 18 }), colWidths[4], { fill: '3D2E28', borderColor: '3D2E28' }) +
+          `</w:tr>`;
+
+        const dataRows = items.map((it, idx) => {
+          const fill = idx % 2 === 0 ? 'FFFDF9' : 'F8EFE8';
+          const status = it.done ? '✓' : '○';
+          const statusColor = it.done ? '2D5A43' : '8C7A6E';
+          const time = it.time || '—';
+          const titleRuns = wRun(it.title || '', { bold: true, color: '2C221E', size: 19 }) +
+            (it.place ? `<w:r><w:br/></w:r>${wRun(it.place, { color: '6E5D56', size: 17, italic: true })}` : '');
+          const cat = it.category || 'Extra';
+          const note = it.note ? wRun(it.note, { color: '4A3C35', size: 18 }) : wRun('—', { color: 'B0A298', size: 18 });
+
+          return `<w:tr>` +
+            wCell(wRun(status, { bold: true, color: statusColor, size: 20 }), colWidths[0], { fill, align: 'center' }) +
+            wCell(wRun(time, { bold: true, color: '2C221E', size: 19 }), colWidths[1], { fill, align: 'center' }) +
+            wCell(titleRuns, colWidths[2], { fill }) +
+            wCell(wRun(cat, { bold: true, color: 'B15A3F', size: 18 }), colWidths[3], { fill }) +
+            wCell(note, colWidths[4], { fill }) +
+            `</w:tr>`;
+        }).join('');
+
+        body += `<w:tbl><w:tblPr><w:tblW w:w="${totalWidth}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>${tblGrid}</w:tblGrid>${headerRow}${dataRows}</w:tbl>`;
       });
 
-      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
-        xmlns:w="urn:schemas-microsoft-com:office:word"
-        xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta charset="utf-8">
-          <title>Itinerario Viaggio — MyLila</title>
-          <style>
-            @page { size: A4; margin: 1.8cm; }
-            body { font-family: Arial, sans-serif; color: #3D2E28; line-height: 1.4; }
-          </style>
-        </head>
-        <body>
-          <div style="border-bottom:2pt solid #B85D43;padding-bottom:8pt;margin-bottom:14pt;">
-            <h1 style="font-family:Georgia,serif;color:#B85D43;font-size:20pt;margin:0 0 4pt 0;">Itinerario di Viaggio${destTitle}</h1>
-            <p style="font-family:Arial,sans-serif;font-size:9.5pt;color:#7A6A5E;margin:0;">Esportato da MyLila &bull; ${exportDate}</p>
-          </div>
-          ${daysHtml}
-        </body>
-      </html>`;
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${body}
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="450" w:footer="450" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+    }
 
-      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+    document.getElementById('itin-export-word-btn').addEventListener('click', () => {
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+      const docXml = buildDocxXml();
+      const blob = buildZipBlob([
+        { name: '[Content_Types].xml', content: contentTypesXml },
+        { name: '_rels/.rels', content: rootRelsXml },
+        { name: 'word/document.xml', content: docXml },
+      ]);
+
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'itinerario-mylila.doc';
+      a.download = 'itinerario-mylila.docx';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
     // NOI & DIARIO
