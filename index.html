@@ -12,16 +12,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#FAF6F1" />
 
-  <!-- Icona SVG inline per Home Screen -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23FAF6F1'/%3E%3Crect x='30' y='56' width='68' height='48' rx='10' fill='%23C86D51'/%3E%3Crect x='58' y='56' width='12' height='48' fill='%23FFFDF9'/%3E%3Crect x='24' y='44' width='80' height='14' rx='6' fill='%23B15A3F'/%3E%3Crect x='58' y='44' width='12' height='14' fill='%23FFFDF9'/%3E%3Cpath d='M64 44 C48 28, 34 36, 48 44 Z' fill='%23D4A373'/%3E%3Cpath d='M64 44 C80 28, 94 36, 80 44 Z' fill='%23D4A373'/%3E%3C/svg%3E"
-  />
-  <link
-    rel="apple-touch-icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23FAF6F1'/%3E%3Crect x='42' y='78' width='96' height='68' rx='14' fill='%23C86D51'/%3E%3Crect x='82' y='78' width='16' height='68' fill='%23FFFDF9'/%3E%3Crect x='34' y='62' width='112' height='20' rx='8' fill='%23B15A3F'/%3E%3Crect x='82' y='62' width='16' height='20' fill='%23FFFDF9'/%3E%3Cpath d='M90 62 C68 40, 48 52, 68 62 Z' fill='%23D4A373'/%3E%3Cpath d='M90 62 C112 40, 132 52, 112 62 Z' fill='%23D4A373'/%3E%3C/svg%3E"
-  />
+  <!-- Manifest PWA statico e icone PNG per iOS e Android -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -589,6 +583,19 @@
                 </div>
               </div>
             </button>
+
+            <button type="button" data-go-tab="itinerario" class="col-span-2 tactile-btn w-full text-left bg-ivory rounded-2xl p-3.5 border border-gold/50 shadow-soft flex items-center justify-between gap-2 bg-gradient-to-r from-ivory to-goldSoft/45">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-goldSoft border border-gold/40 text-espresso flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-espresso truncate">Itinerario giorno per giorno</p>
+                  <p id="summary-itinerario" class="text-[11px] text-muted truncate">0 tappe pianificate</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+            </button>
           </div>
 
           <button type="button" data-go-tab="noi" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-blushSoft border border-blush text-terracottaDark text-sm font-bold flex items-center justify-center gap-2">
@@ -626,6 +633,134 @@
           </form>
 
           <div id="valigia-list" class="space-y-2.5"></div>
+        </section>
+
+
+        <!-- TAB: ITINERARIO GIORNO PER GIORNO -->
+        <section id="tab-itinerario" class="tab-panel hidden space-y-4 screen-enter">
+          <div class="bg-ivory rounded-3xl p-4 sm:p-5 border border-blush/80 shadow-soft bg-gradient-to-br from-ivory to-goldSoft/40">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Programma del viaggio</p>
+                <h3 class="font-serif text-xl font-bold text-espresso mt-0.5">Itinerario giorno per giorno</h3>
+                <p class="text-xs text-muted mt-1 leading-relaxed">
+                  Al posto del solito file Word: aggiungi tappe, orari, indirizzi e note comodi da consultare in giro.
+                </p>
+              </div>
+              <span id="itin-count-pill" class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-goldSoft border border-gold/40 text-espresso text-xs font-bold">
+                0 tappe
+              </span>
+            </div>
+
+            <div class="mt-3.5 pt-3 border-t border-blush/60 flex flex-wrap items-center gap-2">
+              <button
+                id="itin-add-day-btn"
+                type="button"
+                class="tactile-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ivory border border-blush text-xs font-bold text-espresso hover:bg-blushSoft"
+              >
+                <span>➕</span>
+                <span>Aggiungi giorno</span>
+              </button>
+              <button
+                id="itin-export-txt-btn"
+                type="button"
+                class="tactile-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream border border-blush text-xs font-bold text-espresso hover:bg-blushSoft"
+              >
+                <span>📄</span>
+                <span>Esporta testo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selettore giorni orizzontale -->
+          <div id="itin-days-bar" class="portal-nav-scroll flex flex-nowrap items-center gap-2 pb-1"></div>
+
+          <!-- Editor titolo / data del giorno attivo -->
+          <div id="itin-day-header" class="bg-ivory rounded-2xl p-3.5 border border-blush/80 shadow-soft flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p id="itin-active-day-label" class="font-serif text-base font-bold text-espresso truncate">Giorno 1</p>
+              <p id="itin-active-day-sub" class="text-[11px] text-muted truncate">Tocca per aggiungere le tappe della giornata</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                id="itin-edit-day-btn"
+                type="button"
+                class="tactile-btn px-2.5 py-1.5 rounded-xl bg-cream border border-blush text-[11px] font-bold text-espresso hover:bg-blushSoft"
+                title="Rinomina o cambia data del giorno"
+              >
+                ✏️
+              </button>
+              <button
+                id="itin-del-day-btn"
+                type="button"
+                class="tactile-btn px-2.5 py-1.5 rounded-xl bg-cream border border-blush text-[11px] font-bold text-bloodOrange hover:bg-blushSoft"
+                title="Elimina questo giorno"
+              >
+                🗑️
+              </button>
+            </div>
+          </div>
+
+          <form id="itin-day-edit-form" class="hidden bg-cream rounded-2xl p-3.5 border border-blush space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="itin-day-title-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Titolo giorno</label>
+                <input id="itin-day-title-input" type="text" placeholder="Es. Giorno 1 • Centro storico" class="w-full px-3 py-2 rounded-xl bg-ivory border border-blush text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              </div>
+              <div>
+                <label for="itin-day-date-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Data (opzionale)</label>
+                <input id="itin-day-date-input" type="text" placeholder="Es. Gio 19 Marzo" class="w-full px-3 py-2 rounded-xl bg-ivory border border-blush text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button id="itin-day-edit-cancel" type="button" class="flex-1 py-2 rounded-xl bg-ivory border border-blush text-xs font-bold text-muted">Annulla</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-terracotta text-white text-xs font-bold">Salva giorno</button>
+            </div>
+          </form>
+
+          <!-- Form per aggiungere una nuova tappa -->
+          <form id="itin-item-form" class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide text-muted">Nuova tappa</span>
+              <span id="itin-form-day-badge" class="text-[11px] font-bold text-terracottaDark bg-blushSoft px-2.5 py-0.5 rounded-full">Giorno 1</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="itin-item-time" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Orario</label>
+                <input id="itin-item-time" type="time" class="w-full px-3 py-2.5 rounded-2xl bg-cream border border-blush text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="itin-item-title" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Cosa facciamo *</label>
+                <input id="itin-item-title" type="text" required placeholder="Es. Colazione in boulangerie, Museo..." class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="itin-item-place" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Luogo / indirizzo (opz.)</label>
+                <input id="itin-item-place" type="text" placeholder="Es. Quartiere Montmartre" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              </div>
+              <div>
+                <label for="itin-item-category" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Tipo</label>
+                <select id="itin-item-category" class="w-full px-3 py-2.5 rounded-2xl bg-cream border border-blush text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35">
+                  <option value="Visita">🏛️ Visita</option>
+                  <option value="Cibo">🍽️ Cibo / Caffè</option>
+                  <option value="Spostamento">🚇 Spostamento / Volo</option>
+                  <option value="Relax">🌿 Relax</option>
+                  <option value="Extra">✨ Extra</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="itin-item-note" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Note / prenotazione (opz.)</label>
+              <textarea id="itin-item-note" rows="2" placeholder="Es. Biglietti già presi, tavolo alle 20:30, metro linea 2..." class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35 resize-none"></textarea>
+            </div>
+            <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shadow-glow">
+              + Aggiungi tappa all'itinerario
+            </button>
+          </form>
+
+          <!-- Timeline tappe del giorno selezionato -->
+          <div id="itin-items-list" class="space-y-2.5"></div>
         </section>
 
         <!-- TAB 3: NOI & DIARIO -->
@@ -920,7 +1055,7 @@
       </div>
     </main>
 
-    <!-- Barra di navigazione inferiore fissa (7 tab scorrevoli orizzontalmente su mobile) -->
+    <!-- Barra di navigazione inferiore fissa (8 tab scorrevoli orizzontalmente su mobile) -->
     <nav aria-label="Navigazione sezioni MyLila" class="shrink-0 bg-ivory/95 backdrop-blur-md border-t border-blush/70 bottom-nav-safe pt-2 z-30">
       <div class="max-w-lg mx-auto px-2">
         <div id="portal-nav-track" class="portal-nav-scroll flex flex-nowrap items-stretch justify-between gap-1.5 sm:gap-2">
@@ -931,6 +1066,10 @@
           <button type="button" data-tab="valigia" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
             <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Valigia</span>
+          </button>
+          <button type="button" data-tab="itinerario" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Itinerario</span>
           </button>
           <button type="button" data-tab="noi" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
@@ -1136,36 +1275,6 @@
 
   <script>
     /* ==========================================================================
-       1. MANIFEST PWA DINAMICO (MyLila)
-       ========================================================================== */
-    (function setupDynamicManifest() {
-      try {
-        const iconSvg =
-          "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23FAF6F1'/%3E%3Crect x='120' y='224' width='272' height='192' rx='40' fill='%23C86D51'/%3E%3Crect x='232' y='224' width='48' height='192' fill='%23FFFDF9'/%3E%3Crect x='96' y='176' width='320' height='56' rx='24' fill='%23B15A3F'/%3E%3Crect x='232' y='176' width='48' height='56' fill='%23FFFDF9'/%3E%3Cpath d='M256 176 C192 112, 136 144, 192 176 Z' fill='%23D4A373'/%3E%3Cpath d='M256 176 C320 112, 376 144, 320 176 Z' fill='%23D4A373'/%3E%3C/svg%3E";
-
-        const manifestObj = {
-          name: 'MyLila',
-          short_name: 'MyLila',
-          description: 'Una piccola sorpresa e lo spazio personale di Lila',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#FAF6F1',
-          theme_color: '#FAF6F1',
-          orientation: 'portrait',
-          icons: [{ src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }],
-        };
-
-        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (e) {
-        // Fallback silenzioso
-      }
-    })();
-
-    /* ==========================================================================
        2. CHIAVI LOCALSTORAGE / INDEXEDDB E HELPER
        ========================================================================== */
     const STORAGE_KEYS = {
@@ -1178,6 +1287,7 @@
       onboardingDone: 'mylila_onboarding_done',
       unlocked: 'mylila_unlocked',
       valigia: 'mylila_valigia',
+      itinerary: 'mylila_itinerary_v1',
       notes: 'mylila_notes',
       goals: 'mylila_goals_v2',
       songs: 'mylila_songs_v2',
@@ -1582,6 +1692,53 @@
       { id: 'v6', text: 'Caricabatterie + powerbank', category: 'Extra', checked: false },
     ];
 
+
+    const DEFAULT_ITINERARY = [
+      {
+        id: 'day1',
+        title: 'Giorno 1',
+        dateLabel: 'Gio 19 Marzo',
+        items: [
+          {
+            id: 'it1',
+            time: '10:00',
+            title: 'Partenza & arrivo',
+            place: 'Aeroporto / Hotel',
+            category: 'Spostamento',
+            note: 'Check-in veloce, si posano le valigie e si esce subito a esplorare.',
+            done: false,
+          },
+          {
+            id: 'it2',
+            time: '19:30',
+            title: 'Prima cena insieme',
+            place: 'Centro',
+            category: 'Cibo',
+            note: 'Posto tipico da scegliere al momento senza fretta.',
+            done: false,
+          },
+        ],
+      },
+      {
+        id: 'day2',
+        title: 'Giorno 2',
+        dateLabel: 'Ven 20 Marzo',
+        items: [],
+      },
+      {
+        id: 'day3',
+        title: 'Giorno 3',
+        dateLabel: 'Sab 21 Marzo',
+        items: [],
+      },
+      {
+        id: 'day4',
+        title: 'Giorno 4',
+        dateLabel: 'Dom 22 Marzo',
+        items: [],
+      },
+    ];
+
     const DEFAULT_NOTES = [
       {
         id: 'n1',
@@ -1622,6 +1779,8 @@
       envelopeOpened: false,
       selfieCardDataUrl: null,
       valigia: loadJson(STORAGE_KEYS.valigia, DEFAULT_VALIGIA),
+      itinerary: loadJson(STORAGE_KEYS.itinerary, DEFAULT_ITINERARY),
+      activeItineraryDayId: null,
       notes: loadJson(STORAGE_KEYS.notes, DEFAULT_NOTES),
       goals: loadJson(STORAGE_KEYS.goals, DEFAULT_GOALS),
       songs: loadJson(STORAGE_KEYS.songs, DEFAULT_SONGS),
@@ -3056,6 +3215,7 @@
     const tabLabels = {
       home: 'Home',
       valigia: 'Valigia',
+      itinerario: 'Itinerario',
       noi: 'Noi & Diario',
       obiettivi: 'Obiettivi',
       musica: 'Musica',
@@ -3098,6 +3258,11 @@
       const summaryPhotos = document.getElementById('summary-photos');
       if (summaryPhotos) {
         summaryPhotos.textContent = totalPhotos === 1 ? '1 polaroid' : `${totalPhotos} polaroid`;
+      }
+      const totalItinItems = (state.itinerary || []).reduce((acc, d) => acc + ((d.items && d.items.length) || 0), 0);
+      const summaryItin = document.getElementById('summary-itinerario');
+      if (summaryItin) {
+        summaryItin.textContent = `${state.itinerary.length} giorni • ${totalItinItems === 1 ? '1 tappa' : `${totalItinItems} tappe`}`;
       }
     }
 
@@ -3155,6 +3320,252 @@
       state.valigia = state.valigia.filter((i) => i.id !== btn.dataset.valigiaDel);
       saveJson(STORAGE_KEYS.valigia, state.valigia);
       renderValigia();
+    });
+
+
+    // ITINERARIO GIORNO PER GIORNO
+    const ITIN_CAT_META = {
+      Visita: { emoji: '🏛️', label: 'Visita' },
+      Cibo: { emoji: '🍽️', label: 'Cibo' },
+      Spostamento: { emoji: '🚇', label: 'Spostamento' },
+      Relax: { emoji: '🌿', label: 'Relax' },
+      Extra: { emoji: '✨', label: 'Extra' },
+    };
+
+    function getActiveItineraryDay() {
+      if (!Array.isArray(state.itinerary) || state.itinerary.length === 0) {
+        state.itinerary = [{ id: 'day_' + Date.now(), title: 'Giorno 1', dateLabel: '', items: [] }];
+        saveJson(STORAGE_KEYS.itinerary, state.itinerary);
+      }
+      let active = state.itinerary.find((d) => d.id === state.activeItineraryDayId);
+      if (!active) {
+        active = state.itinerary[0];
+        state.activeItineraryDayId = active.id;
+      }
+      return active;
+    }
+
+    function renderItinerary() {
+      const activeDay = getActiveItineraryDay();
+      const totalItems = state.itinerary.reduce((acc, d) => acc + ((d.items && d.items.length) || 0), 0);
+      const pill = document.getElementById('itin-count-pill');
+      if (pill) pill.textContent = totalItems === 1 ? '1 tappa' : `${totalItems} tappe`;
+
+      const daysBar = document.getElementById('itin-days-bar');
+      daysBar.innerHTML = state.itinerary.map((day) => {
+        const isActive = day.id === activeDay.id;
+        const count = (day.items && day.items.length) || 0;
+        return `
+          <button
+            type="button"
+            data-itin-day="${escapeHtml(day.id)}"
+            class="tactile-btn shrink-0 px-3.5 py-2 rounded-2xl border text-left transition ${
+              isActive
+                ? 'bg-terracotta border-terracotta text-white shadow-soft'
+                : 'bg-ivory border-blush text-espresso hover:bg-blushSoft/70'
+            }"
+          >
+            <div class="text-xs font-bold whitespace-nowrap">${escapeHtml(day.title)}</div>
+            <div class="text-[10px] ${isActive ? 'text-white/85' : 'text-muted'} whitespace-nowrap">
+              ${day.dateLabel ? escapeHtml(day.dateLabel) + ' • ' : ''}${count === 1 ? '1 tappa' : `${count} tappe`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('itin-active-day-label').textContent = activeDay.title;
+      document.getElementById('itin-active-day-sub').textContent = activeDay.dateLabel
+        ? `${activeDay.dateLabel} • ${(activeDay.items || []).length} ${(activeDay.items || []).length === 1 ? 'tappa' : 'tappe'}`
+        : `${(activeDay.items || []).length} ${(activeDay.items || []).length === 1 ? 'tappa pianificata' : 'tappe pianificate'}`;
+      document.getElementById('itin-form-day-badge').textContent = activeDay.title;
+
+      const list = document.getElementById('itin-items-list');
+      const items = [...(activeDay.items || [])].sort((a, b) => {
+        if (!a.time && !b.time) return 0;
+        if (!a.time) return 1;
+        if (!b.time) return -1;
+        return a.time.localeCompare(b.time);
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = `
+          <div class="bg-ivory/75 rounded-2xl p-6 border border-dashed border-blush text-center">
+            <p class="text-2xl mb-1.5">🗺️</p>
+            <p class="text-sm font-semibold text-espresso">Nessuna tappa per ${escapeHtml(activeDay.title)}</p>
+            <p class="text-xs text-muted mt-1">Usa il modulo qui sopra per aggiungere orari, posti da vedere o ristoranti.</p>
+          </div>
+        `;
+        updatePortalSummary();
+        return;
+      }
+
+      list.innerHTML = items.map((item) => {
+        const meta = ITIN_CAT_META[item.category] || ITIN_CAT_META.Extra;
+        return `
+          <article class="bg-ivory rounded-2xl p-4 border border-blush/80 shadow-soft flex items-start gap-3 ${item.done ? 'opacity-65 bg-pineSoft/25' : ''}">
+            <div class="flex flex-col items-center gap-1.5 shrink-0 pt-0.5">
+              <span class="px-2 py-1 rounded-xl bg-cream border border-blush text-[11px] font-bold text-terracotta tabular-nums min-w-[50px] text-center">
+                ${item.time ? escapeHtml(item.time) : '--:--'}
+              </span>
+              <input type="checkbox" data-itin-toggle="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''} class="w-4 h-4 accent-pine cursor-pointer" title="Segna come fatta" />
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-sm font-bold text-espresso leading-snug ${item.done ? 'line-through text-muted' : ''}">${escapeHtml(item.title)}</p>
+                <button type="button" data-itin-del="${escapeHtml(item.id)}" class="p-1.5 rounded-xl text-muted hover:text-bloodOrange hover:bg-blushSoft transition shrink-0" aria-label="Elimina tappa">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-espresso bg-goldSoft/80 border border-gold/35 px-2 py-0.5 rounded-full">
+                  <span>${meta.emoji}</span>
+                  <span>${escapeHtml(meta.label)}</span>
+                </span>
+                ${item.place ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-muted bg-cream border border-blush/70 px-2 py-0.5 rounded-full">📍 ${escapeHtml(item.place)}</span>` : ''}
+              </div>
+              ${item.note ? `<p class="text-xs text-espresso/85 leading-relaxed pt-0.5 whitespace-pre-wrap">${escapeHtml(item.note)}</p>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updatePortalSummary();
+    }
+
+    document.getElementById('itin-days-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-itin-day]');
+      if (!btn) return;
+      state.activeItineraryDayId = btn.dataset.itinDay;
+      document.getElementById('itin-day-edit-form').classList.add('hidden');
+      renderItinerary();
+    });
+
+    document.getElementById('itin-add-day-btn').addEventListener('click', () => {
+      const nextNum = state.itinerary.length + 1;
+      const newDay = {
+        id: 'day_' + Date.now(),
+        title: `Giorno ${nextNum}`,
+        dateLabel: '',
+        items: [],
+      };
+      state.itinerary.push(newDay);
+      state.activeItineraryDayId = newDay.id;
+      saveJson(STORAGE_KEYS.itinerary, state.itinerary);
+      renderItinerary();
+    });
+
+    document.getElementById('itin-edit-day-btn').addEventListener('click', () => {
+      const activeDay = getActiveItineraryDay();
+      document.getElementById('itin-day-title-input').value = activeDay.title || '';
+      document.getElementById('itin-day-date-input').value = activeDay.dateLabel || '';
+      document.getElementById('itin-day-edit-form').classList.toggle('hidden');
+    });
+
+    document.getElementById('itin-day-edit-cancel').addEventListener('click', () => {
+      document.getElementById('itin-day-edit-form').classList.add('hidden');
+    });
+
+    document.getElementById('itin-day-edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const activeDay = getActiveItineraryDay();
+      const t = document.getElementById('itin-day-title-input').value.trim();
+      const d = document.getElementById('itin-day-date-input').value.trim();
+      if (t) activeDay.title = t;
+      activeDay.dateLabel = d;
+      saveJson(STORAGE_KEYS.itinerary, state.itinerary);
+      document.getElementById('itin-day-edit-form').classList.add('hidden');
+      renderItinerary();
+    });
+
+    document.getElementById('itin-del-day-btn').addEventListener('click', () => {
+      if (state.itinerary.length <= 1) {
+        const onlyDay = state.itinerary[0];
+        onlyDay.items = [];
+        saveJson(STORAGE_KEYS.itinerary, state.itinerary);
+        renderItinerary();
+        return;
+      }
+      const activeDay = getActiveItineraryDay();
+      state.itinerary = state.itinerary.filter((d) => d.id !== activeDay.id);
+      state.activeItineraryDayId = state.itinerary[0].id;
+      saveJson(STORAGE_KEYS.itinerary, state.itinerary);
+      renderItinerary();
+    });
+
+    document.getElementById('itin-item-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const activeDay = getActiveItineraryDay();
+      const titleEl = document.getElementById('itin-item-title');
+      const title = titleEl.value.trim();
+      if (!title) return;
+
+      const newItem = {
+        id: 'it_' + Date.now(),
+        time: document.getElementById('itin-item-time').value || '',
+        title,
+        place: document.getElementById('itin-item-place').value.trim(),
+        category: document.getElementById('itin-item-category').value,
+        note: document.getElementById('itin-item-note').value.trim(),
+        done: false,
+      };
+      if (!Array.isArray(activeDay.items)) activeDay.items = [];
+      activeDay.items.push(newItem);
+      saveJson(STORAGE_KEYS.itinerary, state.itinerary);
+
+      titleEl.value = '';
+      document.getElementById('itin-item-place').value = '';
+      document.getElementById('itin-item-note').value = '';
+      renderItinerary();
+    });
+
+    document.getElementById('itin-items-list').addEventListener('change', (e) => {
+      const id = e.target.dataset.itinToggle;
+      if (!id) return;
+      const activeDay = getActiveItineraryDay();
+      const item = (activeDay.items || []).find((i) => i.id === id);
+      if (item) {
+        item.done = e.target.checked;
+        saveJson(STORAGE_KEYS.itinerary, state.itinerary);
+        renderItinerary();
+      }
+    });
+
+    document.getElementById('itin-items-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-itin-del]');
+      if (!btn) return;
+      const activeDay = getActiveItineraryDay();
+      activeDay.items = (activeDay.items || []).filter((i) => i.id !== btn.dataset.itinDel);
+      saveJson(STORAGE_KEYS.itinerary, state.itinerary);
+      renderItinerary();
+    });
+
+    document.getElementById('itin-export-txt-btn').addEventListener('click', () => {
+      const lines = ['ITINERARIO VIAGGIO — MyLila', ''];
+      state.itinerary.forEach((day) => {
+        lines.push(`=== ${day.title}${day.dateLabel ? ` (${day.dateLabel})` : ''} ===`);
+        const items = [...(day.items || [])].sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+        if (items.length === 0) {
+          lines.push('  (Nessuna tappa inserita)');
+        } else {
+          items.forEach((it) => {
+            const status = it.done ? '[x]' : '[ ]';
+            const time = it.time ? `${it.time} ` : '';
+            const place = it.place ? ` @ ${it.place}` : '';
+            lines.push(`  ${status} ${time}${it.title}${place} [${it.category}]`);
+            if (it.note) lines.push(`      Note: ${it.note}`);
+          });
+        }
+        lines.push('');
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'itinerario-mylila.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     });
 
     // NOI & DIARIO
@@ -3843,6 +4254,7 @@
     function renderPortalAll() {
       updateDestinationUI();
       renderValigia();
+      renderItinerary();
       renderNotes();
       renderGoals();
       renderSongs();
@@ -3871,6 +4283,16 @@
         render();
       }
     })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+          console.error('Registrazione Service Worker fallita:', err);
+        });
+      });
+    }
   </script>
 </body>
 </html>
