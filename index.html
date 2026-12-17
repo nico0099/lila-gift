@@ -719,15 +719,15 @@
           </form>
 
           <!-- Form per aggiungere una nuova tappa -->
-          <form id="itin-item-form" class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft space-y-3">
+          <form id="itin-item-form" class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft space-y-3 overflow-hidden box-border">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wide text-muted">Nuova tappa</span>
               <span id="itin-form-day-badge" class="text-[11px] font-bold text-terracottaDark bg-blushSoft px-2.5 py-0.5 rounded-full">Giorno 1</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div>
+              <div class="w-full min-w-0">
                 <label for="itin-item-time" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Orario</label>
-                <input id="itin-item-time" type="time" class="w-full px-3 py-2.5 rounded-2xl bg-cream border border-blush text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+                <input id="itin-item-time" type="time" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;" class="block w-full max-w-full min-w-0 box-border px-3 py-2.5 rounded-2xl bg-cream border border-blush text-sm font-semibold text-espresso text-center focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               </div>
               <div class="sm:col-span-2">
                 <label for="itin-item-title" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Cosa facciamo *</label>
