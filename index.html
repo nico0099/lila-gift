@@ -243,7 +243,7 @@
         Il tuo portale personale MyLila
       </h1>
       <p class="text-sm sm:text-base text-espresso/85 leading-relaxed mb-8">
-        Ora puoi creare il tuo account personale su <strong>MyLila</strong>: uno spazio privato dove rivedere le risposte di oggi, gestire le date e la meta del viaggio, preparare la valigia, scrivere pensieri, segnare obiettivi, guardare le foto ricordo e ascoltare la vostra colonna sonora.
+        Ora puoi creare il tuo account personale su <strong>MyLila</strong>: uno spazio privato dove rivedere le risposte di oggi, gestire le date e la meta del viaggio, preparare la valigia, scrivere pensieri, segnare obiettivi, guardare le foto ricordo, ascoltare la vostra colonna sonora e personalizzare il tuo profilo.
       </p>
       <button
         id="transition-to-register-btn"
@@ -358,7 +358,7 @@
     <header class="shrink-0 bg-ivory/95 backdrop-blur-md border-b border-blush/70 shadow-soft z-30">
       <div class="max-w-lg mx-auto h-16 px-4 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-blushSoft border border-blush text-terracotta flex items-center justify-center shrink-0">
+          <div id="portal-header-avatar" class="w-9 h-9 rounded-xl bg-blushSoft border border-blush text-terracotta flex items-center justify-center shrink-0 overflow-hidden shadow-soft">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
@@ -393,9 +393,20 @@
 
         <!-- TAB 1: HOME -->
         <section id="tab-home" class="tab-panel space-y-4 screen-enter">
-          <div class="px-1">
-            <h2 id="portal-welcome" class="font-serif text-2xl font-bold text-espresso">Bentornata in MyLila</h2>
-            <p class="text-sm text-muted mt-0.5">Tutto il nostro viaggio e i nostri pensieri in un solo posto.</p>
+          <div class="px-1 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 id="portal-welcome" class="font-serif text-2xl font-bold text-espresso truncate">Bentornata in MyLila</h2>
+              <p id="portal-home-subline" class="text-sm text-muted mt-0.5 truncate">Tutto il nostro viaggio e i nostri pensieri in un solo posto.</p>
+            </div>
+            <button
+              id="home-profile-badge-btn"
+              type="button"
+              data-go-tab="profilo"
+              class="tactile-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-goldSoft border border-gold/45 text-xs font-bold text-espresso shadow-soft"
+            >
+              <span id="home-mood-emoji">✨</span>
+              <span id="home-mood-label" class="max-w-[95px] truncate">Mood</span>
+            </button>
           </div>
 
           <!-- Card Countdown (visibile SOLO se una meta è selezionata) -->
@@ -636,11 +647,8 @@
 
         <!-- TAB 5: COLONNA SONORA -->
         <section id="tab-musica" class="tab-panel hidden space-y-4 screen-enter">
-          <div class="flex items-center justify-between px-1">
+          <div class="px-1">
             <p class="text-sm font-medium text-muted">Ascolta direttamente qui la nostra colonna sonora</p>
-            <span id="songs-pill" class="inline-flex items-center px-3 py-1 rounded-full bg-blushSoft border border-blush text-terracottaDark text-xs font-bold">
-              0 scelti
-            </span>
           </div>
 
           <div id="songs-catalog" class="space-y-5"></div>
@@ -699,35 +707,237 @@
           <div id="foto-grid" class="space-y-5 pt-1"></div>
         </section>
 
+        <!-- TAB 7: PROFILO SIMPATICO & CREDENZIALI -->
+        <section id="tab-profilo" class="tab-panel hidden space-y-4 screen-enter">
+          <!-- Card Riepilogo Avatar & Badge Simpatici -->
+          <div class="bg-ivory rounded-3xl p-5 border border-gold/50 shadow-card bg-gradient-to-br from-ivory via-cream to-blushSoft/45">
+            <div class="flex items-center gap-4">
+              <div class="relative shrink-0">
+                <div id="profile-avatar-box" class="w-20 h-20 rounded-2xl bg-blushSoft border-2 border-gold/60 flex items-center justify-center overflow-hidden shadow-soft text-terracotta">
+                  <!-- Popolato da renderProfile() -->
+                </div>
+                <span id="profile-mood-badge" class="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded-full bg-ivory border border-blush text-xs font-bold shadow-sm">
+                  ✨
+                </span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Profilo personale</p>
+                <h3 id="profile-display-nickname" class="font-serif text-xl font-bold text-espresso truncate">Lila</h3>
+                <p id="profile-display-username" class="text-xs font-semibold text-muted truncate">@lila</p>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  <span id="profile-pill-mood" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-goldSoft border border-gold/40 text-[11px] font-bold text-espresso">
+                    ✨ In vena di sorprese
+                  </span>
+                  <span id="profile-pill-patience" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pineSoft border border-pine/25 text-[11px] font-bold text-pine">
+                    😇 Pazienza infinita (o quasi)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-blush/70 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-ivory/90 border border-blush/70">
+                <span class="block text-[10px] font-bold uppercase tracking-wide text-terracotta mb-0.5">🍫 Cibo anti-stress</span>
+                <span id="profile-summary-comfort" class="font-semibold text-espresso">Cioccolato fondente & pizza ortolana</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-ivory/90 border border-blush/70">
+                <span class="block text-[10px] font-bold uppercase tracking-wide text-terracotta mb-0.5">⚡ Superpotere / Frase</span>
+                <span id="profile-summary-superpower" class="font-semibold text-espresso">Trovare sempre il dettaglio che sfugge a Nico</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form 1: Foto Profilo + Campi Simpatici -->
+          <form id="profile-fun-form" class="bg-ivory rounded-3xl p-5 border border-blush/80 shadow-soft space-y-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Edizione speciale</p>
+              <h3 class="font-serif text-lg font-bold text-espresso">Dettagli simpatici di Lila</h3>
+            </div>
+
+            <!-- Upload / Rimozione Foto Profilo -->
+            <div class="p-3.5 rounded-2xl bg-cream border border-blush/80 space-y-2.5">
+              <span class="block text-[11px] font-bold uppercase tracking-wide text-muted">Foto profilo</span>
+              <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="profile-photo-input" class="tactile-btn cursor-pointer flex-1 min-w-[160px] py-2.5 px-3.5 rounded-xl bg-ivory hover:bg-blushSoft border border-blush text-xs font-bold text-espresso flex items-center justify-center gap-1.5">
+                  <span>📷</span>
+                  <span id="profile-photo-btn-label">Carica o cambia foto</span>
+                </label>
+                <button
+                  id="profile-remove-photo-btn"
+                  type="button"
+                  class="tactile-btn py-2.5 px-3.5 rounded-xl bg-blushSoft hover:bg-blush/60 border border-blush text-xs font-bold text-bloodOrange"
+                >
+                  Rimuovi foto
+                </button>
+              </div>
+              <p id="profile-photo-error" class="hidden text-[11px] font-semibold text-bloodOrange"></p>
+            </div>
+
+            <!-- Soprannome del momento -->
+            <div>
+              <label for="profile-nickname-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">
+                Soprannome del momento
+              </label>
+              <input
+                id="profile-nickname-input"
+                type="text"
+                placeholder="Es. Lila, Baguette, Principessa della pizza..."
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              />
+            </div>
+
+            <!-- Mood del giorno (pillole rapide + testo libero) -->
+            <div class="space-y-2">
+              <label for="profile-mood-input" class="block text-xs font-bold uppercase tracking-wide text-muted ml-1">
+                Mood del giorno
+              </label>
+              <div id="profile-mood-pills" class="flex flex-wrap gap-1.5">
+                <button type="button" data-mood-pill="✨ In vena di sorprese" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">✨ In vena di sorprese</button>
+                <button type="button" data-mood-pill="🥐 Modalità baguette" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">🥐 Modalità baguette</button>
+                <button type="button" data-mood-pill="😴 Sonno cosmico" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">😴 Sonno cosmico</button>
+                <button type="button" data-mood-pill="✈️ Valigia mentale pronta" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">✈️ Valigia mentale pronta</button>
+                <button type="button" data-mood-pill="🍕 Fame seria" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">🍕 Fame seria</button>
+              </div>
+              <input
+                id="profile-mood-input"
+                type="text"
+                placeholder="Oppure scrivi un mood personalizzato..."
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              />
+            </div>
+
+            <!-- Cibo anti-stress / consolazione -->
+            <div>
+              <label for="profile-comfort-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">
+                Cibo anti-stress / consolazione
+              </label>
+              <input
+                id="profile-comfort-input"
+                type="text"
+                placeholder="Es. Sushi, patatine, cioccolato fondente..."
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              />
+            </div>
+
+            <!-- Frase o superpotere tipico di Lila -->
+            <div>
+              <label for="profile-superpower-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">
+                Frase o superpotere tipico di Lila
+              </label>
+              <input
+                id="profile-superpower-input"
+                type="text"
+                placeholder="Es. Ricorda ogni dettaglio o dice sempre la verità..."
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              />
+            </div>
+
+            <!-- Livello di pazienza verso Nico -->
+            <div>
+              <label for="profile-patience-select" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">
+                Livello di pazienza verso Nico
+              </label>
+              <select
+                id="profile-patience-select"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              >
+                <option value="😇 Pazienza infinita (o quasi)">😇 Pazienza infinita (o quasi)</option>
+                <option value="☕ Regge solo dopo caffè / tisana">☕ Regge solo dopo caffè / tisana</option>
+                <option value="⚖️ In bilico tra amore e occhiataccia">⚖️ In bilico tra amore e occhiataccia</option>
+                <option value="🔥 Livello d'allerta: oggi zero scuse">🔥 Livello d'allerta: oggi zero scuse</option>
+              </select>
+            </div>
+
+            <p id="profile-fun-feedback" class="hidden text-xs font-bold text-pine text-center bg-pineSoft py-2.5 px-3 rounded-xl border border-pine/25"></p>
+
+            <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shadow-glow">
+              Salva dettagli del profilo
+            </button>
+          </form>
+
+          <!-- Form 2: Gestione Username e Password -->
+          <form id="profile-auth-form" class="bg-ivory rounded-3xl p-5 border border-blush/80 shadow-soft space-y-3.5" novalidate>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Sicurezza & accesso</p>
+              <h3 class="font-serif text-lg font-bold text-espresso">Username e password</h3>
+            </div>
+
+            <div>
+              <label for="profile-username-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">Username</label>
+              <input
+                id="profile-username-input"
+                type="text"
+                autocomplete="username"
+                placeholder="Il tuo username"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="profile-password-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">Nuova password</label>
+                <input
+                  id="profile-password-input"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Min. 4 caratteri"
+                  class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+                />
+              </div>
+              <div>
+                <label for="profile-confirm-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">Conferma password</label>
+                <input
+                  id="profile-confirm-input"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Ripeti password"
+                  class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
+                />
+              </div>
+            </div>
+
+            <p id="profile-auth-feedback" class="hidden text-xs font-bold text-center py-2.5 px-3 rounded-xl border"></p>
+
+            <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-pine hover:opacity-95 text-white text-sm font-bold shadow-soft">
+              Aggiorna credenziali
+            </button>
+          </form>
+        </section>
+
       </div>
     </main>
 
-    <!-- Barra di navigazione inferiore fissa (6 tab) -->
+    <!-- Barra di navigazione inferiore fissa (7 tab compatti su mobile) -->
     <nav class="shrink-0 bg-ivory/95 backdrop-blur-md border-t border-blush/70 bottom-nav-safe pt-2 z-30">
-      <div class="max-w-lg mx-auto px-1 grid grid-cols-6 gap-0.5">
-        <button type="button" data-tab="home" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-terracotta transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path></svg>
-          <span class="text-[10px] font-bold mt-1">Home</span>
+      <div class="max-w-lg mx-auto px-0.5 grid grid-cols-7 gap-0">
+        <button type="button" data-tab="home" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-terracotta transition min-w-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path></svg>
+          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Home</span>
         </button>
-        <button type="button" data-tab="valigia" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-muted transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-          <span class="text-[10px] font-bold mt-1">Valigia</span>
+        <button type="button" data-tab="valigia" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Valigia</span>
         </button>
-        <button type="button" data-tab="noi" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-muted transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-          <span class="text-[10px] font-bold mt-1">Noi</span>
+        <button type="button" data-tab="noi" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Noi</span>
         </button>
-        <button type="button" data-tab="obiettivi" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-muted transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          <span class="text-[10px] font-bold mt-1">Obiettivi</span>
+        <button type="button" data-tab="obiettivi" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Mete</span>
         </button>
-        <button type="button" data-tab="musica" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-muted transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-          <span class="text-[10px] font-bold mt-1">Musica</span>
+        <button type="button" data-tab="musica" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Musica</span>
         </button>
-        <button type="button" data-tab="foto" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-muted transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          <span class="text-[10px] font-bold mt-1">Foto</span>
+        <button type="button" data-tab="foto" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Foto</span>
+        </button>
+        <button type="button" data-tab="profilo" class="portal-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-muted transition min-w-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="text-[9px] sm:text-[10px] font-bold mt-1 truncate w-full text-center">Profilo</span>
         </button>
       </div>
     </nav>
@@ -846,6 +1056,7 @@
       giftCity: 'mylila_gift_city',
       tripDates: 'mylila_trip_dates',
       auth: 'mylila_auth',
+      profile: 'mylila_profile',
       onboardingDone: 'mylila_onboarding_done',
       unlocked: 'mylila_unlocked',
       valigia: 'mylila_valigia',
@@ -857,6 +1068,15 @@
 
     const PHOTO_DB_NAME = 'mylila_photos_db';
     const PHOTO_STORE_NAME = 'photos';
+
+    const DEFAULT_PROFILE = {
+      photoDataUrl: '',
+      nickname: 'Lila',
+      mood: '✨ In vena di sorprese',
+      comfortFood: 'Cioccolato fondente & pizza ortolana',
+      superpower: 'Trovare sempre il dettaglio che sfugge a Nico',
+      patience: '😇 Pazienza infinita (o quasi)',
+    };
 
     function loadJson(key, fallback) {
       try {
@@ -870,8 +1090,9 @@
     function saveJson(key, val) {
       try {
         localStorage.setItem(key, JSON.stringify(val));
+        return true;
       } catch (e) {
-        // Ignora errori di quota
+        return false;
       }
     }
 
@@ -930,21 +1151,21 @@
         id: 'preset_coppia_1',
         src: FOTO_URL.coppia1,
         caption: 'Noi due insieme • Primo ricordo',
-        date: 'GitHub • Ricordo',
+        date: 'Ricordo',
         isPreset: true,
       },
       {
         id: 'preset_coppia_2',
         src: FOTO_URL.coppia2,
         caption: 'Noi due insieme • Altro scatto del cuore',
-        date: 'GitHub • Ricordo',
+        date: 'Ricordo',
         isPreset: true,
       },
       {
         id: 'preset_baguette',
         src: FOTO_URL.baguette,
         caption: 'Buon Natale baguette lila',
-        date: 'GitHub • Natale',
+        date: 'Natale',
         isPreset: true,
       },
     ];
@@ -1259,14 +1480,14 @@
     ];
 
     const DEFAULT_SONGS = [
-      { id: 's1', title: 'Mala', artist: 'Marc Anthony', mood: 'Da ballare & sentire', youtubeUrl: 'https://www.youtube.com/results?search_query=Mala+Marc+Anthony', selected: true },
-      { id: 's2', title: 'Flamenco Paranoia', artist: 'Samurai Jay', mood: 'Da ballare & sentire', youtubeUrl: 'https://www.youtube.com/results?search_query=Flamenco+Paranoia+Samurai+Jay', selected: true },
-      { id: 's3', title: 'Sincerità', artist: 'Arisa', mood: 'Arisa', youtubeUrl: 'https://www.youtube.com/results?search_query=Sincerita+Arisa', selected: true },
-      { id: 's4', title: 'La notte', artist: 'Arisa', mood: 'Arisa', youtubeUrl: 'https://www.youtube.com/results?search_query=La+notte+Arisa', selected: false },
-      { id: 's5', title: 'Controvento', artist: 'Arisa', mood: 'Arisa', youtubeUrl: 'https://www.youtube.com/results?search_query=Controvento+Arisa', selected: false },
-      { id: 's6', title: 'Luce (Tramonti a nord est)', artist: 'Elisa', mood: 'Elisa', youtubeUrl: 'https://www.youtube.com/results?search_query=Luce+Tramonti+a+nord+est+Elisa', selected: true },
-      { id: 's7', title: 'Gli ostacoli del cuore', artist: 'Elisa', mood: 'Elisa', youtubeUrl: 'https://www.youtube.com/results?search_query=Gli+ostacoli+del+cuore+Elisa', selected: false },
-      { id: 's8', title: 'O forse sei tu', artist: 'Elisa', mood: 'Elisa', youtubeUrl: 'https://www.youtube.com/results?search_query=O+forse+sei+tu+Elisa', selected: false },
+      { id: 's1', title: 'Mala', artist: 'Marc Anthony', mood: 'Da ballare & sentire', youtubeUrl: 'https://www.youtube.com/watch?v=kjqMFOcRpuI', selected: true },
+      { id: 's2', title: 'Flamenco Paranoia', artist: 'Samurai Jay', mood: 'Da ballare & sentire', youtubeUrl: 'https://www.youtube.com/watch?v=2h5c6f63hs4', selected: true },
+      { id: 's3', title: 'Sincerità', artist: 'Arisa', mood: 'Arisa', youtubeUrl: 'https://www.youtube.com/watch?v=KtGJTf9btAs', selected: true },
+      { id: 's4', title: 'La notte', artist: 'Arisa', mood: 'Arisa', youtubeUrl: '', selected: false },
+      { id: 's5', title: 'Controvento', artist: 'Arisa', mood: 'Arisa', youtubeUrl: 'https://www.youtube.com/watch?v=wPrKYs2iDKQ', selected: false },
+      { id: 's6', title: 'Luce (Tramonti a nord est)', artist: 'Elisa', mood: 'Elisa', youtubeUrl: '', selected: true },
+      { id: 's7', title: 'Gli ostacoli del cuore', artist: 'Elisa', mood: 'Elisa', youtubeUrl: 'https://www.youtube.com/watch?v=uXoF6DQiTsM', selected: false },
+      { id: 's8', title: 'O forse sei tu', artist: 'Elisa', mood: 'Elisa', youtubeUrl: '', selected: false },
     ];
 
     /* ==========================================================================
@@ -1277,6 +1498,7 @@
       answers: loadJson(STORAGE_KEYS.giftAnswers, {}),
       selectedCity: localStorage.getItem(STORAGE_KEYS.giftCity) || null,
       tripDates: loadJson(STORAGE_KEYS.tripDates, getDefaultTripDates()),
+      profile: { ...DEFAULT_PROFILE, ...loadJson(STORAGE_KEYS.profile, {}) },
       winnieDataUrl: null,
       envelopeOpened: false,
       selfieCardDataUrl: null,
@@ -2218,11 +2440,6 @@
     function openPortal() {
       hideAllMainViews();
       portalScreen.classList.remove('hidden');
-      const auth = loadJson(STORAGE_KEYS.auth, null);
-      const welcome = document.getElementById('portal-welcome');
-      if (welcome && auth && auth.username) {
-        welcome.textContent = `Ciao ${auth.username}, bentornata`;
-      }
       renderPortalAll();
     }
 
@@ -2252,6 +2469,10 @@
         return;
       }
       saveJson(STORAGE_KEYS.auth, { username, password });
+      if (!state.profile.nickname || state.profile.nickname === 'Lila') {
+        state.profile.nickname = username;
+        saveJson(STORAGE_KEYS.profile, state.profile);
+      }
       localStorage.setItem(STORAGE_KEYS.onboardingDone, 'true');
       localStorage.setItem(STORAGE_KEYS.unlocked, 'true');
       openPortal();
@@ -2489,7 +2710,7 @@
     document.getElementById('done-gift-review-btn').addEventListener('click', () => giftReviewModal.classList.add('hidden'));
 
     /* ==========================================================================
-       12. NAVIGAZIONE PORTALE & SEZIONI (Valigia, Noi, Obiettivi, Musica, Foto)
+       12. NAVIGAZIONE PORTALE & SEZIONI (Valigia, Noi, Obiettivi, Musica, Foto, Profilo)
        ========================================================================== */
     const tabLabels = {
       home: 'Home',
@@ -2498,6 +2719,7 @@
       obiettivi: 'Obiettivi',
       musica: 'Musica',
       foto: 'Foto ricordo',
+      profilo: 'Profilo',
     };
 
     function switchPortalTab(tabName) {
@@ -2699,14 +2921,17 @@
     }
 
     function getYouTubeDirectHref(song) {
-      if (song.youtubeUrl && song.youtubeUrl.trim()) return song.youtubeUrl.trim();
+      const vid = extractYouTubeId(song.youtubeUrl);
+      if (vid) {
+        return `https://www.youtube.com/watch?v=${vid}`;
+      }
+      if (song.youtubeUrl && song.youtubeUrl.trim()) {
+        return song.youtubeUrl.trim();
+      }
       return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.title} ${song.artist}`)}`;
     }
 
     function renderSongs() {
-      const selectedCount = state.songs.filter((s) => s.selected).length;
-      document.getElementById('songs-pill').textContent = selectedCount === 1 ? '1 scelto' : `${selectedCount} scelti`;
-
       const groups = {};
       state.songs.forEach((song) => {
         if (!groups[song.mood]) groups[song.mood] = [];
@@ -2761,7 +2986,7 @@
                           </div>
                           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-0.5">
                             <p class="text-[11px] text-muted leading-snug">
-                              Se l'anteprima blocca la riproduzione (Errore 153), funziona su GitHub Pages oppure usa il link qui sotto:
+                              Se un video musicale blocca l'anteprima esterna ("Questo video non è disponibile"), apri direttamente il brano qui accanto:
                             </p>
                             <a href="${escapeHtml(getYouTubeDirectHref(song))}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-terracottaDark hover:underline whitespace-nowrap shrink-0">
                               Apri su YouTube ↗
@@ -3018,6 +3243,225 @@
       renderPhotos();
     });
 
+    // PROFILO SIMPATICO & CREDENZIALI
+    function getDefaultAvatarHtml(sizeClass = 'w-6 h-6') {
+      return `
+        <svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      `;
+    }
+
+    function splitLeadingEmoji(text, fallbackEmoji = '✨') {
+      const trimmed = String(text || '').trim();
+      if (!trimmed) return { emoji: fallbackEmoji, label: 'Mood del giorno' };
+      const match = trimmed.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*(.*)$/u);
+      if (match) {
+        return { emoji: match[1], label: match[2] || match[1] };
+      }
+      return { emoji: fallbackEmoji, label: trimmed };
+    }
+
+    function syncProfileInputsFromState() {
+      const p = state.profile || DEFAULT_PROFILE;
+      const savedAuth = loadJson(STORAGE_KEYS.auth, null);
+
+      document.getElementById('profile-nickname-input').value = p.nickname || '';
+      document.getElementById('profile-mood-input').value = p.mood || '';
+      document.getElementById('profile-comfort-input').value = p.comfortFood || '';
+      document.getElementById('profile-superpower-input').value = p.superpower || '';
+      document.getElementById('profile-patience-select').value = p.patience || DEFAULT_PROFILE.patience;
+
+      document.getElementById('profile-photo-btn-label').textContent = p.photoDataUrl ? 'Cambia foto profilo' : 'Carica o cambia foto';
+
+      if (savedAuth && savedAuth.username) {
+        document.getElementById('profile-username-input').value = savedAuth.username;
+      }
+      document.getElementById('profile-password-input').value = '';
+      document.getElementById('profile-confirm-input').value = '';
+
+      document.querySelectorAll('.mood-pill-btn').forEach((btn) => {
+        const active = btn.dataset.moodPill === (p.mood || '').trim();
+        btn.classList.toggle('bg-terracotta', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-terracotta', active);
+        btn.classList.toggle('bg-cream', !active);
+        btn.classList.toggle('text-espresso', !active);
+        btn.classList.toggle('border-blush', !active);
+      });
+    }
+
+    function renderProfile() {
+      const p = { ...DEFAULT_PROFILE, ...(state.profile || {}) };
+      const savedAuth = loadJson(STORAGE_KEYS.auth, null);
+      const username = (savedAuth && savedAuth.username) || 'lila';
+      const nickname = (p.nickname || '').trim() || username;
+      const mood = (p.mood || '').trim() || DEFAULT_PROFILE.mood;
+      const comfort = (p.comfortFood || '').trim() || DEFAULT_PROFILE.comfortFood;
+      const superpower = (p.superpower || '').trim() || DEFAULT_PROFILE.superpower;
+      const patience = (p.patience || '').trim() || DEFAULT_PROFILE.patience;
+
+      // Avatar nell'header del portale
+      const headerAvatar = document.getElementById('portal-header-avatar');
+      if (headerAvatar) {
+        if (p.photoDataUrl) {
+          headerAvatar.innerHTML = `<img src="${escapeHtml(p.photoDataUrl)}" alt="Foto profilo di ${escapeHtml(nickname)}" class="w-full h-full object-cover" />`;
+        } else {
+          headerAvatar.innerHTML = getDefaultAvatarHtml('w-5 h-5');
+        }
+      }
+
+      // Saluto e pill mood nella Home
+      const welcome = document.getElementById('portal-welcome');
+      if (welcome) welcome.textContent = `Ciao ${nickname}, bentornata`;
+
+      const homeSubline = document.getElementById('portal-home-subline');
+      if (homeSubline) {
+        homeSubline.textContent = superpower
+          ? `“${superpower}”`
+          : 'Tutto il nostro viaggio e i nostri pensieri in un solo posto.';
+      }
+
+      const parsedMood = splitLeadingEmoji(mood, '✨');
+      const homeMoodEmoji = document.getElementById('home-mood-emoji');
+      const homeMoodLabel = document.getElementById('home-mood-label');
+      if (homeMoodEmoji) homeMoodEmoji.textContent = parsedMood.emoji;
+      if (homeMoodLabel) homeMoodLabel.textContent = parsedMood.label;
+
+      // Card riepilogo nella tab Profilo
+      const avatarBox = document.getElementById('profile-avatar-box');
+      if (avatarBox) {
+        if (p.photoDataUrl) {
+          avatarBox.innerHTML = `<img src="${escapeHtml(p.photoDataUrl)}" alt="Foto profilo" class="w-full h-full object-cover" />`;
+        } else {
+          avatarBox.innerHTML = getDefaultAvatarHtml('w-9 h-9');
+        }
+      }
+
+      const badgeEl = document.getElementById('profile-mood-badge');
+      if (badgeEl) badgeEl.textContent = parsedMood.emoji;
+
+      document.getElementById('profile-display-nickname').textContent = nickname;
+      document.getElementById('profile-display-username').textContent = `@${username}`;
+      document.getElementById('profile-pill-mood').textContent = mood;
+      document.getElementById('profile-pill-patience').textContent = patience;
+      document.getElementById('profile-summary-comfort').textContent = comfort;
+      document.getElementById('profile-summary-superpower').textContent = superpower;
+
+      syncProfileInputsFromState();
+    }
+
+    document.getElementById('profile-mood-pills').addEventListener('click', (e) => {
+      const pillBtn = e.target.closest('[data-mood-pill]');
+      if (!pillBtn) return;
+      const chosenMood = pillBtn.dataset.moodPill;
+      document.getElementById('profile-mood-input').value = chosenMood;
+      state.profile.mood = chosenMood;
+      saveJson(STORAGE_KEYS.profile, state.profile);
+      renderProfile();
+    });
+
+    document.getElementById('profile-photo-input').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      const errEl = document.getElementById('profile-photo-error');
+      errEl.classList.add('hidden');
+      if (!file) return;
+      try {
+        const compressedAvatar = await compressPhotoFile(file, 420, 0.78);
+        state.profile.photoDataUrl = compressedAvatar;
+        const ok = saveJson(STORAGE_KEYS.profile, state.profile);
+        if (!ok) {
+          errEl.textContent = 'Spazio locale pieno: prova con una foto più leggera.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        renderProfile();
+      } catch (err) {
+        errEl.textContent = 'Impossibile caricare questa immagine. Riprova.';
+        errEl.classList.remove('hidden');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('profile-remove-photo-btn').addEventListener('click', () => {
+      document.getElementById('profile-photo-error').classList.add('hidden');
+      state.profile.photoDataUrl = '';
+      saveJson(STORAGE_KEYS.profile, state.profile);
+      renderProfile();
+    });
+
+    document.getElementById('profile-fun-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const savedAuth = loadJson(STORAGE_KEYS.auth, null);
+      const fallbackNick = (savedAuth && savedAuth.username) || 'Lila';
+
+      const nickname = document.getElementById('profile-nickname-input').value.trim() || fallbackNick;
+      const mood = document.getElementById('profile-mood-input').value.trim() || DEFAULT_PROFILE.mood;
+      const comfortFood = document.getElementById('profile-comfort-input').value.trim() || DEFAULT_PROFILE.comfortFood;
+      const superpower = document.getElementById('profile-superpower-input').value.trim() || DEFAULT_PROFILE.superpower;
+      const patience = document.getElementById('profile-patience-select').value || DEFAULT_PROFILE.patience;
+
+      state.profile = {
+        ...state.profile,
+        nickname,
+        mood,
+        comfortFood,
+        superpower,
+        patience,
+      };
+      saveJson(STORAGE_KEYS.profile, state.profile);
+      renderProfile();
+
+      const fb = document.getElementById('profile-fun-feedback');
+      fb.textContent = 'Profilo salvato! Tutti i dettagli simpatici sono aggiornati.';
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 3000);
+    });
+
+    document.getElementById('profile-auth-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('profile-auth-feedback');
+      const newUser = document.getElementById('profile-username-input').value.trim();
+      const newPass = document.getElementById('profile-password-input').value;
+      const newConfirm = document.getElementById('profile-confirm-input').value;
+      const currentAuth = loadJson(STORAGE_KEYS.auth, { username: 'lila', password: '' });
+
+      if (!newUser) {
+        fb.textContent = 'Inserisci un username valido.';
+        fb.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl border text-bloodOrange bg-blushSoft border-blush';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      let finalPassword = currentAuth.password;
+      if (newPass || newConfirm) {
+        if (newPass.length < 4) {
+          fb.textContent = 'La nuova password deve avere almeno 4 caratteri.';
+          fb.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl border text-bloodOrange bg-blushSoft border-blush';
+          fb.classList.remove('hidden');
+          return;
+        }
+        if (newPass !== newConfirm) {
+          fb.textContent = 'Le due password non coincidono.';
+          fb.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl border text-bloodOrange bg-blushSoft border-blush';
+          fb.classList.remove('hidden');
+          return;
+        }
+        finalPassword = newPass;
+      }
+
+      saveJson(STORAGE_KEYS.auth, { username: newUser, password: finalPassword });
+      renderProfile();
+
+      fb.textContent = newPass
+        ? 'Username e password aggiornati con successo!'
+        : 'Username aggiornato con successo!';
+      fb.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl border text-pine bg-pineSoft border-pine/25';
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 3000);
+    });
+
     function renderPortalAll() {
       updateDestinationUI();
       renderValigia();
@@ -3025,6 +3469,7 @@
       renderGoals();
       renderSongs();
       loadCustomPhotosFromDb();
+      renderProfile();
     }
 
     /* ==========================================================================
