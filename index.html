@@ -379,9 +379,15 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <div id="portal-lang-toggle" class="inline-flex items-center p-0.5 rounded-xl bg-cream border border-blush shadow-soft" role="group" aria-label="Lingua / Idioma">
-            <button type="button" data-lang-btn="it" class="px-2 py-1.5 rounded-lg text-[11px] font-bold transition bg-terracotta text-white">IT</button>
-            <button type="button" data-lang-btn="es" class="px-2 py-1.5 rounded-lg text-[11px] font-bold transition text-muted hover:text-espresso">ES</button>
+          <div id="portal-lang-toggle" class="inline-flex items-center p-1 rounded-full bg-cream border border-blush shadow-soft gap-0.5" role="group" aria-label="Lingua / Idioma">
+            <button type="button" data-lang-btn="it" aria-label="Italiano" title="Italiano" class="tactile-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-terracotta text-white shadow-sm">
+              <span class="text-sm leading-none" aria-hidden="true">🇮🇹</span>
+              <span>IT</span>
+            </button>
+            <button type="button" data-lang-btn="es" aria-label="Español" title="Español" class="tactile-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition text-muted hover:text-espresso">
+              <span class="text-sm leading-none" aria-hidden="true">🇪🇸</span>
+              <span>ES</span>
+            </button>
           </div>
 
           <button
@@ -408,8 +414,8 @@
         <section id="tab-home" class="tab-panel space-y-4 screen-enter">
           <div class="px-1 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <h2 id="portal-welcome" class="font-serif text-2xl font-bold text-espresso leading-tight">Bentornata in MyLila</h2>
-              <p id="portal-home-subline" class="text-sm text-muted mt-0.5 truncate">Tutto il nostro viaggio e i nostri pensieri in un solo posto.</p>
+              <h2 id="portal-welcome" class="font-serif text-2xl font-bold text-espresso leading-tight" data-i18n="home_welcome_default">Bentornata in MyLila</h2>
+              <p id="portal-home-subline" class="text-sm text-muted mt-0.5 truncate" data-i18n="home_subline_default">Tutto il nostro viaggio e i nostri pensieri in un solo posto.</p>
             </div>
             <button
               id="home-profile-badge-btn"
@@ -486,17 +492,17 @@
             <form id="trip-dates-form" class="hidden mt-3 p-3.5 rounded-2xl bg-cream border border-blush space-y-3 overflow-hidden box-border">
               <div class="flex flex-col gap-3 w-full min-w-0">
                 <div class="w-full min-w-0">
-                  <label for="trip-start-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Partenza</label>
+                  <label for="trip-start-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="trip_start">Partenza</label>
                   <input id="trip-start-input" type="date" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;" class="block w-full max-w-full min-w-0 box-border px-3 py-2.5 rounded-xl bg-ivory border border-blush text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
                 </div>
                 <div class="w-full min-w-0">
-                  <label for="trip-end-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Ritorno</label>
+                  <label for="trip-end-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="trip_end">Ritorno</label>
                   <input id="trip-end-input" type="date" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;" class="block w-full max-w-full min-w-0 box-border px-3 py-2.5 rounded-xl bg-ivory border border-blush text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
                 </div>
               </div>
               <div class="flex gap-2">
-                <button id="cancel-dates-btn" type="button" class="flex-1 py-2 rounded-xl bg-ivory border border-blush text-xs font-bold text-muted">Annulla</button>
-                <button type="submit" class="flex-1 py-2 rounded-xl bg-terracotta text-white text-xs font-bold">Salva date</button>
+                <button id="cancel-dates-btn" type="button" class="flex-1 py-2 rounded-xl bg-ivory border border-blush text-xs font-bold text-muted" data-i18n="cancel">Annulla</button>
+                <button type="submit" class="flex-1 py-2 rounded-xl bg-terracotta text-white text-xs font-bold" data-i18n="save_dates">Salva date</button>
               </div>
             </form>
           </div>
@@ -509,7 +515,7 @@
             <div>
               <h3 class="font-serif text-lg font-bold text-espresso" data-i18n="no_dest_title">Non hai ancora scelto la meta</h3>
               <p class="text-xs text-muted mt-1 leading-relaxed">
-                Prenditi tutto il tempo che vuoi: appena scegli una destinazione, qui comparirà il countdown.
+                <span data-i18n="no_dest_desc">Prenditi tutto il tempo che vuoi: appena scegli una destinazione, qui comparirà il countdown.</span>
               </p>
             </div>
             <button
@@ -517,7 +523,7 @@
               type="button"
               class="tactile-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shadow-glow"
             >
-              Scegli la meta ora
+              <span data-i18n="choose_dest_now">Scegli la meta ora</span>
             </button>
           </div>
 
@@ -629,12 +635,12 @@
               <button type="submit" class="tactile-btn px-4 py-2.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shrink-0">+</button>
             </div>
             <div class="flex items-center gap-2">
-              <label for="valigia-category" class="text-xs font-bold text-muted">Categoria:</label>
+              <label for="valigia-category" class="text-xs font-bold text-muted" data-i18n="category_label">Categoria:</label>
               <select id="valigia-category" class="flex-1 px-3 py-2 rounded-xl bg-cream border border-blush text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35">
-                <option value="Vestiti">Vestiti</option>
-                <option value="Beauty">Beauty</option>
-                <option value="Documenti">Documenti</option>
-                <option value="Extra">Extra</option>
+                <option value="Vestiti" data-i18n="cat_vestiti">Vestiti</option>
+                <option value="Beauty" data-i18n="cat_beauty">Beauty</option>
+                <option value="Documenti" data-i18n="cat_documenti">Documenti</option>
+                <option value="Extra" data-i18n="cat_extra">Extra</option>
               </select>
             </div>
           </form>
@@ -651,7 +657,7 @@
                 <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta" data-i18n="itin_kicker">Programma del viaggio</p>
                 <h3 class="font-serif text-xl font-bold text-espresso mt-0.5" data-i18n="itin_card_title">Itinerario giorno per giorno</h3>
                 <p class="text-xs text-muted mt-1 leading-relaxed">
-                  Al posto del solito file Word: aggiungi tappe, orari, indirizzi e note comodi da consultare in giro.
+                  <span data-i18n="itin_desc">Al posto del solito file Word: aggiungi tappe, orari, indirizzi e note comodi da consultare in giro.</span>
                 </p>
               </div>
               <span id="itin-count-pill" class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-goldSoft border border-gold/40 text-espresso text-xs font-bold">
@@ -711,58 +717,58 @@
           <form id="itin-day-edit-form" class="hidden bg-cream rounded-2xl p-3.5 border border-blush space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label for="itin-day-title-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Titolo giorno</label>
+                <label for="itin-day-title-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="itin_day_title_lbl">Titolo giorno</label>
                 <input id="itin-day-title-input" type="text" placeholder="Es. Giorno 1 • Centro storico" class="w-full px-3 py-2 rounded-xl bg-ivory border border-blush text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               </div>
               <div>
-                <label for="itin-day-date-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Data (opzionale)</label>
+                <label for="itin-day-date-input" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="itin_day_date_lbl">Data (opzionale)</label>
                 <input id="itin-day-date-input" type="text" placeholder="Es. Gio 19 Marzo" class="w-full px-3 py-2 rounded-xl bg-ivory border border-blush text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               </div>
             </div>
             <div class="flex gap-2">
-              <button id="itin-day-edit-cancel" type="button" class="flex-1 py-2 rounded-xl bg-ivory border border-blush text-xs font-bold text-muted">Annulla</button>
-              <button type="submit" class="flex-1 py-2 rounded-xl bg-terracotta text-white text-xs font-bold">Salva giorno</button>
+              <button id="itin-day-edit-cancel" type="button" class="flex-1 py-2 rounded-xl bg-ivory border border-blush text-xs font-bold text-muted" data-i18n="cancel">Annulla</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-terracotta text-white text-xs font-bold" data-i18n="itin_save_day">Salva giorno</button>
             </div>
           </form>
 
           <!-- Form per aggiungere una nuova tappa -->
           <form id="itin-item-form" class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft space-y-3 overflow-hidden box-border">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wide text-muted">Nuova tappa</span>
+              <span class="text-xs font-bold uppercase tracking-wide text-muted" data-i18n="itin_new_stop">Nuova tappa</span>
               <span id="itin-form-day-badge" class="text-[11px] font-bold text-terracottaDark bg-blushSoft px-2.5 py-0.5 rounded-full">Giorno 1</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div class="w-full min-w-0">
-                <label for="itin-item-time" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Orario</label>
+                <label for="itin-item-time" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="itin_time_lbl">Orario</label>
                 <input id="itin-item-time" type="time" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;" class="block w-full max-w-full min-w-0 box-border px-3 py-2.5 rounded-2xl bg-cream border border-blush text-sm font-semibold text-espresso text-center focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               </div>
               <div class="sm:col-span-2">
-                <label for="itin-item-title" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Cosa facciamo *</label>
+                <label for="itin-item-title" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="itin_what_lbl">Cosa facciamo *</label>
                 <input id="itin-item-title" type="text" required placeholder="Es. Colazione in boulangerie, Museo..." class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label for="itin-item-place" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Luogo / indirizzo (opz.)</label>
+                <label for="itin-item-place" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="itin_place_lbl">Luogo / indirizzo (opz.)</label>
                 <input id="itin-item-place" type="text" placeholder="Es. Quartiere Montmartre" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               </div>
               <div>
-                <label for="itin-item-category" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Tipo</label>
+                <label for="itin-item-category" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="itin_type_lbl">Tipo</label>
                 <select id="itin-item-category" class="w-full px-3 py-2.5 rounded-2xl bg-cream border border-blush text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35">
-                  <option value="Visita">🏛️ Visita</option>
-                  <option value="Cibo">🍽️ Cibo / Caffè</option>
-                  <option value="Spostamento">🚇 Spostamento / Volo</option>
-                  <option value="Relax">🌿 Relax</option>
-                  <option value="Extra">✨ Extra</option>
+                  <option value="Visita" data-i18n="itin_cat_visita">🏛️ Visita</option>
+                  <option value="Cibo" data-i18n="itin_cat_cibo">🍽️ Cibo / Caffè</option>
+                  <option value="Spostamento" data-i18n="itin_cat_spostamento">🚇 Spostamento / Volo</option>
+                  <option value="Relax" data-i18n="itin_cat_relax">🌿 Relax</option>
+                  <option value="Extra" data-i18n="itin_cat_extra">✨ Extra</option>
                 </select>
               </div>
             </div>
             <div>
-              <label for="itin-item-note" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Note / prenotazione (opz.)</label>
+              <label for="itin-item-note" class="block text-[10px] font-bold uppercase tracking-wide text-muted mb-1" data-i18n="itin_note_lbl">Note / prenotazione (opz.)</label>
               <textarea id="itin-item-note" rows="2" placeholder="Es. Biglietti già presi, tavolo alle 20:30, metro linea 2..." class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35 resize-none"></textarea>
             </div>
             <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shadow-glow">
-              + Aggiungi tappa all'itinerario
+              <span data-i18n="itin_add_stop_btn">+ Aggiungi tappa all'itinerario</span>
             </button>
           </form>
 
@@ -775,12 +781,12 @@
           <div class="bg-ivory rounded-3xl p-5 border border-blush/80 shadow-soft bg-gradient-to-br from-ivory to-blushSoft/45">
             <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta mb-1" data-i18n="noi_kicker">Spazio personale</p>
             <p class="font-serif text-lg font-semibold text-espresso leading-snug">
-              Un pensiero di oggi, un ricordo o qualcosa che vuoi dirmi...
+              <span data-i18n="noi_prompt">Un pensiero di oggi, un ricordo o qualcosa che vuoi dirmi...</span>
             </p>
             <form id="noi-form" class="mt-3.5 space-y-3">
               <textarea id="noi-textarea" rows="3" placeholder="Scrivi qui il tuo pensiero..." data-i18n-placeholder="noi_placeholder" class="w-full px-4 py-3 rounded-2xl bg-ivory border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35 resize-none"></textarea>
               <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shadow-glow">
-                Salva nota
+                <span data-i18n="noi_save">Salva nota</span>
               </button>
             </form>
           </div>
@@ -810,13 +816,13 @@
           <form id="songs-form" class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft space-y-3">
             <h3 class="text-xs font-bold uppercase tracking-wider text-muted" data-i18n="music_add_title">Aggiungi un altro brano</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="song-title" type="text" required placeholder="Titolo canzone *" class="px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
-              <input id="song-artist" type="text" required placeholder="Artista *" class="px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              <input id="song-title" type="text" required placeholder="Titolo canzone *" data-i18n-placeholder="song_title_ph" class="px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              <input id="song-artist" type="text" required placeholder="Artista *" data-i18n-placeholder="song_artist_ph" class="px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
             </div>
-            <input id="song-youtube" type="url" placeholder="Link YouTube (es. https://youtu.be/...)" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
-            <input id="song-note" type="text" placeholder="Nota opzionale (es. un ricordo legato a questa canzone)" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+            <input id="song-youtube" type="url" placeholder="Link YouTube (es. https://youtu.be/...)" data-i18n-placeholder="song_yt_ph" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+            <input id="song-note" type="text" placeholder="Nota opzionale (es. un ricordo legato a questa canzone)" data-i18n-placeholder="song_note_ph" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
             <button type="submit" class="tactile-btn w-full py-2.5 rounded-2xl bg-goldSoft hover:bg-gold/30 border border-gold/50 text-espresso text-sm font-bold">
-              + Aggiungi alla colonna sonora
+              <span data-i18n="music_add_btn">+ Aggiungi alla colonna sonora</span>
             </button>
           </form>
         </section>
@@ -838,7 +844,7 @@
               <input id="foto-file-input" type="file" accept="image/*" class="hidden" />
               <label for="foto-file-input" class="tactile-btn cursor-pointer w-full py-3 px-4 rounded-2xl bg-cream hover:bg-blushSoft/70 border border-dashed border-terracotta/50 text-espresso text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
                 <span>📸</span>
-                <span id="foto-file-label">Scatta o carica una foto ricordo</span>
+                <span id="foto-file-label" data-i18n="foto_upload_lbl">Scatta o carica una foto ricordo</span>
               </label>
 
               <div id="foto-preview-wrap" class="hidden max-w-[180px] mx-auto">
@@ -849,11 +855,11 @@
                 </div>
               </div>
 
-              <input id="foto-caption-input" type="text" placeholder="Scrivi una descrizione per la Polaroid..." class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              <input id="foto-caption-input" type="text" placeholder="Scrivi una descrizione per la Polaroid..." data-i18n-placeholder="foto_caption_ph" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               <p id="foto-error" class="hidden text-xs font-semibold text-bloodOrange text-center bg-blushSoft py-2 px-3 rounded-xl border border-blush"></p>
 
               <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shadow-glow">
-                + Aggiungi foto ricordo
+                <span data-i18n="foto_add_btn">+ Aggiungi foto ricordo</span>
               </button>
             </form>
           </div>
@@ -891,11 +897,11 @@
 
             <div class="mt-4 pt-3.5 border-t border-blush/70 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               <div class="p-3 rounded-2xl bg-ivory/90 border border-blush/70">
-                <span class="block text-[10px] font-bold uppercase tracking-wide text-terracotta mb-0.5">🍫 Cibo anti-stress</span>
+                <span class="block text-[10px] font-bold uppercase tracking-wide text-terracotta mb-0.5" data-i18n="profile_comfort_card">🍫 Cibo anti-stress</span>
                 <span id="profile-summary-comfort" class="font-semibold text-espresso">Cioccolato fondente & pizza ortolana</span>
               </div>
               <div class="p-3 rounded-2xl bg-ivory/90 border border-blush/70">
-                <span class="block text-[10px] font-bold uppercase tracking-wide text-terracotta mb-0.5">⚡ Superpotere / Frase</span>
+                <span class="block text-[10px] font-bold uppercase tracking-wide text-terracotta mb-0.5" data-i18n="profile_superpower_card">⚡ Superpotere / Frase</span>
                 <span id="profile-summary-superpower" class="font-semibold text-espresso">Trovare sempre il dettaglio che sfugge a Nico</span>
               </div>
             </div>
@@ -904,25 +910,25 @@
           <!-- Form 1: Foto Profilo + Campi Simpatici -->
           <form id="profile-fun-form" class="bg-ivory rounded-3xl p-5 border border-blush/80 shadow-soft space-y-4">
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Edizione speciale</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta" data-i18n="profile_special_edition">Edizione speciale</p>
               <h3 class="font-serif text-lg font-bold text-espresso" data-i18n="profile_fun_title">Dettagli simpatici di Lila</h3>
             </div>
 
             <!-- Upload / Rimozione Foto Profilo -->
             <div class="p-3.5 rounded-2xl bg-cream border border-blush/80 space-y-2.5">
-              <span class="block text-[11px] font-bold uppercase tracking-wide text-muted">Foto profilo</span>
+              <span class="block text-[11px] font-bold uppercase tracking-wide text-muted" data-i18n="profile_photo_lbl">Foto profilo</span>
               <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
               <div class="flex flex-wrap items-center gap-2">
                 <label for="profile-photo-input" class="tactile-btn cursor-pointer flex-1 min-w-[160px] py-2.5 px-3.5 rounded-xl bg-ivory hover:bg-blushSoft border border-blush text-xs font-bold text-espresso flex items-center justify-center gap-1.5">
                   <span>📷</span>
-                  <span id="profile-photo-btn-label">Carica o cambia foto</span>
+                  <span id="profile-photo-btn-label" data-i18n="profile_photo_btn">Carica o cambia foto</span>
                 </label>
                 <button
                   id="profile-remove-photo-btn"
                   type="button"
                   class="tactile-btn py-2.5 px-3.5 rounded-xl bg-blushSoft hover:bg-blush/60 border border-blush text-xs font-bold text-bloodOrange"
                 >
-                  Rimuovi foto
+                  <span data-i18n="profile_remove_photo">Rimuovi foto</span>
                 </button>
               </div>
               <p id="profile-photo-error" class="hidden text-[11px] font-semibold text-bloodOrange"></p>
@@ -931,7 +937,7 @@
             <!-- Soprannome del momento -->
             <div>
               <label for="profile-nickname-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">
-                Soprannome del momento
+                <span data-i18n="profile_nickname_lbl">Soprannome del momento</span>
               </label>
               <input
                 id="profile-nickname-input"
@@ -944,19 +950,19 @@
             <!-- Mood del giorno (pillole rapide + testo libero) -->
             <div class="space-y-2">
               <label for="profile-mood-input" class="block text-xs font-bold uppercase tracking-wide text-muted ml-1">
-                Mood del giorno
+                <span data-i18n="profile_mood_lbl">Mood del giorno</span>
               </label>
               <div id="profile-mood-pills" class="flex flex-wrap gap-1.5">
-                <button type="button" data-mood-pill="✨ In vena di sorprese" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">✨ In vena di sorprese</button>
-                <button type="button" data-mood-pill="🥐 Modalità baguette" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">🥐 Modalità baguette</button>
-                <button type="button" data-mood-pill="😴 Sonno cosmico" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">😴 Sonno cosmico</button>
-                <button type="button" data-mood-pill="✈️ Valigia mentale pronta" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">✈️ Valigia mentale pronta</button>
-                <button type="button" data-mood-pill="🍕 Fame seria" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">🍕 Fame seria</button>
+                <button type="button" data-mood-pill="✨ In vena di sorprese" data-i18n="mood_pill_1" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">✨ In vena di sorprese</button>
+                <button type="button" data-mood-pill="🥐 Modalità baguette" data-i18n="mood_pill_2" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">🥐 Modalità baguette</button>
+                <button type="button" data-mood-pill="😴 Sonno cosmico" data-i18n="mood_pill_3" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">😴 Sonno cosmico</button>
+                <button type="button" data-mood-pill="✈️ Valigia mentale pronta" data-i18n="mood_pill_4" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">✈️ Valigia mentale pronta</button>
+                <button type="button" data-mood-pill="🍕 Fame seria" data-i18n="mood_pill_5" class="mood-pill-btn px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-blush text-espresso hover:bg-blushSoft transition">🍕 Fame seria</button>
               </div>
               <input
                 id="profile-mood-input"
                 type="text"
-                placeholder="Oppure scrivi un mood personalizzato..."
+                placeholder="Oppure scrivi un mood personalizzato..." data-i18n-placeholder="profile_mood_ph"
                 class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
               />
             </div>
@@ -964,12 +970,12 @@
             <!-- Cibo anti-stress / consolazione -->
             <div>
               <label for="profile-comfort-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">
-                Cibo anti-stress / consolazione
+                <span data-i18n="profile_comfort_lbl">Cibo anti-stress / consolazione</span>
               </label>
               <input
                 id="profile-comfort-input"
                 type="text"
-                placeholder="Es. Sushi, patatine, cioccolato fondente..."
+                placeholder="Es. Sushi, patatine, cioccolato fondente..." data-i18n-placeholder="profile_comfort_ph"
                 class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
               />
             </div>
@@ -977,12 +983,12 @@
             <!-- Frase o superpotere tipico di Lila -->
             <div>
               <label for="profile-superpower-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">
-                Frase o superpotere tipico di Lila
+                <span data-i18n="profile_superpower_lbl">Frase o superpotere tipico di Lila</span>
               </label>
               <input
                 id="profile-superpower-input"
                 type="text"
-                placeholder="Es. Ricorda ogni dettaglio o dice sempre la verità..."
+                placeholder="Es. Ricorda ogni dettaglio o dice sempre la verità..." data-i18n-placeholder="profile_superpower_ph"
                 class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
               />
             </div>
@@ -990,62 +996,62 @@
             <!-- Livello di pazienza verso Nico -->
             <div>
               <label for="profile-patience-select" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">
-                Livello di pazienza verso Nico
+                <span data-i18n="profile_patience_lbl">Livello di pazienza verso Nico</span>
               </label>
               <select
                 id="profile-patience-select"
                 class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/35"
               >
-                <option value="😇 Pazienza infinita (o quasi)">😇 Pazienza infinita (o quasi)</option>
-                <option value="☕ Regge solo dopo caffè / tisana">☕ Regge solo dopo caffè / tisana</option>
-                <option value="⚖️ In bilico tra amore e occhiataccia">⚖️ In bilico tra amore e occhiataccia</option>
-                <option value="🔥 Livello d'allerta: oggi zero scuse">🔥 Livello d'allerta: oggi zero scuse</option>
+                <option value="😇 Pazienza infinita (o quasi)" data-i18n="patience_opt_1">😇 Pazienza infinita (o quasi)</option>
+                <option value="☕ Regge solo dopo caffè / tisana" data-i18n="patience_opt_2">☕ Regge solo dopo caffè / tisana</option>
+                <option value="⚖️ In bilico tra amore e occhiataccia" data-i18n="patience_opt_3">⚖️ In bilico tra amore e occhiataccia</option>
+                <option value="🔥 Livello d'allerta: oggi zero scuse" data-i18n="patience_opt_4">🔥 Livello d'allerta: oggi zero scuse</option>
               </select>
             </div>
 
             <p id="profile-fun-feedback" class="hidden text-xs font-bold text-pine text-center bg-pineSoft py-2.5 px-3 rounded-xl border border-pine/25"></p>
 
             <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shadow-glow">
-              Salva dettagli del profilo
+              <span data-i18n="profile_save_fun">Salva dettagli del profilo</span>
             </button>
           </form>
 
           <!-- Form 2: Gestione Username e Password -->
           <form id="profile-auth-form" class="bg-ivory rounded-3xl p-5 border border-blush/80 shadow-soft space-y-3.5" novalidate>
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Sicurezza & accesso</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta" data-i18n="profile_security_kicker">Sicurezza & accesso</p>
               <h3 class="font-serif text-lg font-bold text-espresso" data-i18n="profile_auth_title">Username e password</h3>
             </div>
 
             <div>
-              <label for="profile-username-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">Username</label>
+              <label for="profile-username-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1" data-i18n="profile_username_lbl">Username</label>
               <input
                 id="profile-username-input"
                 type="text"
                 autocomplete="username"
-                placeholder="Il tuo username"
+                placeholder="Il tuo username" data-i18n-placeholder="profile_username_ph"
                 class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
               />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label for="profile-password-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">Nuova password</label>
+                <label for="profile-password-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1" data-i18n="profile_new_pwd_lbl">Nuova password</label>
                 <input
                   id="profile-password-input"
                   type="password"
                   autocomplete="new-password"
-                  placeholder="Min. 4 caratteri"
+                  placeholder="Min. 4 caratteri" data-i18n-placeholder="profile_pwd_ph"
                   class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
                 />
               </div>
               <div>
-                <label for="profile-confirm-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1">Conferma password</label>
+                <label for="profile-confirm-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5 ml-1" data-i18n="profile_confirm_pwd_lbl">Conferma password</label>
                 <input
                   id="profile-confirm-input"
                   type="password"
                   autocomplete="new-password"
-                  placeholder="Ripeti password"
+                  placeholder="Ripeti password" data-i18n-placeholder="profile_confirm_ph"
                   class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35"
                 />
               </div>
@@ -1054,7 +1060,7 @@
             <p id="profile-auth-feedback" class="hidden text-xs font-bold text-center py-2.5 px-3 rounded-xl border"></p>
 
             <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-pine hover:opacity-95 text-white text-sm font-bold shadow-soft">
-              Aggiorna credenziali
+              <span data-i18n="profile_update_auth">Aggiorna credenziali</span>
             </button>
           </form>
         </section>
@@ -1084,7 +1090,7 @@
           </button>
           <button type="button" data-tab="obiettivi" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Mete</span>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap" data-i18n="nav_obiettivi">Obiettivi</span>
           </button>
           <button type="button" data-tab="musica" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
@@ -4306,9 +4312,14 @@
         }
       }
 
-      // Saluto e pill mood nella Home
+      // Saluto e pill mood nella Home (tradotto in IT / ES)
+      const activeLang = (localStorage.getItem('mylila_lang') === 'es') ? 'es' : 'it';
       const welcome = document.getElementById('portal-welcome');
-      if (welcome) welcome.textContent = `Ciao ${nickname}, bentornata`;
+      if (welcome) {
+        welcome.textContent = activeLang === 'es'
+          ? `¡Hola ${nickname}, bienvenida de nuevo!`
+          : `Ciao ${nickname}, bentornata`;
+      }
 
       const homeSubline = document.getElementById('portal-home-subline');
       if (homeSubline) {
@@ -4317,7 +4328,7 @@
           : 'Tutto il nostro viaggio e i nostri pensieri in un solo posto.';
       }
 
-      const parsedMood = splitLeadingEmoji(mood, '✨');
+      const parsedMood = splitLeadingEmoji(displayMood, '✨');
       const homeMoodEmoji = document.getElementById('home-mood-emoji');
       const homeMoodLabel = document.getElementById('home-mood-label');
       if (homeMoodEmoji) homeMoodEmoji.textContent = parsedMood.emoji;
@@ -4338,8 +4349,23 @@
 
       document.getElementById('profile-display-nickname').textContent = nickname;
       document.getElementById('profile-display-username').textContent = `@${username}`;
-      document.getElementById('profile-pill-mood').textContent = mood;
-      document.getElementById('profile-pill-patience').textContent = patience;
+      const patienceTranslations = {
+        '😇 Pazienza infinita (o quasi)': '😇 Paciencia infinita (o casi)',
+        '☕ Regge solo dopo caffè / tisana': '☕ Solo funciona después de café / infusión',
+        '⚖️ In bilico tra amore e occhiataccia': '⚖️ Entre amor y mirada asesina',
+        "🔥 Livello d'allerta: oggi zero scuse": '🔥 Nivel de alerta: hoy cero excusas',
+      };
+      const moodTranslations = {
+        '✨ In vena di sorprese': '✨ Con ganas de sorpresas',
+        '🥐 Modalità baguette': '🥐 Modo baguette',
+        '😴 Sonno cosmico': '😴 Sueño cósmico',
+        '✈️ Valigia mentale pronta': '✈️ Maleta mental lista',
+        '🍕 Fame seria': '🍕 Hambre seria',
+      };
+      const displayMood = activeLang === 'es' ? (moodTranslations[mood] || mood) : mood;
+      const displayPatience = activeLang === 'es' ? (patienceTranslations[patience] || patience) : patience;
+      document.getElementById('profile-pill-mood').textContent = displayMood;
+      document.getElementById('profile-pill-patience').textContent = displayPatience;
       document.getElementById('profile-summary-comfort').textContent = comfort;
       document.getElementById('profile-summary-superpower').textContent = superpower;
 
@@ -4512,6 +4538,8 @@
           nav_foto: 'Foto',
           nav_foto_full: 'Foto ricordo',
           nav_profilo: 'Profilo',
+          home_welcome_default: 'Bentornata in MyLila',
+          home_subline_default: 'Tutto il nostro viaggio e i nostri pensieri in un solo posto.',
           cd_title: 'Countdown al viaggio',
           cd_days: 'Giorni',
           cd_hours: 'Ore',
@@ -4521,17 +4549,45 @@
           cd_change_dest: 'Cambia meta',
           cd_remove_dest: 'Rimuovi meta',
           cd_arrived: 'È finalmente arrivato il giorno di partire! ✨',
+          trip_start: 'Partenza',
+          trip_end: 'Ritorno',
+          cancel: 'Annulla',
+          save_dates: 'Salva date',
           no_dest_title: 'Non hai ancora scelto la meta',
+          no_dest_desc: 'Prenditi tutto il tempo che vuoi: appena scegli una destinazione, qui comparirà il countdown.',
+          choose_dest_now: 'Scegli la meta ora',
           review_gift_title: 'Rivedi il tuo regalo',
           review_gift_sub: 'Rileggi le domande e le tue risposte',
           itin_card_title: 'Itinerario giorno per giorno',
           itin_kicker: 'Programma del viaggio',
+          itin_desc: 'Al posto del solito file Word: aggiungi tappe, orari, indirizzi e note comodi da consultare in giro.',
           itin_add_day: 'Aggiungi giorno',
           itin_export_word: 'Esporta Word',
+          itin_day_title_lbl: 'Titolo giorno',
+          itin_day_date_lbl: 'Data (opzionale)',
+          itin_save_day: 'Salva giorno',
+          itin_new_stop: 'Nuova tappa',
+          itin_time_lbl: 'Orario',
+          itin_what_lbl: 'Cosa facciamo *',
+          itin_place_lbl: 'Luogo / indirizzo (opz.)',
+          itin_type_lbl: 'Tipo',
+          itin_cat_visita: '🏛️ Visita',
+          itin_cat_cibo: '🍽️ Cibo / Caffè',
+          itin_cat_spostamento: '🚇 Spostamento / Volo',
+          itin_cat_relax: '🌿 Relax',
+          itin_cat_extra: '✨ Extra',
+          itin_note_lbl: 'Note / prenotazione (opz.)',
+          itin_add_stop_btn: "+ Aggiungi tappa all'itinerario",
           write_note_cta: 'Scrivi una nota in Noi & Diario',
           valigia_progress: 'Avanzamento valigia',
           valigia_placeholder: 'Aggiungi qualcosa da portare...',
+          category_label: 'Categoria:',
+          cat_vestiti: 'Vestiti',
+          cat_beauty: 'Beauty',
+          cat_documenti: 'Documenti',
+          cat_extra: 'Extra',
           noi_kicker: 'Spazio personale',
+          noi_prompt: 'Un pensiero di oggi, un ricordo o qualcosa che vuoi dirmi...',
           noi_placeholder: 'Scrivi qui il tuo pensiero...',
           noi_save: 'Salva nota',
           noi_history: 'Cronologia note',
@@ -4539,10 +4595,50 @@
           goals_add: 'Aggiungi',
           music_sub: 'Ascolta direttamente qui la nostra colonna sonora',
           music_add_title: 'Aggiungi un altro brano',
+          song_title_ph: 'Titolo canzone *',
+          song_artist_ph: 'Artista *',
+          song_yt_ph: 'Link YouTube (es. https://youtu.be/...)',
+          song_note_ph: 'Nota opzionale (es. un ricordo legato a questa canzone)',
+          music_add_btn: '+ Aggiungi alla colonna sonora',
           foto_kicker: 'Album Polaroid',
+          foto_upload_lbl: 'Scatta o carica una foto ricordo',
+          foto_caption_ph: 'Scrivi una descrizione per la Polaroid...',
+          foto_add_btn: '+ Aggiungi foto ricordo',
           profile_kicker: 'Profilo personale',
+          profile_comfort_card: '🍫 Cibo anti-stress',
+          profile_superpower_card: '⚡ Superpotere / Frase',
+          profile_special_edition: 'Edizione speciale',
           profile_fun_title: 'Dettagli simpatici di Lila',
+          profile_photo_lbl: 'Foto profilo',
+          profile_photo_btn: 'Carica o cambia foto',
+          profile_remove_photo: 'Rimuovi foto',
+          profile_nickname_lbl: 'Soprannome del momento',
+          profile_mood_lbl: 'Mood del giorno',
+          mood_pill_1: '✨ In vena di sorprese',
+          mood_pill_2: '🥐 Modalità baguette',
+          mood_pill_3: '😴 Sonno cosmico',
+          mood_pill_4: '✈️ Valigia mentale pronta',
+          mood_pill_5: '🍕 Fame seria',
+          profile_mood_ph: 'Oppure scrivi un mood personalizzato...',
+          profile_comfort_lbl: 'Cibo anti-stress / consolazione',
+          profile_comfort_ph: 'Es. Sushi, patatine, cioccolato fondente...',
+          profile_superpower_lbl: 'Frase o superpotere tipico di Lila',
+          profile_superpower_ph: 'Es. Ricorda ogni dettaglio o dice sempre la verità...',
+          profile_patience_lbl: 'Livello di pazienza verso Nico',
+          patience_opt_1: '😇 Pazienza infinita (o quasi)',
+          patience_opt_2: '☕ Regge solo dopo caffè / tisana',
+          patience_opt_3: '⚖️ In bilico tra amore e occhiataccia',
+          patience_opt_4: "🔥 Livello d'allerta: oggi zero scuse",
+          profile_save_fun: 'Salva dettagli del profilo',
+          profile_security_kicker: 'Sicurezza & accesso',
           profile_auth_title: 'Username e password',
+          profile_username_lbl: 'Username',
+          profile_username_ph: 'Il tuo username',
+          profile_new_pwd_lbl: 'Nuova password',
+          profile_pwd_ph: 'Min. 4 caratteri',
+          profile_confirm_pwd_lbl: 'Conferma password',
+          profile_confirm_ph: 'Ripeti password',
+          profile_update_auth: 'Aggiorna credenziali',
         },
         es: {
           logout: 'Salir',
@@ -4555,6 +4651,8 @@
           nav_foto: 'Fotos',
           nav_foto_full: 'Fotos recuerdo',
           nav_profilo: 'Perfil',
+          home_welcome_default: '¡Bienvenida a MyLila!',
+          home_subline_default: 'Todo nuestro viaje y nuestros pensamientos en un solo lugar.',
           cd_title: 'Cuenta atrás al viaje',
           cd_days: 'Días',
           cd_hours: 'Horas',
@@ -4564,17 +4662,45 @@
           cd_change_dest: 'Cambiar destino',
           cd_remove_dest: 'Quitar destino',
           cd_arrived: '¡Por fin ha llegado el día de partir! ✨',
+          trip_start: 'Ida',
+          trip_end: 'Vuelta',
+          cancel: 'Cancelar',
+          save_dates: 'Guardar fechas',
           no_dest_title: 'Todavía no has elegido destino',
+          no_dest_desc: 'Tómate todo el tiempo que quieras: en cuanto elijas un destino, aquí aparecerá la cuenta atrás.',
+          choose_dest_now: 'Elegir destino ahora',
           review_gift_title: 'Volver a ver tu regalo',
           review_gift_sub: 'Relee las preguntas y tus respuestas',
           itin_card_title: 'Itinerario día a día',
           itin_kicker: 'Programa del viaje',
+          itin_desc: 'En lugar del típico archivo de Word: añade paradas, horarios, direcciones y notas cómodas para consultar por ahí.',
           itin_add_day: 'Añadir día',
           itin_export_word: 'Exportar Word',
+          itin_day_title_lbl: 'Título del día',
+          itin_day_date_lbl: 'Fecha (opcional)',
+          itin_save_day: 'Guardar día',
+          itin_new_stop: 'Nueva parada',
+          itin_time_lbl: 'Hora',
+          itin_what_lbl: '¿Qué hacemos? *',
+          itin_place_lbl: 'Lugar / dirección (opc.)',
+          itin_type_lbl: 'Tipo',
+          itin_cat_visita: '🏛️ Visita',
+          itin_cat_cibo: '🍽️ Comida / Café',
+          itin_cat_spostamento: '🚇 Traslado / Vuelo',
+          itin_cat_relax: '🌿 Relax',
+          itin_cat_extra: '✨ Extra',
+          itin_note_lbl: 'Notas / reserva (opc.)',
+          itin_add_stop_btn: '+ Añadir parada al itinerario',
           write_note_cta: 'Escribe una nota en Nosotros y Diario',
           valigia_progress: 'Progreso de la maleta',
           valigia_placeholder: 'Añade algo para llevar...',
+          category_label: 'Categoría:',
+          cat_vestiti: 'Ropa',
+          cat_beauty: 'Belleza',
+          cat_documenti: 'Documentos',
+          cat_extra: 'Extra',
           noi_kicker: 'Espacio personal',
+          noi_prompt: 'Un pensamiento de hoy, un recuerdo o algo que quieras decirme...',
           noi_placeholder: 'Escribe aquí lo que piensas...',
           noi_save: 'Guardar nota',
           noi_history: 'Historial de notas',
@@ -4582,10 +4708,50 @@
           goals_add: 'Añadir',
           music_sub: 'Escucha aquí nuestra banda sonora',
           music_add_title: 'Añadir otra canción',
+          song_title_ph: 'Título de la canción *',
+          song_artist_ph: 'Artista *',
+          song_yt_ph: 'Enlace de YouTube (ej. https://youtu.be/...)',
+          song_note_ph: 'Nota opcional (ej. un recuerdo ligado a esta canción)',
+          music_add_btn: '+ Añadir a la banda sonora',
           foto_kicker: 'Álbum Polaroid',
+          foto_upload_lbl: 'Haz o sube una foto de recuerdo',
+          foto_caption_ph: 'Escribe una descripción para la Polaroid...',
+          foto_add_btn: '+ Añadir foto de recuerdo',
           profile_kicker: 'Perfil personal',
+          profile_comfort_card: '🍫 Comida antiestrés',
+          profile_superpower_card: '⚡ Superpoder / Frase',
+          profile_special_edition: 'Edición especial',
           profile_fun_title: 'Detalles divertidos de Lila',
+          profile_photo_lbl: 'Foto de perfil',
+          profile_photo_btn: 'Subir o cambiar foto',
+          profile_remove_photo: 'Quitar foto',
+          profile_nickname_lbl: 'Apodo del momento',
+          profile_mood_lbl: 'Mood del día',
+          mood_pill_1: '✨ Con ganas de sorpresas',
+          mood_pill_2: '🥐 Modo baguette',
+          mood_pill_3: '😴 Sueño cósmico',
+          mood_pill_4: '✈️ Maleta mental lista',
+          mood_pill_5: '🍕 Hambre seria',
+          profile_mood_ph: 'O escribe un mood personalizado...',
+          profile_comfort_lbl: 'Comida antiestrés / consuelo',
+          profile_comfort_ph: 'Ej. Sushi, patatas fritas, chocolate negro...',
+          profile_superpower_lbl: 'Frase o superpoder típico de Lila',
+          profile_superpower_ph: 'Ej. Recuerda cada detalle o dice siempre la verdad...',
+          profile_patience_lbl: 'Nivel de paciencia con Nico',
+          patience_opt_1: '😇 Paciencia infinita (o casi)',
+          patience_opt_2: '☕ Solo funciona después de café / infusión',
+          patience_opt_3: '⚖️ Entre amor y mirada asesina',
+          patience_opt_4: '🔥 Nivel de alerta: hoy cero excusas',
+          profile_save_fun: 'Guardar detalles del perfil',
+          profile_security_kicker: 'Seguridad y acceso',
           profile_auth_title: 'Usuario y contraseña',
+          profile_username_lbl: 'Usuario',
+          profile_username_ph: 'Tu usuario',
+          profile_new_pwd_lbl: 'Nueva contraseña',
+          profile_pwd_ph: 'Mín. 4 caracteres',
+          profile_confirm_pwd_lbl: 'Confirmar contraseña',
+          profile_confirm_ph: 'Repetir contraseña',
+          profile_update_auth: 'Actualizar credenciales',
         },
       };
 
@@ -4613,8 +4779,12 @@
           const active = btn.getAttribute('data-lang-btn') === safe;
           btn.classList.toggle('bg-terracotta', active);
           btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-sm', active);
           btn.classList.toggle('text-muted', !active);
         });
+
+        if (typeof renderProfile === 'function') renderProfile();
+        if (typeof updateCountdown === 'function') updateCountdown();
       }
 
       window.addEventListener('DOMContentLoaded', () => {
