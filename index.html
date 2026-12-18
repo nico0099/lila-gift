@@ -364,11 +364,11 @@
     <header class="shrink-0 bg-ivory/95 backdrop-blur-md border-b border-blush/70 shadow-soft z-30">
       <div class="max-w-lg mx-auto h-16 px-4 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div id="portal-header-avatar" class="w-9 h-9 rounded-xl bg-blushSoft border border-blush text-terracotta flex items-center justify-center shrink-0 overflow-hidden shadow-soft">
+          <button id="portal-header-avatar" type="button" data-go-tab="profilo" aria-label="Vai al profilo" title="Vai al profilo" class="tactile-btn cursor-pointer w-9 h-9 rounded-xl bg-blushSoft border border-blush text-terracotta flex items-center justify-center shrink-0 overflow-hidden shadow-soft focus:outline-none focus:ring-2 focus:ring-terracotta/40">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-          </div>
+          </button>
           <div class="min-w-0">
             <div class="flex items-baseline gap-1.5">
               <span class="font-serif font-bold text-lg text-espresso leading-none">MyLila</span>
@@ -378,9 +378,15 @@
           </div>
         </div>
 
-        <button
-          id="portal-logout-btn"
-          type="button"
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div id="portal-lang-toggle" class="inline-flex items-center p-0.5 rounded-xl bg-cream border border-blush shadow-soft" role="group" aria-label="Lingua / Idioma">
+            <button type="button" data-lang-btn="it" class="px-2 py-1.5 rounded-lg text-[11px] font-bold transition bg-terracotta text-white">IT</button>
+            <button type="button" data-lang-btn="es" class="px-2 py-1.5 rounded-lg text-[11px] font-bold transition text-muted hover:text-espresso">ES</button>
+          </div>
+
+          <button
+            id="portal-logout-btn"
+            type="button"
           class="tactile-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream border border-blush text-xs font-bold text-espresso hover:bg-blushSoft shrink-0"
           title="Esci / Blocca"
         >
@@ -388,8 +394,9 @@
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
-          <span>Esci</span>
+          <span data-i18n="logout">Esci</span>
         </button>
+        </div>
       </div>
     </header>
 
@@ -401,7 +408,7 @@
         <section id="tab-home" class="tab-panel space-y-4 screen-enter">
           <div class="px-1 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <h2 id="portal-welcome" class="font-serif text-2xl font-bold text-espresso truncate">Bentornata in MyLila</h2>
+              <h2 id="portal-welcome" class="font-serif text-2xl font-bold text-espresso leading-tight">Bentornata in MyLila</h2>
               <p id="portal-home-subline" class="text-sm text-muted mt-0.5 truncate">Tutto il nostro viaggio e i nostri pensieri in un solo posto.</p>
             </div>
             <button
@@ -419,7 +426,7 @@
           <div id="home-countdown-card" class="hidden bg-ivory rounded-3xl p-5 shadow-card border border-gold/40 bg-gradient-to-br from-ivory to-blushSoft/45">
             <div class="flex items-center justify-between gap-2 mb-3">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-terracotta block">Countdown al viaggio</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta block" data-i18n="cd_title">Countdown al viaggio</span>
                 <p id="cd-city-label" class="font-serif text-base font-bold text-espresso leading-tight"></p>
               </div>
               <span id="cd-badge" class="text-[11px] font-bold text-espresso bg-goldSoft px-2.5 py-1 rounded-full border border-gold/40 shrink-0">19 - 22 Marzo</span>
@@ -428,23 +435,23 @@
             <div id="cd-grid" class="grid grid-cols-4 gap-2 text-center">
               <div class="bg-ivory rounded-2xl py-3 px-1 shadow-soft border border-blush/60">
                 <div id="cd-days" class="font-serif text-2xl font-bold text-espresso tabular-nums">--</div>
-                <div class="text-[11px] font-semibold text-muted">Giorni</div>
+                <div class="text-[11px] font-semibold text-muted" data-i18n="cd_days">Giorni</div>
               </div>
               <div class="bg-ivory rounded-2xl py-3 px-1 shadow-soft border border-blush/60">
                 <div id="cd-hours" class="font-serif text-2xl font-bold text-espresso tabular-nums">--</div>
-                <div class="text-[11px] font-semibold text-muted">Ore</div>
+                <div class="text-[11px] font-semibold text-muted" data-i18n="cd_hours">Ore</div>
               </div>
               <div class="bg-ivory rounded-2xl py-3 px-1 shadow-soft border border-blush/60">
                 <div id="cd-minutes" class="font-serif text-2xl font-bold text-espresso tabular-nums">--</div>
-                <div class="text-[11px] font-semibold text-muted">Min</div>
+                <div class="text-[11px] font-semibold text-muted" data-i18n="cd_min">Min</div>
               </div>
               <div class="bg-ivory rounded-2xl py-3 px-1 shadow-soft border border-blush/60">
                 <div id="cd-seconds" class="font-serif text-2xl font-bold text-terracotta tabular-nums">--</div>
-                <div class="text-[11px] font-semibold text-muted">Sec</div>
+                <div class="text-[11px] font-semibold text-muted" data-i18n="cd_sec">Sec</div>
               </div>
             </div>
             <p id="cd-done" class="hidden text-center text-sm font-bold text-pine py-2">
-              È finalmente arrivato il giorno di partire! ✨
+              <span data-i18n="cd_arrived">È finalmente arrivato il giorno di partire! ✨</span>
             </p>
 
             <!-- Pulsanti gestione date e meta -->
@@ -455,7 +462,7 @@
                 class="tactile-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-ivory border border-blush text-[11px] font-bold text-espresso hover:bg-blushSoft"
               >
                 <span>📅</span>
-                <span>Cambia date</span>
+                <span data-i18n="cd_change_dates">Cambia date</span>
               </button>
               <button
                 id="change-dest-btn"
@@ -463,7 +470,7 @@
                 class="tactile-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-ivory border border-blush text-[11px] font-bold text-espresso hover:bg-blushSoft"
               >
                 <span>✈️</span>
-                <span>Cambia meta</span>
+                <span data-i18n="cd_change_dest">Cambia meta</span>
               </button>
               <button
                 id="remove-dest-btn"
@@ -471,7 +478,7 @@
                 class="tactile-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-cream border border-blush/80 text-[11px] font-bold text-bloodOrange hover:bg-blushSoft"
               >
                 <span>✕</span>
-                <span>Rimuovi meta</span>
+                <span data-i18n="cd_remove_dest">Rimuovi meta</span>
               </button>
             </div>
 
@@ -500,7 +507,7 @@
               🗺️
             </div>
             <div>
-              <h3 class="font-serif text-lg font-bold text-espresso">Non hai ancora scelto la meta</h3>
+              <h3 class="font-serif text-lg font-bold text-espresso" data-i18n="no_dest_title">Non hai ancora scelto la meta</h3>
               <p class="text-xs text-muted mt-1 leading-relaxed">
                 Prenditi tutto il tempo che vuoi: appena scegli una destinazione, qui comparirà il countdown.
               </p>
@@ -525,8 +532,8 @@
                 🎁
               </div>
               <div>
-                <p class="font-serif text-base font-bold text-espresso">Rivedi il tuo regalo</p>
-                <p class="text-xs text-muted mt-0.5">Rileggi le domande e le tue risposte</p>
+                <p class="font-serif text-base font-bold text-espresso" data-i18n="review_gift_title">Rivedi il tuo regalo</p>
+                <p class="text-xs text-muted mt-0.5" data-i18n="review_gift_sub">Rileggi le domande e le tue risposte</p>
               </div>
             </div>
             <svg class="w-5 h-5 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
@@ -542,7 +549,7 @@
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-xs font-bold text-espresso truncate">Valigia</p>
+                  <p class="text-xs font-bold text-espresso truncate" data-i18n="nav_valigia">Valigia</p>
                   <p id="summary-valigia" class="text-[11px] text-muted truncate">0 / 0 pronte</p>
                 </div>
               </div>
@@ -554,7 +561,7 @@
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-xs font-bold text-espresso truncate">Obiettivi</p>
+                  <p class="text-xs font-bold text-espresso truncate" data-i18n="nav_obiettivi">Obiettivi</p>
                   <p id="summary-goals" class="text-[11px] text-muted truncate">0 / 0 completati</p>
                 </div>
               </div>
@@ -566,7 +573,7 @@
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-xs font-bold text-espresso truncate">Musica</p>
+                  <p class="text-xs font-bold text-espresso truncate" data-i18n="nav_musica">Musica</p>
                   <p id="summary-songs" class="text-[11px] text-muted truncate">0 brani scelti</p>
                 </div>
               </div>
@@ -578,7 +585,7 @@
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-xs font-bold text-espresso truncate">Foto ricordo</p>
+                  <p class="text-xs font-bold text-espresso truncate" data-i18n="nav_foto_full">Foto ricordo</p>
                   <p id="summary-photos" class="text-[11px] text-muted truncate">3 polaroid</p>
                 </div>
               </div>
@@ -590,7 +597,7 @@
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-xs font-bold text-espresso truncate">Itinerario giorno per giorno</p>
+                  <p class="text-xs font-bold text-espresso truncate" data-i18n="itin_card_title">Itinerario giorno per giorno</p>
                   <p id="summary-itinerario" class="text-[11px] text-muted truncate">0 tappe pianificate</p>
                 </div>
               </div>
@@ -599,7 +606,7 @@
           </div>
 
           <button type="button" data-go-tab="noi" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-blushSoft border border-blush text-terracottaDark text-sm font-bold flex items-center justify-center gap-2">
-            <span>Scrivi una nota in Noi & Diario</span>
+            <span data-i18n="write_note_cta">Scrivi una nota in Noi & Diario</span>
             <span>→</span>
           </button>
         </section>
@@ -608,7 +615,7 @@
         <section id="tab-valigia" class="tab-panel hidden space-y-4 screen-enter">
           <div class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft">
             <div class="flex items-center justify-between text-xs font-bold mb-2">
-              <span class="text-muted uppercase tracking-wide">Avanzamento valigia</span>
+              <span class="text-muted uppercase tracking-wide" data-i18n="valigia_progress">Avanzamento valigia</span>
               <span id="valigia-progress-label" class="text-terracotta">0 / 0</span>
             </div>
             <div class="w-full h-2.5 bg-blush/40 rounded-full overflow-hidden">
@@ -618,7 +625,7 @@
 
           <form id="valigia-form" class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft space-y-3">
             <div class="flex gap-2">
-              <input id="valigia-input" type="text" placeholder="Aggiungi qualcosa da portare..." class="flex-1 px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+              <input id="valigia-input" type="text" placeholder="Aggiungi qualcosa da portare..." data-i18n-placeholder="valigia_placeholder" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               <button type="submit" class="tactile-btn px-4 py-2.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shrink-0">+</button>
             </div>
             <div class="flex items-center gap-2">
@@ -641,8 +648,8 @@
           <div class="bg-ivory rounded-3xl p-4 sm:p-5 border border-blush/80 shadow-soft bg-gradient-to-br from-ivory to-goldSoft/40">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Programma del viaggio</p>
-                <h3 class="font-serif text-xl font-bold text-espresso mt-0.5">Itinerario giorno per giorno</h3>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta" data-i18n="itin_kicker">Programma del viaggio</p>
+                <h3 class="font-serif text-xl font-bold text-espresso mt-0.5" data-i18n="itin_card_title">Itinerario giorno per giorno</h3>
                 <p class="text-xs text-muted mt-1 leading-relaxed">
                   Al posto del solito file Word: aggiungi tappe, orari, indirizzi e note comodi da consultare in giro.
                 </p>
@@ -659,7 +666,7 @@
                 class="tactile-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ivory border border-blush text-xs font-bold text-espresso hover:bg-blushSoft"
               >
                 <span>➕</span>
-                <span>Aggiungi giorno</span>
+                <span data-i18n="itin_add_day">Aggiungi giorno</span>
               </button>
               <button
                 id="itin-export-word-btn"
@@ -667,7 +674,7 @@
                 class="tactile-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream border border-blush text-xs font-bold text-espresso hover:bg-blushSoft"
               >
                 <span>📝</span>
-                <span>Esporta Word</span>
+                <span data-i18n="itin_export_word">Esporta Word</span>
               </button>
             </div>
           </div>
@@ -766,19 +773,19 @@
         <!-- TAB 3: NOI & DIARIO -->
         <section id="tab-noi" class="tab-panel hidden space-y-4 screen-enter">
           <div class="bg-ivory rounded-3xl p-5 border border-blush/80 shadow-soft bg-gradient-to-br from-ivory to-blushSoft/45">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta mb-1">Spazio personale</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta mb-1" data-i18n="noi_kicker">Spazio personale</p>
             <p class="font-serif text-lg font-semibold text-espresso leading-snug">
               Un pensiero di oggi, un ricordo o qualcosa che vuoi dirmi...
             </p>
             <form id="noi-form" class="mt-3.5 space-y-3">
-              <textarea id="noi-textarea" rows="3" placeholder="Scrivi qui il tuo pensiero..." class="w-full px-4 py-3 rounded-2xl bg-ivory border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35 resize-none"></textarea>
+              <textarea id="noi-textarea" rows="3" placeholder="Scrivi qui il tuo pensiero..." data-i18n-placeholder="noi_placeholder" class="w-full px-4 py-3 rounded-2xl bg-ivory border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35 resize-none"></textarea>
               <button type="submit" class="tactile-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shadow-glow">
                 Salva nota
               </button>
             </form>
           </div>
           <div class="px-1">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-muted">Cronologia note</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-muted" data-i18n="noi_history">Cronologia note</h3>
           </div>
           <div id="noi-list" class="space-y-3"></div>
         </section>
@@ -786,8 +793,8 @@
         <!-- TAB 4: OBIETTIVI -->
         <section id="tab-obiettivi" class="tab-panel hidden space-y-4 screen-enter">
           <form id="goals-form" class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft flex gap-2">
-            <input id="goals-input" type="text" placeholder="Nuovo obiettivo insieme..." class="flex-1 px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
-            <button type="submit" class="tactile-btn px-4 py-2.5 rounded-2xl bg-pine hover:opacity-95 text-white text-sm font-bold shrink-0">Aggiungi</button>
+            <input id="goals-input" type="text" placeholder="Nuovo obiettivo insieme..." data-i18n-placeholder="goals_placeholder" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
+            <button type="submit" class="tactile-btn px-4 py-2.5 rounded-2xl bg-pine hover:opacity-95 text-white text-sm font-bold shrink-0" data-i18n="goals_add">Aggiungi</button>
           </form>
           <div id="goals-list" class="space-y-2.5"></div>
         </section>
@@ -795,13 +802,13 @@
         <!-- TAB 5: COLONNA SONORA -->
         <section id="tab-musica" class="tab-panel hidden space-y-4 screen-enter">
           <div class="px-1">
-            <p class="text-sm font-medium text-muted">Ascolta direttamente qui la nostra colonna sonora</p>
+            <p class="text-sm font-medium text-muted" data-i18n="music_sub">Ascolta direttamente qui la nostra colonna sonora</p>
           </div>
 
           <div id="songs-catalog" class="space-y-5"></div>
 
           <form id="songs-form" class="bg-ivory rounded-3xl p-4 border border-blush/80 shadow-soft space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-muted">Aggiungi un altro brano</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-muted" data-i18n="music_add_title">Aggiungi un altro brano</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input id="song-title" type="text" required placeholder="Titolo canzone *" class="px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
               <input id="song-artist" type="text" required placeholder="Artista *" class="px-3.5 py-2.5 rounded-2xl bg-cream border border-blush text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/35" />
@@ -819,8 +826,8 @@
           <div class="bg-ivory rounded-3xl p-4 sm:p-5 border border-blush/80 shadow-soft space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Album Polaroid</p>
-                <h3 class="font-serif text-lg font-bold text-espresso">Foto ricordo</h3>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta" data-i18n="foto_kicker">Album Polaroid</p>
+                <h3 class="font-serif text-lg font-bold text-espresso" data-i18n="nav_foto_full">Foto ricordo</h3>
               </div>
               <span id="photos-count-pill" class="inline-flex items-center px-3 py-1 rounded-full bg-blushSoft border border-blush text-terracottaDark text-xs font-bold">
                 3 foto
@@ -868,7 +875,7 @@
                 </span>
               </div>
               <div class="min-w-0 flex-1">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Profilo personale</p>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta" data-i18n="profile_kicker">Profilo personale</p>
                 <h3 id="profile-display-nickname" class="font-serif text-xl font-bold text-espresso truncate">Lila</h3>
                 <p id="profile-display-username" class="text-xs font-semibold text-muted truncate">@lila</p>
                 <div class="mt-2 flex flex-wrap gap-1.5">
@@ -898,7 +905,7 @@
           <form id="profile-fun-form" class="bg-ivory rounded-3xl p-5 border border-blush/80 shadow-soft space-y-4">
             <div>
               <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Edizione speciale</p>
-              <h3 class="font-serif text-lg font-bold text-espresso">Dettagli simpatici di Lila</h3>
+              <h3 class="font-serif text-lg font-bold text-espresso" data-i18n="profile_fun_title">Dettagli simpatici di Lila</h3>
             </div>
 
             <!-- Upload / Rimozione Foto Profilo -->
@@ -1007,7 +1014,7 @@
           <form id="profile-auth-form" class="bg-ivory rounded-3xl p-5 border border-blush/80 shadow-soft space-y-3.5" novalidate>
             <div>
               <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Sicurezza & accesso</p>
-              <h3 class="font-serif text-lg font-bold text-espresso">Username e password</h3>
+              <h3 class="font-serif text-lg font-bold text-espresso" data-i18n="profile_auth_title">Username e password</h3>
             </div>
 
             <div>
@@ -1061,19 +1068,19 @@
         <div id="portal-nav-track" class="portal-nav-scroll flex flex-nowrap items-stretch justify-between gap-1.5 sm:gap-2">
           <button type="button" data-tab="home" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-terracotta bg-blushSoft/65 transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path></svg>
-            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Home</span>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap" data-i18n="nav_home">Home</span>
           </button>
           <button type="button" data-tab="valigia" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Valigia</span>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap" data-i18n="nav_valigia">Valigia</span>
           </button>
           <button type="button" data-tab="itinerario" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Itinerario</span>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap" data-i18n="nav_itinerario">Itinerario</span>
           </button>
           <button type="button" data-tab="noi" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Noi</span>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap" data-i18n="nav_noi">Noi</span>
           </button>
           <button type="button" data-tab="obiettivi" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -1081,15 +1088,15 @@
           </button>
           <button type="button" data-tab="musica" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Musica</span>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap" data-i18n="nav_musica">Musica</span>
           </button>
           <button type="button" data-tab="foto" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Foto</span>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap" data-i18n="nav_foto">Foto</span>
           </button>
           <button type="button" data-tab="profilo" class="portal-nav-btn shrink-0 min-w-[66px] sm:min-w-[72px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-muted hover:bg-cream transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap">Profilo</span>
+            <span class="text-[10px] sm:text-[11px] font-bold mt-1 whitespace-nowrap" data-i18n="nav_profilo">Profilo</span>
           </button>
         </div>
       </div>
@@ -4488,6 +4495,137 @@
         });
       });
     }
+  </script>
+
+  <script>
+    (function () {
+      const LANG_KEY = 'mylila_lang';
+      const I18N = {
+        it: {
+          logout: 'Esci',
+          nav_home: 'Home',
+          nav_valigia: 'Valigia',
+          nav_itinerario: 'Itinerario',
+          nav_noi: 'Noi',
+          nav_obiettivi: 'Obiettivi',
+          nav_musica: 'Musica',
+          nav_foto: 'Foto',
+          nav_foto_full: 'Foto ricordo',
+          nav_profilo: 'Profilo',
+          cd_title: 'Countdown al viaggio',
+          cd_days: 'Giorni',
+          cd_hours: 'Ore',
+          cd_min: 'Min',
+          cd_sec: 'Sec',
+          cd_change_dates: 'Cambia date',
+          cd_change_dest: 'Cambia meta',
+          cd_remove_dest: 'Rimuovi meta',
+          cd_arrived: 'È finalmente arrivato il giorno di partire! ✨',
+          no_dest_title: 'Non hai ancora scelto la meta',
+          review_gift_title: 'Rivedi il tuo regalo',
+          review_gift_sub: 'Rileggi le domande e le tue risposte',
+          itin_card_title: 'Itinerario giorno per giorno',
+          itin_kicker: 'Programma del viaggio',
+          itin_add_day: 'Aggiungi giorno',
+          itin_export_word: 'Esporta Word',
+          write_note_cta: 'Scrivi una nota in Noi & Diario',
+          valigia_progress: 'Avanzamento valigia',
+          valigia_placeholder: 'Aggiungi qualcosa da portare...',
+          noi_kicker: 'Spazio personale',
+          noi_placeholder: 'Scrivi qui il tuo pensiero...',
+          noi_save: 'Salva nota',
+          noi_history: 'Cronologia note',
+          goals_placeholder: 'Nuovo obiettivo insieme...',
+          goals_add: 'Aggiungi',
+          music_sub: 'Ascolta direttamente qui la nostra colonna sonora',
+          music_add_title: 'Aggiungi un altro brano',
+          foto_kicker: 'Album Polaroid',
+          profile_kicker: 'Profilo personale',
+          profile_fun_title: 'Dettagli simpatici di Lila',
+          profile_auth_title: 'Username e password',
+        },
+        es: {
+          logout: 'Salir',
+          nav_home: 'Inicio',
+          nav_valigia: 'Maleta',
+          nav_itinerario: 'Itinerario',
+          nav_noi: 'Nosotros',
+          nav_obiettivi: 'Objetivos',
+          nav_musica: 'Música',
+          nav_foto: 'Fotos',
+          nav_foto_full: 'Fotos recuerdo',
+          nav_profilo: 'Perfil',
+          cd_title: 'Cuenta atrás al viaje',
+          cd_days: 'Días',
+          cd_hours: 'Horas',
+          cd_min: 'Min',
+          cd_sec: 'Seg',
+          cd_change_dates: 'Cambiar fechas',
+          cd_change_dest: 'Cambiar destino',
+          cd_remove_dest: 'Quitar destino',
+          cd_arrived: '¡Por fin ha llegado el día de partir! ✨',
+          no_dest_title: 'Todavía no has elegido destino',
+          review_gift_title: 'Volver a ver tu regalo',
+          review_gift_sub: 'Relee las preguntas y tus respuestas',
+          itin_card_title: 'Itinerario día a día',
+          itin_kicker: 'Programa del viaje',
+          itin_add_day: 'Añadir día',
+          itin_export_word: 'Exportar Word',
+          write_note_cta: 'Escribe una nota en Nosotros y Diario',
+          valigia_progress: 'Progreso de la maleta',
+          valigia_placeholder: 'Añade algo para llevar...',
+          noi_kicker: 'Espacio personal',
+          noi_placeholder: 'Escribe aquí lo que piensas...',
+          noi_save: 'Guardar nota',
+          noi_history: 'Historial de notas',
+          goals_placeholder: 'Nuevo objetivo juntos...',
+          goals_add: 'Añadir',
+          music_sub: 'Escucha aquí nuestra banda sonora',
+          music_add_title: 'Añadir otra canción',
+          foto_kicker: 'Álbum Polaroid',
+          profile_kicker: 'Perfil personal',
+          profile_fun_title: 'Detalles divertidos de Lila',
+          profile_auth_title: 'Usuario y contraseña',
+        },
+      };
+
+      function getLang() {
+        const saved = localStorage.getItem(LANG_KEY);
+        return saved === 'es' ? 'es' : 'it';
+      }
+
+      function applyPortalLang(lang) {
+        const safe = lang === 'es' ? 'es' : 'it';
+        localStorage.setItem(LANG_KEY, safe);
+        document.documentElement.lang = safe;
+
+        const dict = I18N[safe];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) el.setAttribute('placeholder', dict[key]);
+        });
+
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          const active = btn.getAttribute('data-lang-btn') === safe;
+          btn.classList.toggle('bg-terracotta', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('text-muted', !active);
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        applyPortalLang(getLang());
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyPortalLang(btn.getAttribute('data-lang-btn'));
+          });
+        });
+      });
+    })();
   </script>
 </body>
 </html>
